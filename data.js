@@ -24,6 +24,7 @@ const SECTIONS = [
       { name:'星盒', desc:'多功能聚合神器（小说/音乐/影视/动漫）', added:'2026-10-04', img:'icons/xinghe.png', version:'v2.7.0', os:['安卓'], secret:'https://www.istarbox.app/download', quark:'https://pan.quark.cn/s/7fc3a192ddc2', baidu:'https://pan.baidu.com/s/1wZxYJcJVGL1WzLQ0T44daA?pwd=y184', uc:'https://drive.uc.cn/s/39b2761e89974' },
       { name:'摸鱼神器', desc:'电脑端看小说，隐蔽摸鱼', added:'2026-10-04', img:'icons/moyu.png', os:['Windows'], quark:'https://pan.quark.cn/s/33a420bf77d2', baidu:'https://pan.baidu.com/s/1iSVaAHf-_udfr1SGlIp82g?pwd=rscq' },
       { name:'知乎盐选文章提取', desc:'提取知乎盐选文章（需自备会员）', added:'2026-10-04', img:'icons/zhihu.png', os:['Windows'], quark:'https://pan.quark.cn/s/22496116e151' },
+      { name:'白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间，动漫、漫画、轻小说、书库四类内容，手机平板在线看', added:'2026-12-01', nofresh:1, emoji:'🐦', os:['安卓','iOS'], web:'https://bainiaoshe.com' },
       { name:'600G小说合集', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
       { name:'各大平台付费小说TXT合集', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
       { name:'知乎盐选与晋江付费小说大合集', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
@@ -84,6 +85,7 @@ const SECTIONS = [
         '加入定制源地址后，一个 App 免费看全网漫画',
       ]},
       { name:'venera', desc:'漫画阅读器', added:'2026-11-06', emoji:'📖', version:'1.6.3', os:['安卓'], secret:'https://github.com/venera-app/venera', quark:'https://pan.quark.cn/s/ca0afa3bf4b0', baidu:'https://pan.baidu.com/s/1J_O7CFwJEgtow6ibGD_9qA?pwd=ai9w', uc:'https://drive.uc.cn/s/e7d5034250234' },
+      { name:'白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间，动漫、漫画、轻小说、书库四类内容，手机平板在线看', added:'2026-12-01', nofresh:1, emoji:'🐦', os:['安卓','iOS'], web:'https://bainiaoshe.com' },
     ]
   },
   {
