@@ -239,6 +239,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-01', type:'new', section:'novel', title:'小说区、漫画区新增：白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间：动漫、漫画、轻小说、书库四类内容一站看齐，跨端同步阅读进度，手机平板打开即用。小说区与漫画区均已收录，卡片内点「链接直达」即可进入。' },
   { date:'2026-11-28', type:'update', section:'software', title:'Filee 更新至 v2.5.0', desc:'文件格式转换器新版本：263 种格式离线互转，图片、PDF、Office、HWP、视频、音频、电子书、CAD、3D 模型通吃；按住 Ctrl 拖到格式环上就转，全程本机完成不上传。Windows / macOS / Linux 安装包已按系统分目录整理。',
     link:{ quark:'https://pan.quark.cn/s/a0f996e60df1', baidu:'https://pan.baidu.com/s/1fQ1SxLZJoDlZya0Cvd9pBQ?pwd=c37q' } },
   { date:'2026-11-27', type:'update', section:'novel', title:'番茄小说下载器更新至 2026.11.26-1351-r888', desc:'上游继续高频发版，最新构建 r888 已出：Windows、macOS、Linux、安卓、iOS 全平台支持，安卓区分 64 位 / 32 位 / x86_64 架构，按设备选对应安装包即可。',
