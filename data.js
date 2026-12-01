@@ -25,6 +25,8 @@ const SECTIONS = [
       { name:'摸鱼神器', desc:'电脑端看小说，隐蔽摸鱼', added:'2026-10-04', img:'icons/moyu.png', os:['Windows'], quark:'https://pan.quark.cn/s/33a420bf77d2', baidu:'https://pan.baidu.com/s/1iSVaAHf-_udfr1SGlIp82g?pwd=rscq' },
       { name:'知乎盐选文章提取', desc:'提取知乎盐选文章（需自备会员）', added:'2026-10-04', img:'icons/zhihu.png', os:['Windows'], quark:'https://pan.quark.cn/s/22496116e151' },
       { name:'白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间，动漫、漫画、轻小说、书库四类内容，手机平板在线看', added:'2026-12-01', nofresh:1, emoji:'🐦', os:['安卓','iOS'], web:'https://bainiaoshe.com' },
+      { name:'盐选', desc:'知乎盐选文章在线阅读站，霸总、小说、悬疑各类盐选故事按标签分类，支持搜索和随机读，浏览器打开就能看', added:'2026-12-01', nofresh:1, emoji:'📖', web:'https://www.yanxuan.org/' },
+      { name:'我不是盐神', desc:'免费分享盐选文章的在线阅读站，知乎盐选故事按分类标签整理，更新勤快，网页直接打开就能看', added:'2026-12-01', nofresh:1, emoji:'✍️', web:'https://onehu.xyz/' },
       { name:'600G小说合集', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
       { name:'各大平台付费小说TXT合集', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
       { name:'知乎盐选与晋江付费小说大合集', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
@@ -239,6 +241,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-01', type:'new', section:'novel', title:'小说区新增：盐选、我不是盐神', desc:'两个知乎盐选文章在线阅读站：盐选（yanxuan.org）按霸总、小说、悬疑等标签分类，支持搜索与随机读；我不是盐神（onehu.xyz）免费分享盐选文章，按分类标签整理、更新勤快。浏览器打开即看，卡片内点「链接直达」进入。' },
   { date:'2026-12-01', type:'new', section:'novel', title:'小说区、漫画区新增：白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间：动漫、漫画、轻小说、书库四类内容一站看齐，跨端同步阅读进度，手机平板打开即用。小说区与漫画区均已收录，卡片内点「链接直达」即可进入。' },
   { date:'2026-11-28', type:'update', section:'software', title:'Filee 更新至 v2.5.0', desc:'文件格式转换器新版本：263 种格式离线互转，图片、PDF、Office、HWP、视频、音频、电子书、CAD、3D 模型通吃；按住 Ctrl 拖到格式环上就转，全程本机完成不上传。Windows / macOS / Linux 安装包已按系统分目录整理。',
     link:{ quark:'https://pan.quark.cn/s/a0f996e60df1', baidu:'https://pan.baidu.com/s/1fQ1SxLZJoDlZya0Cvd9pBQ?pwd=c37q' } },
