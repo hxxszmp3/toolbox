@@ -59,6 +59,7 @@ const SECTIONS = [
       { name:'影视仓', desc:'TVBox 内置配置版，装上就能看。电影剧集综艺动漫 + 电视直播 + 豆瓣热榜，多线路切换', added:'2026-10-14', img:'icons/yingshichang.png', os:['安卓','Android TV'], secret:'https://github.com/jinenge/tvbox?tab=readme-ov-file', quark:'https://pan.quark.cn/s/fcac31a0611f', baidu:'https://pan.baidu.com/s/1D1P7Xt3RedOtzsTUShMhXA?pwd=6afg', uc:'https://drive.uc.cn/s/0ac1d98432294' },
       { name:'星盒', desc:'聚合影视资源，看电影追剧', added:'2026-10-04', img:'icons/xinghe.png', version:'v2.7.0', os:['安卓'], secret:'https://www.istarbox.app/download', quark:'https://pan.quark.cn/s/7fc3a192ddc2', baidu:'https://pan.baidu.com/s/1wZxYJcJVGL1WzLQ0T44daA?pwd=y184', uc:'https://drive.uc.cn/s/39b2761e89974' },
       { name:'Sparkle', desc:'番剧影视、漫画、壁纸一体化的安卓应用，免费无广告，影视最高 4K 高清，可看可下载，弹幕可同步各平台', added:'2026-10-11', pin:1, img:'icons/sparkle.png', os:['安卓'], quark:'https://pan.quark.cn/s/3e86c984820f', baidu:'https://pan.baidu.com/s/1DJbbLI_O8wGfA9KUh5Tzmg?pwd=mwki', uc:'https://drive.uc.cn/s/79784cff81f44' },
+      { name:'ApexDrama', desc:'第三方红果短剧多端客户端，免登录免广告，真人剧、漫剧、AI 短剧都能看；四端通用，支持弹幕、4K、追剧进度云同步', added:'2026-12-02', img:'icons/apexdrama.png', version:'v1.7.1', os:['Windows','macOS','安卓','iOS'], secret:'https://github.com/Sxuan-Coder/open-apex-drama' },
       { name:'zpod', desc:'一个应用搞定音乐、影视与听书，三类内容一个播放器全包', added:'2026-10-04', img:'icons/zpod.png', version:'v3.0.14', os:['Windows','macOS','安卓','iOS'], secret:'https://zpod.net/#landing-downloads', quark:'https://pan.quark.cn/s/1b54b41e32ad', baidu:'https://pan.baidu.com/s/1k8lnZ3KKz7eVV-yTLovZlQ?pwd=4if2', uc:'https://drive.uc.cn/s/cae1b5f416834' },
     ]
   },
@@ -241,6 +242,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-02', type:'new', section:'video', title:'影视专区新增：ApexDrama', desc:'第三方红果短剧多端客户端 v1.7.1：免登录、免广告，真人剧、漫剧、AI 短剧一站看全；Windows / macOS / 安卓 / iOS 四端通用，桌面版支持倍速、投屏小窗和键盘快捷键，弹幕可调，追剧收藏进度支持 WebDAV 云同步。安装包按设备分目录整理，卡片内可直达项目主页。' },
   { date:'2026-12-01', type:'new', section:'novel', title:'小说区新增：盐选、我不是盐神', desc:'两个知乎盐选文章在线阅读站：盐选（yanxuan.org）按霸总、小说、悬疑等标签分类，支持搜索与随机读；我不是盐神（onehu.xyz）免费分享盐选文章，按分类标签整理、更新勤快。浏览器打开即看，卡片内点「链接直达」进入。' },
   { date:'2026-12-01', type:'new', section:'novel', title:'小说区、漫画区新增：白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间：动漫、漫画、轻小说、书库四类内容一站看齐，跨端同步阅读进度，手机平板打开即用。小说区与漫画区均已收录，卡片内点「链接直达」即可进入。' },
   { date:'2026-11-28', type:'update', section:'software', title:'Filee 更新至 v2.5.0', desc:'文件格式转换器新版本：263 种格式离线互转，图片、PDF、Office、HWP、视频、音频、电子书、CAD、3D 模型通吃；按住 Ctrl 拖到格式环上就转，全程本机完成不上传。Windows / macOS / Linux 安装包已按系统分目录整理。',
