@@ -1193,7 +1193,7 @@ function toolCard(t, s, q = '', hot = false){
       <span class="tool-name">${hi(t.name, q)}${newBadge}</span>
       ${tag}
     </div>
-    <div class="tool-row tool-desc"><div class="row-title">${esc(descLabel(s))}</div><div class="row-body"><span class="desc-clamp">${linkify(hi(t.desc, q))}</span></div>${features}</div>
+    <div class="tool-row tool-desc"><div class="row-title">${esc(descLabel(s))}</div><div class="row-body"><span${t.nofold ? '' : ' class="desc-clamp"'}>${linkify(hi(t.desc, q))}</span></div>${features}</div>
     ${linksLine}
     ${osLine}
     ${secretBox}
