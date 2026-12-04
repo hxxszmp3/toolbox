@@ -27,6 +27,11 @@ const SECTIONS = [
       { name:'白鸟社', desc:'个人数字内容收藏与跨端同步阅读空间，动漫、漫画、轻小说、书库四类内容，手机平板在线看', added:'2026-12-01', nofresh:1, emoji:'🐦', os:['安卓','iOS'], web:'https://bainiaoshe.com' },
       { name:'盐选', desc:'知乎盐选文章在线阅读站，霸总、小说、悬疑各类盐选故事按标签分类，支持搜索和随机读，浏览器打开就能看', added:'2026-12-01', nofresh:1, emoji:'📖', web:'https://www.yanxuan.org/' },
       { name:'我不是盐神', desc:'免费分享盐选文章的在线阅读站，知乎盐选故事按分类标签整理，更新勤快，网页直接打开就能看', added:'2026-12-01', nofresh:1, emoji:'✍️', web:'https://onehu.xyz/' },
+      { name:'奇书网', desc:'EPUB / MOBI / TXT 电子书下载站，玄幻、都市、言情、历史等分类齐全，热门排行一站找书', added:'2026-12-04', nofresh:1, emoji:'📚', web:'https://www.qishu.de/' },
+      { name:'69书吧', desc:'热门小说在线阅读与下载，精品推荐榜、分类书库、加入书架追更，浏览器打开就能看', added:'2026-12-04', nofresh:1, emoji:'📖', web:'https://www.69shuba.com/' },
+      { name:'天天看小说', desc:'热门网文在线阅读站，推荐榜、日周月排行、连载追更一站找书，支持繁简切换', added:'2026-12-04', nofresh:1, emoji:'📰', web:'https://cn.ttkan.co/' },
+      { name:'速读谷', desc:'热门小说在线阅读，玄幻、仙侠、都市等分类齐全，排行榜、完结书、最新更新随手翻', added:'2026-12-04', nofresh:1, emoji:'⚡', web:'https://www.suduguu.com/' },
+      { name:'得奇小说网', desc:'热门网文在线阅读，书库、排行、全本、搜索一站找书，阅读历史自动记', added:'2026-12-04', nofresh:1, emoji:'📘', web:'https://www.deqixss.com/' },
       { name:'600G小说合集', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
       { name:'各大平台付费小说TXT合集', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
       { name:'知乎盐选与晋江付费小说大合集', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
@@ -243,6 +248,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-04', type:'new', section:'novel', title:'小说区新增 5 个在线看书网站', desc:'奇书网（EPUB/MOBI/TXT 电子书下载）、69书吧（热门小说在线读+书架追更）、天天看小说（推荐榜+连载追更，支持繁简切换）、速读谷（玄幻仙侠都市分类+完结书）、得奇小说网（书库排行全本搜索），全是网页在线站，浏览器打开就能看，卡片内点「链接直达」进入。' },
   { date:'2026-12-03', type:'new', section:'software', title:'实用软件区新增：Clack Clack', desc:'键鼠同步桌宠，你敲键盘它也敲键盘。三只猫交替伸爪敲键、浮出键名，换猫还有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动、不上传输入内容。Windows 10/11 与 macOS（Apple 芯片 / Intel）安装包已按设备系统分目录整理。',
     link:{ quark:'https://pan.quark.cn/s/a5e15b2fd558' } },
   { date:'2026-12-02', type:'new', section:'video', title:'影视专区新增：ApexDrama', desc:'第三方红果短剧多端客户端 v1.7.1：免登录、免广告，真人剧、漫剧、AI 短剧一站看全；Windows / macOS / 安卓 / iOS 四端通用，桌面版支持倍速、投屏小窗和键盘快捷键，弹幕可调，追剧收藏进度支持 WebDAV 云同步。安装包按设备分目录整理，卡片内可直达项目主页。' },
