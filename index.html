@@ -225,7 +225,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .lk-popover[hidden]{display:none}
 .lk-popover-title{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 7px}
 .lk-popover-desc{font-size:12px;line-height:1.65;color:var(--muted-foreground);margin:0 0 11px}
-.lk-popover-go{font-size:12px}
+.lk-popover-go{
+  display:inline-flex;align-items:center;gap:3px;
+  font-size:12.5px;font-weight:700;text-decoration:none;
+  padding:7px 16px;border-radius:8px;
+  color:#fff;background:var(--accent);border:1px solid var(--accent);
+  box-shadow:0 2px 6px rgba(0,0,0,.12);
+  transition:filter .18s,transform .18s;
+}
+.lk-popover-go:hover{filter:brightness(.93);transform:translateY(-1px)}
+.lk-popover-go:active{transform:translateY(0)}
 .tool-dl .dl-tag.dl-uc{color:#e2620d;border-color:#f8d3b4;background:#fff5ed}
 .tool-dl .dl-tag.dl-uc:hover{background:#ff7b00;border-color:#ff7b00;color:#fff}
 /* 彩色 logo 压在浅底上依旧加一层白衬底，保证边界完整清晰 */
@@ -755,7 +764,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261205b"></script>
+<script src="data.js?v=20261205c"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1384,7 +1393,7 @@ tabbar.addEventListener('click', e => {
     '<div id="lkPop" class="lk-popover" hidden>'+
       '<div class="lk-popover-title"></div>'+
       '<p class="lk-popover-desc"></p>'+
-      '<a class="lk-tag lk-popover-go" target="_blank" rel="noopener">前往 ↗</a>'+
+      '<a class="lk-popover-go" target="_blank" rel="noopener">前往 ↗</a>'+
     '</div>');
   const pop = document.getElementById('lkPop');
   const pTitle = pop.querySelector('.lk-popover-title');
@@ -1407,6 +1416,11 @@ tabbar.addEventListener('click', e => {
   function show(t){
     clearTimeout(hideTimer);
     activeTag = t;
+    /* 悬浮卡挂在 body 上，拿不到卡片行内的分区色；从标签所在卡片同步过来 */
+    const cs = getComputedStyle(t);
+    pop.style.setProperty('--accent', cs.getPropertyValue('--accent'));
+    pop.style.setProperty('--accent-soft', cs.getPropertyValue('--accent-soft'));
+    pop.style.setProperty('--accent-border', cs.getPropertyValue('--accent-border'));
     pTitle.textContent = t.dataset.t || '';
     pDesc.textContent = t.dataset.d || '';
     pGo.href = t.dataset.u || t.getAttribute('href') || '#';
