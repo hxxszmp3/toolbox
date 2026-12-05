@@ -216,17 +216,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .tool-links .lk-tag:hover{background:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
 .tool-links .lk-tag:active{transform:translateY(0)}
-/* 网站手风琴：点名称展开简介；桌面 hover 自动展开（由脚本控制 open 属性） */
-.tool-links .row-body:has(.lk-fold){display:flex;flex-direction:column;align-items:stretch;gap:6px}
-.lk-fold{border:1px solid var(--accent-border);border-radius:9px;background:var(--accent-soft);overflow:hidden}
-.lk-fold .lk-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
-  padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--accent);user-select:none}
-.lk-fold .lk-sum::-webkit-details-marker{display:none}
-.lk-fold .lk-caret{font-size:17px;line-height:1;transition:transform .18s}
-.lk-fold[open] .lk-caret{transform:rotate(90deg)}
-.lk-fold .lk-detail{padding:2px 12px 12px;background:var(--card)}
-.lk-fold .lk-desc{font-size:12px;line-height:1.65;color:var(--muted-foreground);margin:0 0 9px}
-.lk-fold .lk-detail .lk-tag{font-size:12px}
+/* 网站聚合卡：带简介的链接用横向标签（同「学习资料」排版），简介走悬浮卡 */
+.lk-pop{position:relative}
+/* 悬浮简介卡挂在 body 上、fixed 定位，避免被卡片的 overflow 裁切 */
+.lk-popover{position:fixed;z-index:120;width:max-content;max-width:min(300px,calc(100vw - 24px));
+  background:var(--card);border:1px solid var(--accent-border);border-radius:11px;
+  box-shadow:0 10px 30px rgba(0,0,0,.2);padding:13px 15px}
+.lk-popover[hidden]{display:none}
+.lk-popover-title{font-size:13px;font-weight:700;color:var(--accent);margin:0 0 7px}
+.lk-popover-desc{font-size:12px;line-height:1.65;color:var(--muted-foreground);margin:0 0 11px}
+.lk-popover-go{font-size:12px}
 .tool-dl .dl-tag.dl-uc{color:#e2620d;border-color:#f8d3b4;background:#fff5ed}
 .tool-dl .dl-tag.dl-uc:hover{background:#ff7b00;border-color:#ff7b00;color:#fff}
 /* 彩色 logo 压在浅底上依旧加一层白衬底，保证边界完整清晰 */
@@ -756,7 +755,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261205a"></script>
+<script src="data.js?v=20261205b"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1148,11 +1147,11 @@ function toolCard(t, s, q = '', hot = false){
     ? `<div class="tool-row tool-dl"><div class="row-title">${dlLabel}</div><div class="row-body">${dlTags}</div></div>`
     : '';
 
-  /* 网站直达：卡片内多链接。带 d（简介）的用手风琴：点名称展开简介 + 前往按钮，
-     手机靠点按、桌面靠 hover；无 d 的（如「学习资料」专区）保持原来的直跳标签 */
+  /* 网站直达：卡片内多链接。带 d（简介）的渲染为横向标签（同「学习资料」排版），
+     名称上 hover/点击弹出悬浮简介卡（含简介 + 前往按钮）；无 d 的保持原直跳标签 */
   const linksLine = (t.links && t.links.length)
     ? `<div class="tool-row tool-links"><div class="row-title">${esc(t.linksTitle || '专区直达')}</div><div class="row-body">${t.links.map(l => l.d
-        ? `<details class="lk-fold"><summary class="lk-sum"><span class="lk-name">${esc(l.t)}</span><span class="lk-caret">›</span></summary><div class="lk-detail"><p class="lk-desc">${esc(l.d)}</p><a class="lk-tag" href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}">前往 ↗</a></div></details>`
+        ? `<a class="lk-tag lk-pop" href="${esc(l.u)}" target="_blank" rel="noopener" data-t="${esc(l.t)}" data-d="${esc(l.d)}" data-u="${esc(l.u)}" title="${esc(l.t)}">${esc(l.t)}</a>`
         : `<a class="lk-tag" href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}">${esc(l.t)}</a>`
       ).join('')}</div></div>`
     : '';
@@ -1377,22 +1376,74 @@ tabbar.addEventListener('click', e => {
   renderSection(btn.dataset.id, 1);
 });
 
-/* 网站手风琴：桌面端（有 hover 的设备）鼠标移入名称自动展开简介，移出收起。
-   手机端无 hover，保持 <details> 原生点按展开/收起，不受此逻辑影响。 */
-const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
-content.addEventListener('mouseover', e => {
-  if (!canHover.matches) return;
-  const sum = e.target.closest('.lk-fold .lk-sum');
-  if (sum){ const d = sum.closest('.lk-fold'); if (d && !d.open) d.open = true; }
-});
-content.addEventListener('mouseout', e => {
-  if (!canHover.matches) return;
-  const fold = e.target.closest('.lk-fold');
-  if (!fold) return;
-  const to = e.relatedTarget;
-  if (to && fold.contains(to)) return;
-  fold.open = false;
-});
+/* 网站聚合卡悬浮简介：带简介的链接用横向标签（同「学习资料」）。
+   桌面 hover 名称、手机点击名称 → 弹出悬浮简介卡（简介 + 前往按钮）；
+   悬浮卡挂在 body 上，避免被卡片的 overflow 裁切。 */
+(function(){
+  document.body.insertAdjacentHTML('beforeend',
+    '<div id="lkPop" class="lk-popover" hidden>'+
+      '<div class="lk-popover-title"></div>'+
+      '<p class="lk-popover-desc"></p>'+
+      '<a class="lk-tag lk-popover-go" target="_blank" rel="noopener">前往 ↗</a>'+
+    '</div>');
+  const pop = document.getElementById('lkPop');
+  const pTitle = pop.querySelector('.lk-popover-title');
+  const pDesc = pop.querySelector('.lk-popover-desc');
+  const pGo = pop.querySelector('.lk-popover-go');
+  const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+  let hideTimer = null, activeTag = null;
+
+  function place(t){
+    const r = t.getBoundingClientRect();
+    const w = pop.offsetWidth, h = pop.offsetHeight;
+    let left = r.left + r.width / 2 - w / 2;
+    let top = r.bottom + 8;
+    left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+    if (top + h > window.innerHeight - 8) top = r.top - h - 8;
+    if (top < 8) top = 8;
+    pop.style.left = left + 'px';
+    pop.style.top = top + 'px';
+  }
+  function show(t){
+    clearTimeout(hideTimer);
+    activeTag = t;
+    pTitle.textContent = t.dataset.t || '';
+    pDesc.textContent = t.dataset.d || '';
+    pGo.href = t.dataset.u || t.getAttribute('href') || '#';
+    pop.hidden = false;
+    place(t);
+  }
+  function hide(){ pop.hidden = true; activeTag = null; }
+  function scheduleHide(){ clearTimeout(hideTimer); hideTimer = setTimeout(hide, 180); }
+
+  content.addEventListener('mouseover', e => {
+    if (!canHover.matches) return;
+    const t = e.target.closest('.lk-pop');
+    if (t) show(t);
+  });
+  content.addEventListener('mouseout', e => {
+    if (!canHover.matches) return;
+    if (e.target.closest('.lk-pop')) scheduleHide();
+  });
+  pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
+  pop.addEventListener('mouseleave', scheduleHide);
+  content.addEventListener('click', e => {
+    const t = e.target.closest('.lk-pop');
+    if (!t) return;
+    e.preventDefault();
+    if (canHover.matches){ show(t); return; }   /* 桌面：保持悬浮，方便点「前往」 */
+    if (activeTag === t && !pop.hidden){ hide(); return; }  /* 手机：再点一次收起 */
+    show(t);
+  });
+  document.addEventListener('click', e => {
+    if (pop.hidden) return;
+    if (e.target.closest('.lk-pop') || pop.contains(e.target)) return;
+    hide();
+  });
+  window.addEventListener('scroll', () => { if (!pop.hidden) hide(); }, true);
+  window.addEventListener('resize', () => { if (!pop.hidden) hide(); });
+  new MutationObserver(() => { if (!pop.hidden) hide(); }).observe(content, {childList:true, subtree:true});
+})();
 
 // 分页点击 / 复制
 content.addEventListener('click', e => {
