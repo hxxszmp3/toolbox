@@ -216,6 +216,17 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .tool-links .lk-tag:hover{background:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
 .tool-links .lk-tag:active{transform:translateY(0)}
+/* 网站手风琴：点名称展开简介；桌面 hover 自动展开（由脚本控制 open 属性） */
+.tool-links .row-body:has(.lk-fold){display:flex;flex-direction:column;align-items:stretch;gap:6px}
+.lk-fold{border:1px solid var(--accent-border);border-radius:9px;background:var(--accent-soft);overflow:hidden}
+.lk-fold .lk-sum{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:space-between;
+  padding:8px 12px;font-size:12.5px;font-weight:600;color:var(--accent);user-select:none}
+.lk-fold .lk-sum::-webkit-details-marker{display:none}
+.lk-fold .lk-caret{font-size:17px;line-height:1;transition:transform .18s}
+.lk-fold[open] .lk-caret{transform:rotate(90deg)}
+.lk-fold .lk-detail{padding:2px 12px 12px;background:var(--card)}
+.lk-fold .lk-desc{font-size:12px;line-height:1.65;color:var(--muted-foreground);margin:0 0 9px}
+.lk-fold .lk-detail .lk-tag{font-size:12px}
 .tool-dl .dl-tag.dl-uc{color:#e2620d;border-color:#f8d3b4;background:#fff5ed}
 .tool-dl .dl-tag.dl-uc:hover{background:#ff7b00;border-color:#ff7b00;color:#fff}
 /* 彩色 logo 压在浅底上依旧加一层白衬底，保证边界完整清晰 */
@@ -745,7 +756,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261204a"></script>
+<script src="data.js?v=20261205a"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1137,9 +1148,13 @@ function toolCard(t, s, q = '', hot = false){
     ? `<div class="tool-row tool-dl"><div class="row-title">${dlLabel}</div><div class="row-body">${dlTags}</div></div>`
     : '';
 
-  /* 专区直达：卡片内多链接（如「学习资料」的 16 个专区），点击文字直接跳转对应网盘 */
+  /* 网站直达：卡片内多链接。带 d（简介）的用手风琴：点名称展开简介 + 前往按钮，
+     手机靠点按、桌面靠 hover；无 d 的（如「学习资料」专区）保持原来的直跳标签 */
   const linksLine = (t.links && t.links.length)
-    ? `<div class="tool-row tool-links"><div class="row-title">专区直达</div><div class="row-body">${t.links.map(l => `<a class="lk-tag" href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}">${esc(l.t)}</a>`).join('')}</div></div>`
+    ? `<div class="tool-row tool-links"><div class="row-title">${esc(t.linksTitle || '专区直达')}</div><div class="row-body">${t.links.map(l => l.d
+        ? `<details class="lk-fold"><summary class="lk-sum"><span class="lk-name">${esc(l.t)}</span><span class="lk-caret">›</span></summary><div class="lk-detail"><p class="lk-desc">${esc(l.d)}</p><a class="lk-tag" href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}">前往 ↗</a></div></details>`
+        : `<a class="lk-tag" href="${esc(l.u)}" target="_blank" rel="noopener" title="${esc(l.u)}">${esc(l.t)}</a>`
+      ).join('')}</div></div>`
     : '';
 
   /* 书签状态按卡片独立维护（key = 分区id + 工具名），互不影响 */
@@ -1360,6 +1375,23 @@ tabbar.addEventListener('click', e => {
   if (!btn) return;
   searchInput.value = '';
   renderSection(btn.dataset.id, 1);
+});
+
+/* 网站手风琴：桌面端（有 hover 的设备）鼠标移入名称自动展开简介，移出收起。
+   手机端无 hover，保持 <details> 原生点按展开/收起，不受此逻辑影响。 */
+const canHover = window.matchMedia('(hover: hover) and (pointer: fine)');
+content.addEventListener('mouseover', e => {
+  if (!canHover.matches) return;
+  const sum = e.target.closest('.lk-fold .lk-sum');
+  if (sum){ const d = sum.closest('.lk-fold'); if (d && !d.open) d.open = true; }
+});
+content.addEventListener('mouseout', e => {
+  if (!canHover.matches) return;
+  const fold = e.target.closest('.lk-fold');
+  if (!fold) return;
+  const to = e.relatedTarget;
+  if (to && fold.contains(to)) return;
+  fold.open = false;
 });
 
 // 分页点击 / 复制
