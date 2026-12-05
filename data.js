@@ -24,6 +24,9 @@ const SECTIONS = [
       { name:'星盒', desc:'多功能聚合神器（小说/音乐/影视/动漫）', added:'2026-10-04', img:'icons/xinghe.png', version:'v2.7.0', os:['安卓'], secret:'https://www.istarbox.app/download', quark:'https://pan.quark.cn/s/7fc3a192ddc2', baidu:'https://pan.baidu.com/s/1wZxYJcJVGL1WzLQ0T44daA?pwd=y184', uc:'https://drive.uc.cn/s/39b2761e89974' },
       { name:'摸鱼神器', desc:'电脑端看小说，隐蔽摸鱼', added:'2026-10-04', img:'icons/moyu.png', os:['Windows'], quark:'https://pan.quark.cn/s/33a420bf77d2', baidu:'https://pan.baidu.com/s/1iSVaAHf-_udfr1SGlIp82g?pwd=rscq' },
       { name:'知乎盐选文章提取', desc:'提取知乎盐选文章（需自备会员）', added:'2026-10-04', img:'icons/zhihu.png', os:['Windows'], quark:'https://pan.quark.cn/s/22496116e151' },
+      { name:'600G小说合集', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
+      { name:'各大平台付费小说TXT合集', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
+      { name:'知乎盐选与晋江付费小说大合集', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
       { name:'在线看书网站合集', desc:'8 个在线看小说网站一站聚合，点名称看简介、点前往直达，起点番茄电子书全都有', added:'2026-12-05', nofresh:1, emoji:'📚', linksTitle:'网站直达（点名称看简介）',
         links:[
           { t:'奇书网', u:'https://www.qishu.de/', d:'EPUB / MOBI / TXT 电子书下载站，玄幻、都市、言情、历史分类齐全，热门排行一站找书' },
@@ -35,9 +38,6 @@ const SECTIONS = [
           { t:'盐选', u:'https://www.yanxuan.org/', d:'知乎盐选文章在线阅读，霸总、小说、悬疑按标签分类，支持搜索和随机读' },
           { t:'我不是盐神', u:'https://onehu.xyz/', d:'分享盐选文章的在线阅读站，知乎盐选故事按分类标签整理，更新勤快' },
         ] },
-      { name:'600G小说合集', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
-      { name:'各大平台付费小说TXT合集', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
-      { name:'知乎盐选与晋江付费小说大合集', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
     ]
   },
   {
