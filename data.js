@@ -59,7 +59,7 @@ const SECTIONS = [
   {
     id:'video', icon:'🎬', name:'影视专区', desc:'聚合影视资源', added:'2026-10-04', color:'#ef4444', soft:'#fef2f2',
     tools:[
-      { name:'MyDouyin', desc:'抖音红果B站YouTube等七平台合一桌面客户端，Go原生免模拟器，硬解不卡、弹幕4K无广告', added:'2026-12-06', img:'icons/mydouyin.png', os:['Windows','macOS'], secret:'https://github.com/margbug01/MyDouyin', quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' },
+      { name:'MyDouyin', desc:'抖音、红果短剧、TikTok、B站、YouTube、人人视频、TVBox 七个平台合成一个电脑软件，随手切换不卡顿，弹幕、4K、没广告全都有', added:'2026-12-06', img:'icons/mydouyin.png', os:['Windows','macOS'], secret:'https://github.com/margbug01/MyDouyin', quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' },
       { name:'找剧AI', desc:'AI 全网搜剧在线看：输入片名直接播，电视剧电影动漫综艺短剧全都有，还有 AI 漫剧，免安装打开就能看', added:'2026-11-23', emoji:'📺', web:'https://zhaoju4.com/' },
       { name:'TVBox Desktop', desc:'TVBox 桌面版：电脑上看短剧剧集直播，内置公开源开箱即用，聚合搜索多线路切换，支持下载转外部播放器，配置兼容安卓 TVBox 订阅', added:'2026-11-23', emoji:'🖥️', version:'v0.1.0', os:['Windows'], secret:'https://github.com/hgtuj5688/tvbox-desktop', quark:'https://pan.quark.cn/s/bc4d78618976', baidu:'https://pan.baidu.com/s/1oogCMkPv2XGmC-E_CtH18g?pwd=65bt', uc:'https://drive.uc.cn/s/f3580cfe84c84' },
       { name:'什锦铺', desc:'短剧漫剧免费追，自动记住看到哪、下次接着播，还能顺便看小说听有声书，安卓和 Windows 都能装', added:'2026-11-22', img:'icons/shenjinpu.png', version:'v1.0.205', os:['安卓','Windows'], quark:'https://pan.quark.cn/s/06f31c2864ec', baidu:'https://pan.baidu.com/s/1ScYdG6kOB_OIomJzbXBHFQ?pwd=nbbq', uc:'https://drive.uc.cn/s/4ee036b8a0ac4' },
