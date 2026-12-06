@@ -59,6 +59,7 @@ const SECTIONS = [
   {
     id:'video', icon:'🎬', name:'影视专区', desc:'聚合影视资源', added:'2026-10-04', color:'#ef4444', soft:'#fef2f2',
     tools:[
+      { name:'MyDouyin', desc:'抖音红果B站YouTube等七平台合一桌面客户端，Go原生免模拟器，硬解不卡、弹幕4K无广告', added:'2026-12-06', emoji:'📺', os:['Windows','macOS'], secret:'https://github.com/margbug01/MyDouyin', quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' },
       { name:'找剧AI', desc:'AI 全网搜剧在线看：输入片名直接播，电视剧电影动漫综艺短剧全都有，还有 AI 漫剧，免安装打开就能看', added:'2026-11-23', emoji:'📺', web:'https://zhaoju4.com/' },
       { name:'TVBox Desktop', desc:'TVBox 桌面版：电脑上看短剧剧集直播，内置公开源开箱即用，聚合搜索多线路切换，支持下载转外部播放器，配置兼容安卓 TVBox 订阅', added:'2026-11-23', emoji:'🖥️', version:'v0.1.0', os:['Windows'], secret:'https://github.com/hgtuj5688/tvbox-desktop', quark:'https://pan.quark.cn/s/bc4d78618976', baidu:'https://pan.baidu.com/s/1oogCMkPv2XGmC-E_CtH18g?pwd=65bt', uc:'https://drive.uc.cn/s/f3580cfe84c84' },
       { name:'什锦铺', desc:'短剧漫剧免费追，自动记住看到哪、下次接着播，还能顺便看小说听有声书，安卓和 Windows 都能装', added:'2026-11-22', img:'icons/shenjinpu.png', version:'v1.0.205', os:['安卓','Windows'], quark:'https://pan.quark.cn/s/06f31c2864ec', baidu:'https://pan.baidu.com/s/1ScYdG6kOB_OIomJzbXBHFQ?pwd=nbbq', uc:'https://drive.uc.cn/s/4ee036b8a0ac4' },
@@ -251,6 +252,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-06', type:'new', section:'video', title:'影视专区新增：MyDouyin', desc:'开源原生七合一视频桌面客户端：抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox 影视七种模式一个窗口切换。Go + MyGo 构建，非 Electron、免安卓模拟器、免额外装 FFmpeg，系统硬解不写盘，拖动进度条不卡顿，支持弹幕、评论与 4K 画质、无广告；Windows 10/11 x64 与 macOS（Apple 芯片 / Intel）双端可用。',
+    link:{ quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' } },
   { date:'2026-12-04', type:'new', section:'novel', title:'小说区新增 5 个在线看书网站', desc:'奇书网（EPUB/MOBI/TXT 电子书下载）、69书吧（热门小说在线读+书架追更）、天天看小说（推荐榜+连载追更，支持繁简切换）、速读谷（玄幻仙侠都市分类+完结书）、得奇小说网（书库排行全本搜索），全是网页在线站，浏览器打开就能看，卡片内点「链接直达」进入。' },
   { date:'2026-12-03', type:'new', section:'software', title:'实用软件区新增：Clack Clack', desc:'键鼠同步桌宠，你敲键盘它也敲键盘。三只猫交替伸爪敲键、浮出键名，换猫还有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动、不上传输入内容。Windows 10/11 与 macOS（Apple 芯片 / Intel）安装包已按设备系统分目录整理。',
     link:{ quark:'https://pan.quark.cn/s/a5e15b2fd558' } },
