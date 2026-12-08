@@ -12,6 +12,7 @@ const SECTIONS = [
   {
     id:'novel', icon:'📖', name:'小说专区', desc:'免费看小说、下小说', added:'2026-10-04', color:'#3b82f6', soft:'#eff6ff',
     tools:[
+      { name:'CopyCopy', desc:'漫画和轻小说一个 App 都能看，字体排版颜色随便调，繁体一键转简体，免登录加书架还能离线', added:'2026-12-08', img:'icons/copycopy.png', version:'v1.0.0', os:['安卓'], secret:'https://github.com/sui1559/Copycopy', quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' },
       { name:'轻小说打包器', desc:'哔哩轻小说、轻小说文库一键打包成 EPUB，封面插图目录齐全，支持分卷合并。网盘已按平台分好文件夹', added:'2026-11-22', emoji:'📚', version:'v0.2.50', os:['Windows','macOS','Linux'], secret:'https://github.com/montaro2017/bili_novel_packer/releases', quark:'https://pan.quark.cn/s/50af4cf0944d', baidu:'https://pan.baidu.com/s/1UG8c8U16UjAygKvFQE1lLA?pwd=vwww', uc:'https://drive.uc.cn/s/3486bd46984b4' },
       { name:'轻小说文库', desc:'Wenku8 重写版，翻页跟手，支持本地导入与自定义书源。附 0.3.7 版（唯一带书源），装好勿更新', added:'2026-11-05', img:'icons/wenku8.png', os:['安卓'], secret:'https://github.com/mikufoxxx/Wenku8_Flutter', quark:'https://pan.quark.cn/s/e11bcee402cc', baidu:'https://pan.baidu.com/s/1WAOVg4K63DiiFuZJ0-nrmA?pwd=im85', uc:'https://drive.uc.cn/s/0847d31cfc284' },
       { name:'阅读 MD3 版', desc:'开源阅读 MD3 重构版，MD3 全新界面，免费无广告，附 2000+ 书源，支持自定义书源规则', added:'2026-11-01', img:'icons/yuedu-md3.png', os:['安卓'], secret:'https://github.com/HapeLee/legado-with-MD3', quark:'https://pan.quark.cn/s/4d0d9c4932a2', baidu:'https://pan.baidu.com/s/1pLV-g_1nC1a217POTzXOlA?pwd=nav7', uc:'https://drive.uc.cn/s/38fbb925c57d4' },
@@ -84,6 +85,7 @@ const SECTIONS = [
   {
     id:'comic', icon:'📚', name:'漫画专区', desc:'漫画资源', added:'2026-10-04', color:'#f59e0b', soft:'#fffbeb',
     tools:[
+      { name:'CopyCopy', desc:'条漫滑到底自动接下一话，翻页缩放都顺手，图片预加载不卡，线路卡了会自动换，还不到 20 兆', added:'2026-12-08', img:'icons/copycopy.png', version:'v1.0.0', os:['安卓'], secret:'https://github.com/sui1559/Copycopy', quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' },
       { name:'什锦铺', desc:'漫画集中浏览、离线缓存，看完漫画还能接着追短剧看小说，一个应用全占', added:'2026-11-22', img:'icons/shenjinpu.png', version:'v1.0.205', os:['安卓','Windows'], quark:'https://pan.quark.cn/s/06f31c2864ec', baidu:'https://pan.baidu.com/s/1ScYdG6kOB_OIomJzbXBHFQ?pwd=nbbq', uc:'https://drive.uc.cn/s/4ee036b8a0ac4' },
       { name:'Sparkle', desc:'漫画聚合阅读器，看热门 / 找漫画 / 畅销榜 / 全网热议，也能下载离线看', added:'2026-10-11', img:'icons/sparkle.png', os:['安卓'], quark:'https://pan.quark.cn/s/3e86c984820f', baidu:'https://pan.baidu.com/s/1DJbbLI_O8wGfA9KUh5Tzmg?pwd=mwki', uc:'https://drive.uc.cn/s/79784cff81f44' },
       { name:'抱走漫画', desc:'免费无广告的多源漫画聚合阅读器，装完直接看，离线也能缓存下载', added:'2026-10-05', img:'icons/baozoumanhua.png', version:'1.0.7', os:['安卓'], secretText:'QQ 群文件', quark:'https://pan.quark.cn/s/b3c9435bd0a4', baidu:'https://pan.baidu.com/s/1rLGyBCQYtHYV_NV9g1xZNw?pwd=1o1m', uc:'https://drive.uc.cn/s/43b9b1a99c944' },
@@ -252,6 +254,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-08', type:'new', section:'novel', title:'小说区、漫画区新增：CopyCopy', desc:'一个 App 同时看漫画和轻小说，顶部一键切换；条漫竖滑到底自动接下一话，图片预加载一路刷不用停。小说阅读器能调字体、颜色、排版，繁体一键转简体；内置 6 个高速节点，线路卡了自动换，还能一键测速。免登录加书架、批量离线下载，出门没网也能看。安卓 8.0 以上可用，安装包不到 20 兆。',
+    link:{ quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' } },
   { date:'2026-12-06', type:'new', section:'video', title:'影视专区新增：MyDouyin', desc:'开源原生七合一视频桌面客户端：抖音、红果短剧、TikTok、哔哩哔哩、YouTube、人人视频、TVBox 影视七种模式一个窗口切换。Go + MyGo 构建，非 Electron、免安卓模拟器、免额外装 FFmpeg，系统硬解不写盘，拖动进度条不卡顿，支持弹幕、评论与 4K 画质、无广告；Windows 10/11 x64 与 macOS（Apple 芯片 / Intel）双端可用。',
     link:{ quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' } },
   { date:'2026-12-04', type:'new', section:'novel', title:'小说区新增 5 个在线看书网站', desc:'奇书网（EPUB/MOBI/TXT 电子书下载）、69书吧（热门小说在线读+书架追更）、天天看小说（推荐榜+连载追更，支持繁简切换）、速读谷（玄幻仙侠都市分类+完结书）、得奇小说网（书库排行全本搜索），全是网页在线站，浏览器打开就能看，卡片内点「链接直达」进入。' },
