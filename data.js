@@ -60,6 +60,7 @@ const SECTIONS = [
   {
     id:'video', icon:'🎬', name:'影视专区', desc:'聚合影视资源', added:'2026-10-04', color:'#ef4444', soft:'#fef2f2',
     tools:[
+      { name:'TVAPP', desc:'电视盒子软件合集：影视、直播、唱歌、工具、游戏全有，两百多个 APP 分好类放网盘，挑着装就行，用不了的标了记号', added:'2026-12-10', img:'icons/tvapp.png', os:['安卓','Android TV'], secret:'https://github.com/youhunwl/TVAPP', quark:'https://pan.quark.cn/s/8127cf0fbcd8' },
       { name:'影视仓', desc:'TVBox 内置配置版，装上就能看。电影剧集综艺动漫 + 电视直播 + 豆瓣热榜，多线路切换', added:'2026-10-14', pin:1, img:'icons/yingshichang.png', os:['安卓','Android TV'], secret:'https://github.com/jinenge/tvbox?tab=readme-ov-file', quark:'https://pan.quark.cn/s/fcac31a0611f', baidu:'https://pan.baidu.com/s/1D1P7Xt3RedOtzsTUShMhXA?pwd=6afg', uc:'https://drive.uc.cn/s/0ac1d98432294' },
       { name:'MyDouyin', desc:'抖音、红果短剧、TikTok、B站、YouTube、人人视频、TVBox 七个平台合成一个电脑软件，随手切换不卡顿，弹幕、4K、没广告全都有', added:'2026-12-06', img:'icons/mydouyin.png', os:['Windows','macOS'], secret:'https://github.com/margbug01/MyDouyin', quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' },
       { name:'找剧AI', desc:'AI 全网搜剧在线看：输入片名直接播，电视剧电影动漫综艺短剧全都有，还有 AI 漫剧，免安装打开就能看', added:'2026-11-23', emoji:'📺', web:'https://zhaoju4.com/' },
@@ -254,6 +255,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-10', type:'new', section:'video', title:'影视专区新增：TVAPP 电视盒子软件合集', desc:'200 多款安卓电视 / 盒子应用一次性打包：影视、电视直播、K歌、娱乐、实用工具、教育、运动健身、TVBox 八个分类分好放网盘，附一份 111 款软件的一览表，装前先看说明按机型挑包，用不了的已标注。',
+    link:{ quark:'https://pan.quark.cn/s/8127cf0fbcd8' } },
   { date:'2026-12-09', type:'update', section:'novel', title:'番茄小说下载器更新至 2026.11.28-430', desc:'上游继续高频发版，最新构建 r899 已出：Windows、macOS、Linux、安卓、iOS 全平台支持，安卓区分 64 位 / 32 位 / x86_64 架构，按设备选对应安装包即可。',
     link:{ quark:'https://pan.quark.cn/s/867ce5b0aad5', baidu:'https://pan.baidu.com/s/1Rg_Ffo3vqfSU4EdQVlJPhA?pwd=f46i', uc:'https://drive.uc.cn/s/2a09d6d4d86c4' } },
   { date:'2026-12-09', type:'update', section:'novel', title:'阅读 MD3 版更新至 3.26.34', desc:'MD3 重构版有新构建，界面更清爽、翻页更顺手；附 2000+ 可用书源，支持自定义书源规则与 TXT/EPUB 本地阅读，安卓直接装即可。',
