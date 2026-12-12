@@ -44,7 +44,7 @@ const SECTIONS = [
   {
     id:'music', icon:'🎵', name:'音乐专区', desc:'免费听歌、下歌', added:'2026-10-04', color:'#8b5cf6', soft:'#f5f3ff',
     tools:[
-      { name:'洛雪音乐', desc:'很多人都在用的音乐播放器，导入音源就能听。音源站把常见音源收在一起，每 4 小时检测一次，不用一个个导进播放器试；网盘里带全平台安装包和音源导入教程', added:'2026-12-12', img:'icons/lxmusic.png', version:'v2.12.7', os:['Windows','macOS','Linux','安卓'], secret:'https://anhe-player.loc.cc/sources/', secretText:'音源检测站', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4', uc:'https://drive.uc.cn/s/3ac5758938734' },
+      { name:'洛雪音乐（含音源）', desc:'Github 上狂揽 56.2K 颗星，导入音源就能听。音源站把常见音源收在一起，每 4 小时检测一次，不用一个个导进播放器试；网盘里带全平台安装包和音源导入教程', added:'2026-12-12', img:'icons/lxmusic.png', version:'v2.12.7', os:['Windows','macOS','Linux','安卓'], secret:'https://anhe-player.loc.cc/sources/', secretText:'音源检测站', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4', uc:'https://drive.uc.cn/s/3ac5758938734' },
       { name:'BMSC', desc:'聚合 B 站海量音乐，零广告支持批量下载，需登录 B 站，25MB 轻量', added:'2026-11-05', img:'icons/bmsc.png', os:['安卓'], secret:'https://github.com/u2x1/bmsc', quark:'https://pan.quark.cn/s/0bf18962c528', baidu:'https://pan.baidu.com/s/1esy1MdxoGFtizmNF3_lSpw?pwd=dmfm', uc:'https://drive.uc.cn/s/28b98f6341d74' },
       { name:'MusicFind 音乐搜索', desc:'300+热门歌手 MP3 合集，10万+单曲在线搜索；69 个精选歌单，夸克百度双通道下载', added:'2026-11-01', emoji:'🎵', web:'https://www.hxxsz666.vip/' },
       { name:'MoeKoeMusic', desc:'酷狗概念版开源音乐播放器，GitHub 6000+ star。登录酷狗账号直接同步歌单收藏与听歌时长，无社交功能、官方服务器直连，支持标准 / 高频 / FLAC / Hi-Res 音质', added:'2026-10-14', img:'icons/moekoe.png', version:'v1.7.1', os:['Windows','macOS'], secret:'https://github.com/MoeKoeMusic/MoeKoeMusic', quark:'https://pan.quark.cn/s/a45888fd2f22', baidu:'https://pan.baidu.com/s/1uBPlFqU0HbEjG5sS-KyUDw?pwd=dmpi', uc:'https://drive.uc.cn/s/512d5a99beae4' },
@@ -256,7 +256,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
-  { date:'2026-12-12', type:'new', section:'music', title:'音乐专区新增：洛雪音乐', desc:'电脑和安卓手机都能用，导入音源就能搜歌听歌。附一个每 4 小时检测一次的音源站，常见音源收在一起，不用一个个拿去播放器试；网盘里还带全平台安装包和音源导入教程。',
+  { date:'2026-12-12', type:'new', section:'music', title:'音乐专区新增：洛雪音乐（含音源）', desc:'电脑和安卓手机都能用，导入音源就能搜歌听歌。附一个每 4 小时检测一次的音源站，常见音源收在一起，不用一个个拿去播放器试；网盘里还带全平台安装包和音源导入教程。',
     link:{ uc:'https://drive.uc.cn/s/3ac5758938734', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4' } },
   { date:'2026-12-10', type:'new', section:'video', title:'影视专区新增：TVAPP 电视盒子软件合集', desc:'200 多款安卓电视 / 盒子应用一次性打包：影视、电视直播、K歌、娱乐、实用工具、教育、运动健身、TVBox 八个分类分好放网盘，附一份 111 款软件的一览表，装前先看说明按机型挑包，用不了的已标注。',
     link:{ quark:'https://pan.quark.cn/s/8127cf0fbcd8' } },
