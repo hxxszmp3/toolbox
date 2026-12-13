@@ -187,7 +187,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     tools:[
-      { name:'Roomy（C盘清理工具）', desc:'C 盘满了不知道啥占地方？扫一遍，用大白话告诉你哪些能放心删：更新残留、应用缓存、浏览器缓存、下载文件都分好类，默认只勾安全的，删之前先给你看能腾出多少，确认了才动，删错还能从回收站找回', added:'2026-12-13', img:'icons/roomy.png', os:['Windows'], quark:'https://pan.quark.cn/s/0dbd20822ec7' },
+      { name:'Roomy（C盘清理工具）', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回', added:'2026-12-13', img:'icons/roomy.png', os:['Windows'], quark:'https://pan.quark.cn/s/0dbd20822ec7' },
       { name:'Clack Clack', desc:'键鼠同步桌宠，你敲键盘它也敲。三只猫交替伸爪敲键、浮出键名，换猫有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动，不上传输入内容', added:'2026-12-03', nofold:1, img:'icons/clackclack.png', version:'v0.2.40', os:['Windows','macOS'], secret:'https://github.com/Chingyim/Clack-Clack', quark:'https://pan.quark.cn/s/a5e15b2fd558' },
       { name:'随身听书', desc:'开源聚合听书播放器，40 个书源插件导入即用，分类找书多源搜索，网盘和本地音频都能听，支持离线下载', added:'2026-11-23', img:'icons/suishentingshu.png', version:'v5.6', os:['Windows','macOS','安卓','iOS'], secret:'https://github.com/whykang/ssts', quark:'https://pan.quark.cn/s/f2a8ec3ce83b' },
       { name:'RVCmax 2026 变声器', desc:'2026 最新版 RVC 变声器，实时变声与模型训练都支持，完全免费无内购', added:'2026-11-16', emoji:'🎤', os:['Windows'], quark:'https://pan.quark.cn/s/d25861e8d2ca' },
@@ -257,7 +257,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
-  { date:'2026-12-13', type:'new', section:'software', title:'实用软件新增：Roomy（C盘清理工具）', desc:'C 盘满了不知啥占地方？Roomy 扫一遍，用大白话告诉你哪些能放心删：更新残留、应用缓存、浏览器缓存分好类，默认只勾安全的，删前先给你看能腾多少，确认才动手，删错还能从回收站找回。',
+  { date:'2026-12-13', type:'new', section:'software', title:'实用软件新增：Roomy（C盘清理工具）', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回。',
     link:{ quark:'https://pan.quark.cn/s/0dbd20822ec7' } },
   { date:'2026-12-12', type:'new', section:'music', title:'音乐专区新增：洛雪音乐（含音源）', desc:'电脑和安卓手机都能用，导入音源就能搜歌听歌。附一个每 4 小时检测一次的音源站，常见音源收在一起，不用一个个拿去播放器试；网盘里还带全平台安装包和音源导入教程。',
     link:{ uc:'https://drive.uc.cn/s/3ac5758938734', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4' } },
