@@ -82,7 +82,8 @@ body{
 a{color:inherit;text-decoration:none}
 button{font-family:inherit;cursor:pointer;border:none;background:none;color:inherit}
 
-/* ===================== 顶部（品牌 + 搜索 + 分类 tab）===================== */
+/* ===================== 顶部（品牌 + 搜索）=====================
+   分区入口已搬到首页 Hero 下方，头部不再有常驻侧栏 / 分类 tab */
 .header-wrap{position:sticky;top:0;z-index:50;background:var(--card);border-bottom:1px solid var(--border)}
 .site-header{display:flex;align-items:center;gap:16px;padding:14px 24px}
 .brand{display:flex;align-items:center;gap:12px;cursor:pointer;user-select:none}
@@ -96,21 +97,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .search input:focus{border-color:var(--primary);background:var(--card);box-shadow:0 0 0 3px rgba(79,70,229,.14)}
 .search .s-ico{position:absolute;left:13px;top:50%;transform:translateY(-50%);color:var(--text-3);font-size:15px}
 
-.tabbar{border-top:1px solid var(--border)}
-.tabbar-inner{display:flex;flex-wrap:wrap;gap:6px;padding:10px 24px}
-.tab{
-  flex:none;display:flex;align-items:center;gap:4px;
-  padding:5px 11px;border-radius:16px;font-size:13px;font-weight:500;
-  color:var(--text-2);background:var(--card);border:1px solid var(--border);
-  transition:all .15s;white-space:nowrap;
-}
-.tab:hover{border-color:var(--primary);color:var(--primary)}
-.tab.active{background:var(--primary);color:#fff;border-color:var(--primary);font-weight:600}
-.tab-icon{font-size:15px}
-.tab-count{font-size:10.5px;background:rgba(0,0,0,.07);border-radius:10px;padding:0 5px;line-height:1.6}
-.tab.active .tab-count{background:rgba(255,255,255,.22)}
-/* 侧栏底部签名：仅桌面端显示（≥1024px 媒体查询里放开） */
-.side-foot{display:none}
 
 /* ===================== 内容 ===================== */
 .content{max-width:1080px;margin:0 auto;padding:24px 24px 60px;width:100%}
@@ -180,28 +166,32 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   }
 }
 
-/* ---------- 首页：专区导览卡片 ---------- */
-.home-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:32px 0 16px}
-.home-lead h2{font-size:22px;font-weight:800;letter-spacing:-.02em}
+/* ---------- 首页：专区入口列表（从侧栏搬下来的紧凑版） ---------- */
+.home-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:30px 0 14px}
+.home-lead h2{font-size:21px;font-weight:800;letter-spacing:-.02em}
 .home-lead span{font-size:13px;color:var(--text-3)}
-.home-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(258px,1fr));gap:14px}
-.sec-card{
-  position:relative;overflow:hidden;text-align:left;cursor:pointer;
-  background:var(--card);border:1px solid var(--border);border-radius:16px;
-  padding:20px;display:flex;flex-direction:column;gap:10px;
-  box-shadow:var(--shadow);
-  transition:transform .22s cubic-bezier(.2,.7,.3,1),box-shadow .22s,border-color .22s;
+.sec-links{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.sec-link{
+  display:flex;align-items:center;gap:10px;text-align:left;cursor:pointer;
+  background:var(--card);border:1px solid var(--border);border-radius:12px;
+  padding:12px 13px;box-shadow:var(--shadow);
+  transition:transform .18s,border-color .18s,background .18s,box-shadow .18s;
 }
-.sec-card:hover{transform:translateY(-3px);box-shadow:0 14px 34px rgba(16,24,40,.11);border-color:var(--border-2)}
-.sc-bar{position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:.6}
-.sc-top{display:flex;align-items:center;gap:12px}
-.sc-ico{width:46px;height:46px;border-radius:13px;flex:none;display:flex;align-items:center;justify-content:center;font-size:24px;background:var(--accent-soft)}
-.sc-name{font-size:17px;font-weight:750;letter-spacing:-.01em;color:var(--text)}
-.sc-count{margin-left:auto;font-size:11px;font-weight:700;color:var(--text-3);background:var(--soft-btn);border-radius:999px;padding:2px 9px;white-space:nowrap}
-.sc-desc{font-size:13px;color:var(--text-2);line-height:1.65;min-height:43px}
-.sc-foot{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--accent);border-top:1px solid var(--border);padding-top:10px}
-.sc-arrow{margin-left:auto;font-size:15px;transition:transform .2s}
-.sec-card:hover .sc-arrow{transform:translateX(4px)}
+.sec-link:hover{transform:translateY(-2px);border-color:var(--accent);background:var(--accent-soft);box-shadow:0 10px 24px rgba(16,24,40,.09)}
+.sl-ico{width:34px;height:34px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;font-size:18px;background:var(--accent-soft)}
+.sl-txt{display:flex;flex-direction:column;gap:1px;min-width:0}
+.sl-name{font-size:13.5px;font-weight:700;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sl-count{font-size:11px;color:var(--text-3);font-weight:600}
+.sl-arrow{margin-left:auto;font-size:14px;color:var(--accent);flex:none;opacity:.65;transition:transform .18s,opacity .18s}
+.sec-link:hover .sl-arrow{transform:translateX(3px);opacity:1}
+@media (max-width:1023px){ .sec-links{grid-template-columns:repeat(3,minmax(0,1fr))} }
+@media (max-width:767px){
+  .sec-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .sec-link{padding:9px 10px;gap:8px}
+  .sl-ico{width:30px;height:30px;font-size:16px}
+  .sl-name{font-size:12.5px}
+  .sl-arrow{display:none}
+}
 
 /* 首页「最近更新」 */
 .home-upd{margin-top:36px;padding-top:24px;border-top:1px solid var(--border)}
@@ -774,15 +764,6 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .brand-icon{width:38px;height:38px;border-radius:10px;font-size:19px}
   .brand-name{font-size:18px}
   .search input{height:36px;font-size:13px}
-  /* 手机端分区保持 5 列两行（上五个、下五个），位置不变。
-     只压缩行内间距来降低头部高度，跳转定位由 scrollToElement 避让吸顶区解决。 */
-  .tabbar-inner{display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:5px 8px}
-  .tab{
-    flex-direction:column;gap:1px;padding:5px 2px;font-size:11px;
-    width:100%;justify-content:center;border-radius:11px;
-  }
-  .tab-count{display:none}
-  .tab-icon{font-size:16px}
   .content{padding:18px 14px 48px}
   .grid{grid-template-columns:1fr}
   .search{max-width:none}
@@ -793,68 +774,12 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .tool-dl .dl-tag{font-size:11px;padding:4px 8px;gap:4px}
   .tool-dl .dl-tag .btn-ico{width:11px;height:11px;padding:1px}
 }
-/* ===================== 桌面端左侧边栏 =====================
-   1024px 以上：整个 header-wrap 变成左侧固定栏 ——
-   上半是品牌 + 搜索框，下半是分区标签，竖向排列。
-   1024px 以下完全沿用原来的顶部横排（下面媒体查询里已有规则）。 */
+/* ===================== 桌面端：顶部横排 + 居中内容区 =====================
+   不再有常驻左侧栏；头部只放品牌与搜索，专区入口在首页 Hero 下方。 */
 @media (min-width:1024px){
-  :root{--side-w:200px}
-  .header-wrap{
-    position:fixed;left:0;top:0;bottom:0;width:var(--side-w);z-index:60;
-    display:flex;flex-direction:column;
-    background:var(--bg);border-right:1px solid var(--border);border-bottom:none;
-    overflow-y:auto;overscroll-behavior:contain;
-  }
-  /* 品牌区：图标与文字竖排，尺寸收小以适应窄栏 */
-  .site-header{
-    flex-direction:column;align-items:stretch;gap:14px;
-    padding:22px 16px 16px;border-bottom:1px solid var(--border);
-  }
-  .brand{gap:10px}
-  .brand-icon{width:38px;height:38px;border-radius:11px}
-  .brand-icon svg{width:21px!important;height:21px!important}
-  .brand-name{font-size:17px}
-  .brand-domain{font-size:11px;line-height:1.5;margin-top:2px}
-  /* 搜索框占满侧栏宽度，用白底浮起来 */
-  .search{max-width:none;margin-left:0}
-  .search input{height:38px;font-size:13.5px;padding:0 12px 0 34px;background:var(--card);border:1px solid var(--border)}
-  .search .s-ico{left:11px;font-size:14px}
-  /* 分区标签：纵向排列，默认融进背景，激活项淡底 + 左侧竖条 */
-  .tabbar{border-top:none;background:transparent;flex:1}
-  .tabbar-inner{
-    display:flex;flex-direction:column;flex-wrap:nowrap;
-    gap:2px;padding:14px 10px;
-  }
-  .tab{
-    width:100%;flex:none;justify-content:flex-start;gap:10px;
-    padding:9px 12px;border-radius:9px;font-size:13.5px;
-    background:transparent;border-color:transparent;position:relative;
-    transition:background .16s,color .16s;
-  }
-  .tab:hover{background:var(--soft-btn);color:var(--text);border-color:transparent}
-  .tab.active{background:var(--primary-soft);color:var(--primary);font-weight:700;border-color:transparent}
-  .tab.active::before{
-    content:'';position:absolute;left:0;top:50%;transform:translateY(-50%);
-    width:3px;height:20px;border-radius:0 3px 3px 0;background:var(--primary);
-    box-shadow:0 0 0 1px var(--primary-soft);
-  }
-  .tab.active .tab-count{background:rgba(79,70,229,.14);color:var(--primary)}
-  .tab span:nth-child(2){flex:1;text-align:left}
-  .tab-icon{font-size:16px;flex:none}
-  .tab-count{flex:none}
-  /* 侧栏底部轻签名，撑起下方留白 */
-  .side-foot{
-    display:block;margin-top:auto;padding:14px 16px 16px;
-    border-top:1px solid var(--border);
-    font-size:11px;line-height:1.7;color:var(--text-3);
-  }
-  .side-foot b{color:var(--text-2);font-weight:600}
-  /* width 必须是 auto：block 元素的 auto 宽度会自动扣掉 margin-left，
-     原来的 width:100% 会让内容整体右移后右侧溢出、看起来比头部还靠左 */
-  .content{margin-left:var(--side-w);width:auto;max-width:none;
-           padding-left:24px;padding-right:24px}
-  .content>*{max-width:1440px;margin-left:auto;margin-right:auto}
-  .footer{margin-left:var(--side-w)}
+  .site-header{max-width:1200px;margin:0 auto;padding:16px 28px}
+  .content{max-width:1200px;padding-left:28px;padding-right:28px}
+  .search{max-width:460px}
 }
 
 </style>
@@ -875,10 +800,6 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
       <input id="search" type="text" placeholder="全局搜索工具…" autocomplete="off">
     </div>
   </header>
-  <nav class="tabbar">
-    <div class="tabbar-inner" id="tabbar"></div>
-  </nav>
-  <div class="side-foot"><b>免费分享 · 仅供学习研究</b><br>© 2026 来点工具 · ldgj.xyz</div>
 </div>
 
 <main class="content" id="content"></main>
@@ -939,7 +860,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261214g"></script>
+<script src="data.js?v=20261214h"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -973,7 +894,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 })();
 </script>
 <script>
-/* 每页卡片数：桌面端（≥1024px，左侧边栏布局）12 张，手机端保持 10 张 */
+/* 每页卡片数：宽屏 12 张，手机端 10 张 */
 const PAGE_SIZE_DESKTOP = 12;
 const PAGE_SIZE_MOBILE = 10;
 const PAGE_SIZE_BREAK = 1024;
@@ -982,7 +903,6 @@ function pageSize(){
 }
 
 /* ===================== 渲染 ===================== */
-const tabbar = document.getElementById('tabbar');
 const content = document.getElementById('content');
 const searchInput = document.getElementById('search');
 let currentId = SECTIONS[0].id;
@@ -1011,17 +931,6 @@ function setHash(id){
   catch(e){ location.hash = id; }
 }
 function goHome(){ setHash('home'); renderHome(); }
-
-function renderTabs(){
-  tabbar.innerHTML = `<button class="tab home-tab" data-home="1">
-      <span class="tab-icon">⌂</span><span>首页</span>
-    </button>` + SECTIONS.map(s => `
-    <button class="tab" data-id="${s.id}">
-      <span class="tab-icon">${s.icon}</span>
-      <span>${s.name}</span>
-      <span class="tab-count">${s.tools.length}</span>
-    </button>`).join('');
-}
 
 /* ===================== 顶部更新滚动条 ===================== */
 const TICKER_HOLD = 2000;   /* 未溢出时每条停留时长（毫秒），按需求至少 2s */
@@ -1428,13 +1337,8 @@ function paginationHTML(totalPages, page){
   </div>`;
 }
 
-function setActiveTab(id){
-  document.querySelectorAll('.tab').forEach(el => {
-    const on = el.dataset.id === id;
-    el.classList.toggle('active', on);
-    if (on) el.scrollIntoView({ block:'nearest', inline:'nearest' });
-  });
-}
+/* 分类入口已移入首页内容区，头部不再有 tab；保留空实现兼容旧调用点 */
+function setActiveTab(id){}
 
 /* ===================== 更新动态抽屉 ===================== */
 function formatDate(d){
@@ -1519,19 +1423,18 @@ function toggleUpdates(){
   else openUpdates();
 }
 
-/* ===================== 首页（门户） =====================
-   Hero + 各专区介绍卡片 + 最近更新；点专区卡片进专区详情页 */
-function sectionCardHTML(s){
-  return `<button type="button" class="sec-card" data-section="${s.id}"
-    style="--accent:${s.color};--accent-soft:${s.soft};--accent-border:${s.color}55">
-    <span class="sc-bar"></span>
-    <span class="sc-top">
-      <span class="sc-ico">${s.icon}</span>
-      <span class="sc-name">${esc(s.name)}</span>
-      <span class="sc-count">${s.tools.length} 款</span>
+/* ===================== 首页（落地页） =====================
+   Hero 保持原样不变；下面接从侧栏搬下来的专区入口列表 + 最近更新。
+   点任一专区进第二层详情页，第二层不会再出现本页任何内容。 */
+function sectionLinkHTML(s){
+  return `<button type="button" class="sec-link" data-section="${s.id}"
+    style="--accent:${s.color};--accent-soft:${s.soft}">
+    <span class="sl-ico">${s.icon}</span>
+    <span class="sl-txt">
+      <span class="sl-name">${esc(s.name)}</span>
+      <span class="sl-count">${s.tools.length} 款工具</span>
     </span>
-    <span class="sc-desc">${esc(s.desc)}</span>
-    <span class="sc-foot">进入专区<span class="sc-arrow">→</span></span>
+    <span class="sl-arrow">→</span>
   </button>`;
 }
 
@@ -1560,8 +1463,8 @@ function renderHome(opts = {}){
   setActiveTab('');
   const toolCount = SECTIONS.reduce((n, s) => n + s.tools.length, 0);
   content.innerHTML = `${heroHTML()}
-    <div class="home-lead"><h2>按分类逛逛</h2><span>${SECTIONS.length} 个专区 · 共 ${toolCount} 款工具</span></div>
-    <div class="home-grid">${SECTIONS.map(sectionCardHTML).join('')}</div>
+    <div class="home-lead"><h2>按分类逛逛</h2><span>${SECTIONS.length} 个专区 · 共 ${toolCount} 款工具 · 点一下就进专区</span></div>
+    <div class="sec-links">${SECTIONS.map(sectionLinkHTML).join('')}</div>
     ${homeUpdatesHTML()}`;
   const heroBtn = document.getElementById('heroSearch');
   if (heroBtn) heroBtn.addEventListener('click', () => {
@@ -1589,7 +1492,7 @@ function secDetailHTML(s){
           <div class="sec-detail-meta">
             <span>${s.tools.length} 款工具</span>
             ${recent ? `<span>最近更新 ${esc(recent.date.slice(5))}</span>` : ''}
-            <span>点击上方分区可快速切换</span>
+            <span>返回首页可重新选分类</span>
           </div>
         </div>
       </div>
@@ -1670,16 +1573,7 @@ function renderSearch(q){
 }
 
 /* ===================== 交互 ===================== */
-// 切换分区 / 回首页
-tabbar.addEventListener('click', e => {
-  const btn = e.target.closest('.tab');
-  if (!btn) return;
-  searchInput.value = '';
-  if (btn.dataset.home){ goHome(); return; }
-  renderSection(btn.dataset.id, 1);
-});
-
-// 点品牌 logo 回首页（桌面侧栏 / 移动端顶栏通用）
+// 点品牌 logo 回首页
 document.querySelector('.brand').addEventListener('click', () => {
   searchInput.value = '';
   goHome();
@@ -1966,7 +1860,6 @@ document.getElementById('pwInput').addEventListener('keydown', e => {
   if (e.key === 'Escape') closePassword();
 });
 
-renderTabs();
 syncHeaderHeight();
 renderViewFromHash({ scroll:false });
 
@@ -1986,18 +1879,15 @@ content.addEventListener('error', e => {
   if (img.parentNode) img.parentNode.replaceChild(span, img);
 }, true);
 
-/* 头部高度随标签换行变化，同步给滚动条吸顶偏移用。
-   桌面端（≥1024px）header-wrap 是左侧全高固定栏，不吸顶，
-   高度要归零，否则滚动定位会按整个视口高度来偏移。 */
+/* 头部是全宽 sticky 横排，把实际高度同步给滚动条吸顶偏移用 */
 function syncHeaderHeight(){
   const hw = document.querySelector('.header-wrap');
   if (!hw) return;
-  const h = window.innerWidth >= PAGE_SIZE_BREAK ? 0 : hw.offsetHeight;
-  document.documentElement.style.setProperty('--hdr-h', h + 'px');
+  document.documentElement.style.setProperty('--hdr-h', hw.offsetHeight + 'px');
 }
 window.addEventListener('resize', syncHeaderHeight);
 
-/* 跨越 1024px 断点时（桌面侧边栏 ↔ 顶部横排）每页卡片数会变，
+/* 跨越 1024px 断点时每页卡片数会变，
    需要按新的视口宽度重新渲染当前分区，否则页面会停留在旧的每页张数上。 */
 let lastPageSize = pageSize();
 let resizeTimer = null;
@@ -2019,10 +1909,8 @@ window.addEventListener('resize', () => {
 function stickyOffset(){
   const hdr = document.querySelector('.header-wrap');
   const tk = document.querySelector('.ticker');
-  /* 桌面端左侧栏是 fixed 全高，不占吸顶高度，只算更新滚动条 */
-  let h = (window.innerWidth >= PAGE_SIZE_BREAK)
-    ? 0
-    : (hdr ? hdr.getBoundingClientRect().height : 0);
+  /* 头部全宽 sticky，任何宽度下都要避让 */
+  let h = hdr ? hdr.getBoundingClientRect().height : 0;
   if (tk) h += tk.getBoundingClientRect().height;
   return h;
 }
