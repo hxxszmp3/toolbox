@@ -187,6 +187,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     tools:[
+      { name:'Arke（文件管理器）', desc:'Windows 文件管理器，把全盘秒搜、文件快速预览、批量删除这些本事合到一起，主打永远不卡，删两万个文件到回收站只要 0.2 秒，又快又好看', added:'2026-12-14', img:'icons/arke.png', version:'v0.12.3', os:['Windows'], secret:'https://github.com/Koimsurai/Arke', quark:'https://pan.quark.cn/s/a3a2aa3de349' },
       { name:'Roomy（C盘清理工具）', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回', added:'2026-12-13', img:'icons/roomy.png', os:['Windows'], secret:'https://roomy.krezio.xyz', secretText:'官网', quark:'https://pan.quark.cn/s/0dbd20822ec7' },
       { name:'Clack Clack', desc:'键鼠同步桌宠，你敲键盘它也敲。三只猫交替伸爪敲键、浮出键名，换猫有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动，不上传输入内容', added:'2026-12-03', nofold:1, img:'icons/clackclack.png', version:'v0.2.40', os:['Windows','macOS'], secret:'https://github.com/Chingyim/Clack-Clack', quark:'https://pan.quark.cn/s/a5e15b2fd558' },
       { name:'随身听书', desc:'开源聚合听书播放器，40 个书源插件导入即用，分类找书多源搜索，网盘和本地音频都能听，支持离线下载', added:'2026-11-23', img:'icons/suishentingshu.png', version:'v5.6', os:['Windows','macOS','安卓','iOS'], secret:'https://github.com/whykang/ssts', quark:'https://pan.quark.cn/s/f2a8ec3ce83b' },
@@ -257,6 +258,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-14', type:'new', section:'software', title:'实用软件新增：Arke（文件管理器）', desc:'Windows 上又快又好看的文件管理器，全盘秒搜、文件快速预览、批量删除都集成在一起，号称永远不卡。',
+    link:{ quark:'https://pan.quark.cn/s/a3a2aa3de349' } },
   { date:'2026-12-13', type:'new', section:'software', title:'实用软件新增：Roomy（C盘清理工具）', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回。',
     link:{ quark:'https://pan.quark.cn/s/0dbd20822ec7' } },
   { date:'2026-12-12', type:'new', section:'music', title:'音乐专区新增：洛雪音乐（含音源）', desc:'电脑和安卓手机都能用，导入音源就能搜歌听歌。附一个每 4 小时检测一次的音源站，常见音源收在一起，不用一个个拿去播放器试；网盘里还带全平台安装包和音源导入教程。',
