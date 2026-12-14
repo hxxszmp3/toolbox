@@ -265,7 +265,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* 单卡片视图：只居中放一张卡片，不铺网格、不带分页 */
 .single-card{max-width:560px;margin:0 auto}
 .single-card .tool{width:100%}
-.single-tip{text-align:center;color:var(--text-3);font-size:12.5px;margin-top:24px}
+.single-tip{text-align:center;margin-top:24px}
+.back-prev{font-size:12.5px;font-weight:700;color:var(--text-2);background:var(--card);
+  border:1px solid var(--border);border-radius:9px;padding:9px 16px;cursor:pointer;
+  transition:color .18s,border-color .18s,transform .18s}
+.back-prev:hover{color:var(--primary);border-color:var(--primary);transform:translateY(-2px)}
 /* 移动端菜单：点「☰ 菜单」展开，可跳其他分区或返回主页 */
 .menu-toggle{display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;
   color:var(--primary);background:var(--primary-soft);border:1px solid rgba(79,70,229,.2);
@@ -329,15 +333,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sp-meta span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72);
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
   padding:4px 11px;border-radius:999px}
+.sp-mini{display:none}
 .sp-watermark{position:absolute;right:44px;top:50%;transform:translateY(-50%);font-size:150px;
   opacity:.07;filter:grayscale(1);pointer-events:none;z-index:1;line-height:1}
 .sp-ring{position:absolute;right:-60px;top:-90px;width:280px;height:280px;
   border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
 @media (max-width:767px){
-  .sec-poster{padding:26px 22px 24px;border-radius:16px}
-  .sp-ico{width:48px;height:48px;font-size:25px;border-radius:13px}
-  .sp-desc{font-size:13px}
-  .sp-watermark{display:none}
+  /* 海报压成约 1/3 高的紧凑横条，并常驻页面顶部（避让吸顶头部） */
+  .sec-poster{
+    position:sticky;top:var(--hdr-h,57px);z-index:30;
+    display:flex;align-items:center;
+    padding:10px 14px;border-radius:12px;margin-bottom:14px;
+    box-shadow:0 6px 18px rgba(0,0,0,.18);
+  }
+  .sp-in{display:flex;align-items:center;gap:10px;width:100%;max-width:none}
+  .sp-eyebrow,.sp-desc,.sp-meta,.sp-watermark,.sp-ring{display:none}
+  .sp-title-row{gap:9px;margin:0;min-width:0}
+  .sp-ico{width:34px;height:34px;font-size:19px;border-radius:9px}
+  .sp-title{font-size:17px;letter-spacing:-.01em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .sp-mini{display:block;margin-left:auto;flex:none;font-size:11px;font-weight:700;
+    color:rgba(255,255,255,.6);white-space:nowrap}
 }
 @media (prefers-color-scheme: dark){.sec-poster{background:#0e1015;border-color:#262a33}}
 
@@ -345,24 +360,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .chip-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
 .chip-lead h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .chip-lead span{font-size:12.5px;color:var(--text-3)}
-/* 固定列宽网格：每个胶囊同宽同高，长名称省略号，整行整齐对齐 */
-.tool-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:9px}
+/* 固定列宽 + 统一行高：所有胶囊完全等大；名称自动换行完整显示，不省略 */
+.tool-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr;gap:9px}
 .tool-chip{
   display:flex;align-items:center;gap:8px;cursor:pointer;
-  width:100%;height:42px;min-width:0;overflow:hidden;
+  width:100%;height:100%;min-height:56px;min-width:0;
   background:var(--card);border:1px solid var(--border);border-radius:9px;
-  padding:0 11px;font-size:13px;font-weight:600;color:var(--text);text-align:left;
+  padding:9px 11px;font-size:13px;font-weight:600;color:var(--text);text-align:left;
   box-shadow:0 1px 2px rgba(16,24,40,.03);
   transition:border-color .16s,transform .16s,box-shadow .16s;
 }
 .tool-chip:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.09)}
 .tc-ico{width:20px;height:20px;flex:none;object-fit:cover;border-radius:5px;display:block;background:var(--soft-btn)}
 .tc-emoji{width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px}
-.tc-name{flex:0 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tc-name{display:block;white-space:normal;overflow:visible;text-overflow:clip;
+  word-break:break-word;line-height:1.35;font-size:12.5px}
 .tc-new{font-size:9px;font-weight:800;color:#fff;background:var(--primary);border-radius:4px;padding:1px 4px;flex:none}
 @media (max-width:767px){
   .tool-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
-  .tool-chip{height:44px;padding:0 10px;font-size:12.5px}
+  .tool-chip{min-height:58px;padding:9px 10px;font-size:12.5px}
 }
 
 /* 「其他专区」区块已下线：切专区统一走返回首页 / 手机端菜单 */
@@ -983,7 +1000,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261214k"></script>
+<script src="data.js?v=20261214l"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1063,16 +1080,24 @@ function parseHash(){
   }
   if (h.indexOf('cards/') === 0){
     const id = h.slice(6);
-    if (SECTIONS.some(s => s.id === id)) return { view:'cards', id };
+    if (SECTIONS.some(s => s.id === id)){
+      /* 手机端不提供「整页卡片」视图（含旧缓存链接）：一律回专区索引，
+         避免点胶囊后又出现全部卡片 */
+      if (window.innerWidth <= 767) return { view:'index', id };
+      return { view:'cards', id };
+    }
   }
   if (SECTIONS.some(s => s.id === h)) return { view:'index', id:h };
   return { view:'home', id:'' };
 }
 function hashView(){ return parseHash().view; }
 const isHome = () => hashView() === 'home';
+/* 记录站内 pushState 次数：点「返回上一页」时据此判断能否安全 history.back() */
+let navDepth = 0;
 function setHash(id){
-  try { if (location.hash.slice(1) !== id) history.pushState(null, '', '#' + id); }
-  catch(e){ location.hash = id; }
+  try {
+    if (location.hash.slice(1) !== id){ history.pushState(null, '', '#' + id); navDepth++; }
+  } catch(e){ location.hash = id; }
 }
 function goHome(){ setHash('home'); renderHome(); }
 
@@ -1649,6 +1674,7 @@ function secPosterHTML(s){
         ${recent ? `<span>最近更新 ${esc(recent.date.slice(5))}</span>` : ''}
         <span>点下方工具名看详细卡片</span>
       </div>
+      <span class="sp-mini">${s.tools.length} 款工具</span>
     </div>
   </section>`;
 }
@@ -1658,7 +1684,7 @@ function chipHTML(t, s){
     ? `<img class="tc-ico" src="${t.img}" alt="" loading="lazy">`
     : `<span class="tc-emoji">${t.emoji || s.icon}</span>`;
   const fresh = isNewTool(t) ? '<span class="tc-new">NEW</span>' : '';
-  return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}" title="${esc(t.name)}">${ico}<span class="tc-name">${esc(t.name)}</span>${fresh}</button>`;
+  return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}" title="${esc(t.name)}">${ico}<span class="tc-txt"><span class="tc-name">${esc(t.name)}</span>${fresh}</span></button>`;
 }
 
 function renderSectionIndex(id, opts = {}){
@@ -1688,7 +1714,7 @@ function renderToolCard(id, name, opts = {}){
   content.innerHTML = `${viewTopHTML(s, 'tool')}
     <div class="cards-lead"><h1>${esc(t.name)}</h1><span>${esc(s.name)} · 详细卡片</span></div>
     <div class="single-card">${toolCard(t, s, '', true)}</div>
-    <div class="single-tip">← 返回专区可以继续挑别的工具</div>`;
+    <div class="single-tip"><button type="button" class="back-prev" data-back-prev="1">← 返回上一页</button></div>`;
   setHash('tool/' + id + '/' + encodeURIComponent(name));
   if (scroll) window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -1795,14 +1821,27 @@ content.addEventListener('click', e => {
   }
   const more = e.target.closest('[data-more-updates]');
   if (more){ openUpdates(); return; }
+  /* 单卡片页底部「← 返回上一页」：有站内历史就走浏览器返回，否则回专区 */
+  const prev = e.target.closest('[data-back-prev]');
+  if (prev){
+    if (navDepth > 0){ navDepth--; history.back(); }
+    else { searchInput.value = ''; renderSectionIndex(currentId); }
+    return;
+  }
   const back = e.target.closest('[data-back-home]');
   if (back){ searchInput.value = ''; goHome(); return; }
   /* 第三层「返回专区」回到第二层海报 + 胶囊索引 */
   const bi = e.target.closest('[data-back-index]');
   if (bi){ searchInput.value = ''; renderSectionIndex(bi.dataset.backIndex); return; }
-  /* 点工具胶囊：只显示这一个工具的卡片 */
+  /* 点工具胶囊：只显示这一个工具的卡片。
+     stopPropagation 挡掉其它委托对同一次触摸的二次处理，移动端尤其重要 */
   const chip = e.target.closest('[data-tool-chip]');
-  if (chip){ searchInput.value = ''; renderToolCard(chip.dataset.chipSection, chip.dataset.toolChip); return; }
+  if (chip){
+    e.stopPropagation();
+    searchInput.value = '';
+    renderToolCard(chip.dataset.chipSection, chip.dataset.toolChip);
+    return;
+  }
   /* 其余 data-section 一律进第二层专区索引页 */
   const card = e.target.closest('[data-section]');
   if (card){ searchInput.value = ''; renderSectionIndex(card.dataset.section); return; }
@@ -2152,11 +2191,13 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 
-/* 跳转定位时需要避开的固定高度：只有全宽 sticky 头部
-   （动态更新条已移到首页，专区详情页不再有吸顶滚动条）。 */
+/* 跳转定位时需要避开的固定高度：全宽 sticky 头部 + 手机端吸顶的专区海报 */
 function stickyOffset(){
   const hdr = document.querySelector('.header-wrap');
-  return hdr ? hdr.getBoundingClientRect().height : 0;
+  let h = hdr ? hdr.getBoundingClientRect().height : 0;
+  const poster = document.querySelector('.sec-poster');
+  if (poster && getComputedStyle(poster).position === 'sticky') h += poster.getBoundingClientRect().height;
+  return h;
 }
 
 /* 把目标元素滚到固定区下方，而不是简单的居中 —— 居中会被吸顶头部盖住 */
