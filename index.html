@@ -257,8 +257,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   border-radius:9px;padding:7px 13px;cursor:pointer;transition:color .18s,border-color .18s}
 .back-home:hover{color:var(--primary);border-color:var(--primary)}
 .detail-crumb{font-size:12.5px;color:var(--text-3)}
-/* 手机端菜单右侧补当前专区信息，避免菜单按钮后面空一大截 */
-.detail-now{display:none}
 .cards-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:2px 0 18px}
 .cards-lead h1{font-size:20px;font-weight:800;letter-spacing:-.02em}
 .cards-lead span{font-size:12.5px;color:var(--text-3)}
@@ -279,16 +277,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @media (max-width:767px){
   .detail-top{gap:8px}
   .back-home,.detail-crumb{display:none}
-  /* 菜单按钮与右侧专区信息胶囊等宽等高，成对排布更整齐 */
-  .menu-toggle,.detail-now{
+  /* 单卡片页只留一个占满整行的菜单条，后面不再跟按钮 */
+  .detail-top .menu-toggle{
     flex:1 1 0;min-width:0;height:42px;
     display:inline-flex;align-items:center;justify-content:center;gap:6px;
     font-size:12.5px;font-weight:700;border-radius:10px;padding:0 10px;
     white-space:nowrap;overflow:hidden;
   }
-  .menu-toggle .mt-ico{font-size:14px;flex:none}
-  .detail-now{margin-left:0;color:var(--text-2);background:var(--soft-btn);border:1px solid var(--border)}
-  .dn-name{overflow:hidden;text-overflow:ellipsis}
+  .detail-top .menu-toggle .mt-ico{font-size:14px;flex:none}
   .mobile-menu{margin:-6px 0 16px;background:var(--card);border:1px solid var(--border);
     border-radius:14px;padding:12px;box-shadow:0 14px 34px rgba(16,24,40,.14)}
   .mobile-menu.show{display:block;animation:mmIn .2s ease-out}
@@ -355,6 +351,41 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
     color:rgba(255,255,255,.6);white-space:nowrap}
 }
 @media (prefers-color-scheme: dark){.sec-poster{background:#0e1015;border-color:#262a33}}
+
+/* ---------- 手机端合并顶栏：菜单 + 海报信息 + 提示语，常驻顶部 ----------
+   背景用主页 Hero 同款细方格，整条 sticky 跟在吸顶头部下方 */
+.sticky-head{
+  position:sticky;top:var(--hdr-h,57px);z-index:30;
+  border:1px solid var(--border);border-radius:12px;
+  background:#111318;color:#fff;overflow:hidden;
+  margin:2px 0 14px;padding:10px 12px;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);
+}
+.sticky-head::before{
+  content:'';position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(380px 160px at 88% -30%,rgba(99,102,241,.26),transparent 70%);
+}
+.sticky-head::after{
+  content:'';position:absolute;inset:0;pointer-events:none;opacity:.14;
+  background-image:linear-gradient(rgba(255,255,255,.8) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.8) 1px,transparent 1px);
+  background-size:38px 38px;
+  mask-image:linear-gradient(100deg,transparent 10%,#000 58%,transparent 100%);
+  -webkit-mask-image:linear-gradient(100deg,transparent 10%,#000 58%,transparent 100%);
+}
+.sh-row{position:relative;z-index:2;display:flex;align-items:center;gap:10px}
+.sh-row .menu-toggle{
+  display:inline-flex;align-items:center;gap:6px;flex:none;height:34px;
+  font-size:12.5px;font-weight:700;color:#fff;
+  background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
+  border-radius:9px;padding:0 12px;cursor:pointer;
+}
+.sh-row .menu-toggle .mt-ico{font-size:14px}
+.sh-title{font-size:16px;font-weight:800;letter-spacing:-.01em;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sh-count{margin-left:auto;flex:none;font-size:11px;font-weight:700;
+  color:rgba(255,255,255,.6);white-space:nowrap}
+.sh-hint{position:relative;z-index:2;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:7px}
+@media (prefers-color-scheme: dark){.sticky-head{background:#0e1015;border-color:#262a33}}
 
 /* ---------- 专区索引：紧凑工具胶囊（网址导航式排版） ---------- */
 .chip-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
@@ -1000,7 +1031,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261214l"></script>
+<script src="data.js?v=20261214m"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1384,9 +1415,9 @@ function toolCard(t, s, q = '', hot = false){
   /* 下载：标题 + 夸克 / 百度 / UC 三个高亮按钮。资料区叫「下载资料」，壁纸区叫「下载壁纸」，
      其余分区叫「下载软件」；只有网盘链接才显示这一块 */
   const dlTags = [
-    t.quark ? `<a class="dl-tag dl-quark" href="${esc(t.quark)}" target="_blank" rel="noopener" title="${esc(t.quark)}">${ICON_QUARK}夸克网盘</a>` : '',
-    t.baidu ? `<a class="dl-tag dl-baidu" href="${esc(t.baidu)}" target="_blank" rel="noopener" title="${esc(t.baidu)}">${ICON_BAIDU}百度网盘</a>` : '',
-    t.uc ? `<a class="dl-tag dl-uc" href="${esc(t.uc)}" target="_blank" rel="noopener" title="${esc(t.uc)}">${ICON_UC}UC网盘</a>` : '',
+    t.quark ? `<a class="dl-tag dl-quark" href="${esc(t.quark)}" target="_blank" rel="noopener" title="${esc(t.quark)}">${ICON_QUARK}下载地址1</a>` : '',
+    t.baidu ? `<a class="dl-tag dl-baidu" href="${esc(t.baidu)}" target="_blank" rel="noopener" title="${esc(t.baidu)}">${ICON_BAIDU}下载地址2</a>` : '',
+    t.uc ? `<a class="dl-tag dl-uc" href="${esc(t.uc)}" target="_blank" rel="noopener" title="${esc(t.uc)}">${ICON_UC}下载地址3</a>` : '',
   ].filter(Boolean).join('');
   const DL_LABEL = { data: '下载资料', wallpaper: '下载壁纸' };
   const dlLabel = DL_LABEL[s.id] || '下载软件';
@@ -1533,9 +1564,9 @@ function buildUpdatesHTML(){
             <div class="upd-meta">
               <span class="upd-tag ${t.cls}">${t.label}</span>
               ${sec ? `<button class="upd-tag t-sec" data-goto="${sec.id}" style="border:none;cursor:pointer">${sec.name} →</button>` : ''}
-              ${u.link && u.link.quark ? `<div class="upd-links"><a class="upd-link" href="${u.link.quark}" target="_blank" rel="noopener">夸克网盘</a></div>` : ''}
-              ${u.link && u.link.baidu ? `<div class="upd-links"><a class="upd-link" href="${u.link.baidu}" target="_blank" rel="noopener">百度网盘</a></div>` : ''}
-              ${u.link && u.link.uc ? `<div class="upd-links"><a class="upd-link" href="${u.link.uc}" target="_blank" rel="noopener">UC网盘</a></div>` : ''}
+              ${u.link && u.link.quark ? `<div class="upd-links"><a class="upd-link" href="${u.link.quark}" target="_blank" rel="noopener">下载地址1</a></div>` : ''}
+              ${u.link && u.link.baidu ? `<div class="upd-links"><a class="upd-link" href="${u.link.baidu}" target="_blank" rel="noopener">下载地址2</a></div>` : ''}
+              ${u.link && u.link.uc ? `<div class="upd-links"><a class="upd-link" href="${u.link.uc}" target="_blank" rel="noopener">下载地址3</a></div>` : ''}
               ${u.link && u.link.web ? `<div class="upd-links"><a class="upd-link" href="${u.link.web}" target="_blank" rel="noopener">直达网站</a></div>` : ''}
             </div>
           </div>
@@ -1636,16 +1667,8 @@ function renderHome(opts = {}){
 }
 
 /* ===================== 第二 / 三层共用顶部导航 ===================== */
-function viewTopHTML(s, mode){
-  const isIndex = mode === 'index';
-  const crumbTail = isIndex ? '' : (mode === 'tool' ? ' / 详细卡片' : ' / 工具卡片');
-  return `<div class="detail-top">
-      <button type="button" class="back-home" ${isIndex ? 'data-back-home="1"' : `data-back-index="${s.id}"`}>${isIndex ? '← 返回首页' : '← 返回专区'}</button>
-      <button type="button" class="menu-toggle" data-menu-toggle="1"><span class="mt-ico">☰</span>菜单</button>
-      <span class="detail-crumb">首页 / ${esc(s.name)}${crumbTail}</span>
-      <span class="detail-now">${s.icon} <span class="dn-name">${esc(s.name)}</span></span>
-    </div>
-    <div class="mobile-menu" id="mobileMenu">
+function mobileMenuHTML(s){
+  return `<div class="mobile-menu" id="mobileMenu">
       <div class="mm-title">切换到其他分区</div>
       <div class="mm-grid">
         ${SECTIONS.filter(x => x.id !== s.id).map(x => `
@@ -1655,6 +1678,28 @@ function viewTopHTML(s, mode){
         <div class="mm-item mm-home" data-back-home="1">⌂ 返回主页</div>
       </div>
     </div>`;
+}
+
+function viewTopHTML(s, mode){
+  const isIndex = mode === 'index';
+  const crumbTail = isIndex ? '' : (mode === 'tool' ? ' / 详细卡片' : ' / 工具卡片');
+  return `<div class="detail-top">
+      <button type="button" class="back-home" ${isIndex ? 'data-back-home="1"' : `data-back-index="${s.id}"`}>${isIndex ? '← 返回首页' : '← 返回专区'}</button>
+      <button type="button" class="menu-toggle" data-menu-toggle="1"><span class="mt-ico">☰</span>菜单</button>
+      <span class="detail-crumb">首页 / ${esc(s.name)}${crumbTail}</span>
+    </div>${mobileMenuHTML(s)}`;
+}
+
+/* 手机端专区索引页：把菜单、海报信息、提示语合并成一条常驻顶部的方格横栏 */
+function stickyHeadHTML(s){
+  return `<div class="sticky-head">
+    <div class="sh-row">
+      <button type="button" class="menu-toggle" data-menu-toggle="1"><span class="mt-ico">☰</span>菜单</button>
+      <span class="sh-title">${s.icon} ${esc(s.name)}</span>
+      <span class="sh-count">${s.tools.length} 款工具</span>
+    </div>
+    <div class="sh-hint">共 ${s.tools.length} 款 · 点任意一个看详细卡片</div>
+  </div>`;
 }
 
 /* ===================== 第二层：专区海报 + 工具胶囊索引 ===================== */
@@ -1687,6 +1732,9 @@ function chipHTML(t, s){
   return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}" title="${esc(t.name)}">${ico}<span class="tc-txt"><span class="tc-name">${esc(t.name)}</span>${fresh}</span></button>`;
 }
 
+/* 点胶囊进单卡片页前记下滚动位置，返回上一页时原样恢复，不跳回顶部 */
+let pendingScrollRestore = null;
+
 function renderSectionIndex(id, opts = {}){
   const scroll = opts.scroll !== false;
   const s = SECTIONS.find(x => x.id === id);
@@ -1694,11 +1742,22 @@ function renderSectionIndex(id, opts = {}){
   currentId = id;
   currentPage = 1;
   setActiveTab(id);
-  content.innerHTML = `${viewTopHTML(s, 'index')}${secPosterHTML(s)}
-    <div class="chip-lead"><h2>全部工具</h2><span>共 ${s.tools.length} 款 · 点任意一个看详细卡片</span></div>
-    <div class="tool-chips">${sortTools(s.tools).map(t => chipHTML(t, s)).join('')}</div>`;
+  const chips = `<div class="tool-chips">${sortTools(s.tools).map(t => chipHTML(t, s)).join('')}</div>`;
+  content.innerHTML = (window.innerWidth <= 767)
+    ? `${stickyHeadHTML(s)}${mobileMenuHTML(s)}${chips}`
+    : `${viewTopHTML(s, 'index')}${secPosterHTML(s)}
+       <div class="chip-lead"><h2>全部工具</h2><span>共 ${s.tools.length} 款 · 点任意一个看详细卡片</span></div>
+       ${chips}`;
   setHash(id);
-  if (scroll) window.scrollTo({ top:0, behavior:'smooth' });
+  if (pendingScrollRestore !== null){
+    const y = pendingScrollRestore;
+    pendingScrollRestore = null;
+    window.scrollTo({ top:y, behavior:'instant' });
+    /* 再等一帧，等内容高度稳定后兜底一次，避免被后续布局顶回去 */
+    requestAnimationFrame(() => window.scrollTo({ top:y, behavior:'instant' }));
+  } else if (scroll){
+    window.scrollTo({ top:0, behavior:'smooth' });
+  }
 }
 
 /* 第三层：点胶囊后只显示这一张工具卡片，其他工具、分页、其他专区都不出现 */
@@ -1838,6 +1897,7 @@ content.addEventListener('click', e => {
   const chip = e.target.closest('[data-tool-chip]');
   if (chip){
     e.stopPropagation();
+    pendingScrollRestore = window.scrollY;
     searchInput.value = '';
     renderToolCard(chip.dataset.chipSection, chip.dataset.toolChip);
     return;
@@ -2191,12 +2251,12 @@ window.addEventListener('resize', () => {
   }, 180);
 });
 
-/* 跳转定位时需要避开的固定高度：全宽 sticky 头部 + 手机端吸顶的专区海报 */
+/* 跳转定位时需要避开的固定高度：全宽 sticky 头部 + 手机端常驻顶栏 */
 function stickyOffset(){
   const hdr = document.querySelector('.header-wrap');
   let h = hdr ? hdr.getBoundingClientRect().height : 0;
-  const poster = document.querySelector('.sec-poster');
-  if (poster && getComputedStyle(poster).position === 'sticky') h += poster.getBoundingClientRect().height;
+  const fixed = document.querySelector('.sticky-head, .sec-poster');
+  if (fixed && getComputedStyle(fixed).position === 'sticky') h += fixed.getBoundingClientRect().height;
   return h;
 }
 
