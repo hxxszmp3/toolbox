@@ -303,13 +303,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .dd-home{grid-column:1/-1;justify-content:center;background:var(--primary);color:#fff;
   border-color:var(--primary);font-size:13px;padding:11px}
 @media (max-width:767px){
-  .detail-top{gap:8px}
-  .detail-crumb{display:none}
-  /* 手机端顶部返回按钮占满一行，承担原「返回上一页」的完整功能 */
-  .detail-top .back-home{display:inline-flex;flex:1 1 0;min-width:0;height:42px;align-items:center;
-    justify-content:center;background:var(--soft-btn);border:1px solid var(--border);border-radius:10px;
-    font-size:12.5px;font-weight:700;color:var(--text-2);white-space:nowrap;overflow:hidden}
-  .detail-top .sec-dd-btn{height:42px;border-radius:10px;padding:0 14px;font-size:12.5px}
+  /* 手机端单卡片页不显示「← 返回专区」和「切换专区」两个按钮；
+     返回交给系统/浏览器后退（hashchange → renderViewFromHash → pendingScrollRestore 恢复滚动位置），
+     data-back-prev 的完整返回逻辑仍保留在桌面端顶部按钮上 */
+  .detail-top{display:none}
 }
 /* ---------- 专区海报：每个专区统一深墨底 + 单一主色，只换图标/名称/水印 ---------- */
 .sec-poster{
@@ -1058,7 +1055,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216b"></script>
+<script src="data.js?v=20261216c"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1793,35 +1790,41 @@ function chipHTML(t, s){
     data-t="${esc(t.name)}" data-d="${esc(t.desc || '')}">${ico}<span class="tc-txt"><span class="tc-name">${esc(t.name)}</span>${fresh}</span></button>`;
 }
 
-/* 网站直达类：把聚合卡里的每个网页拆成独立胶囊，点开直达、hover 看简介 */
+/* 网站直达类：把聚合卡里的每个网页拆成独立胶囊，点开直达、hover 看简介。
+   有 i 就用本地站点图标（icons/web/），没配则退回通用地球 emoji */
 function linkChipHTML(l){
+  const ico = l.i
+    ? `<img class="tc-ico" src="${esc(l.i)}" alt="" loading="lazy">`
+    : `<span class="tc-emoji">🌐</span>`;
   return `<button type="button" class="tool-chip web-chip" data-web-url="${esc(l.u)}"
     data-t="${esc(l.t)}" data-d="${esc(l.d || '')}" data-u="${esc(l.u)}">
-    <span class="tc-emoji">🌐</span><span class="tc-txt"><span class="tc-name">${esc(l.t)}</span></span></button>`;
+    ${ico}<span class="tc-txt"><span class="tc-name">${esc(l.t)}</span></span></button>`;
 }
 
 /* 专区索引页的胶囊区：配了 cats 的专区按类分块（如 软件类 / 网页类 / 文档类），
    每类内部仍走 sortTools 的置顶/新增排序；空类不显示，未配 cats 的专区保持原来的平铺网格。
-   带 links 的聚合卡（如「在线看书网站合集」）把里面的网页全部展开成独立胶囊。 */
+   ⚠️只有「小说专区 / 网页类」把聚合卡的 links 全部展开成独立网页胶囊；
+     资料专区「学习资料」等其它带 links 的卡仍是整张卡片，不拆开。 */
 function chipsHTML(s){
-  const itemsOf = list => {
+  const itemsOf = (list, expand) => {
     const out = [];
     sortTools(list).forEach(t => {
-      if (t.links && t.links.length) t.links.forEach(l => out.push(linkChipHTML(l)));
+      if (expand && t.links && t.links.length) t.links.forEach(l => out.push(linkChipHTML(l)));
       else out.push(chipHTML(t, s));
     });
     return out;
   };
-  const grid = list => `<div class="tool-chips">${itemsOf(list).join('')}</div>`;
-  if (!s.cats || !s.cats.length) return grid(s.tools);
+  const grid = (list, expand) => `<div class="tool-chips">${itemsOf(list, expand).join('')}</div>`;
+  if (!s.cats || !s.cats.length) return grid(s.tools, false);
   return s.cats.map(c => {
     const list = s.tools.filter(t => t.cat === c);
     if (!list.length) return '';
-    const n = itemsOf(list).length;
+    const expand = s.id === 'novel' && /网页|网站/.test(c);
+    const n = itemsOf(list, expand).length;
     const unit = /网页|网站/.test(c) ? ' 个' : ' 款';
     return `<div class="cat-block">
       <div class="cat-head"><h2>${esc(c)}</h2><span>${n}${unit}</span></div>
-      ${grid(list)}
+      ${grid(list, expand)}
     </div>`;
   }).join('');
 }
