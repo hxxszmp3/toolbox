@@ -229,11 +229,11 @@ const SECTIONS = [
   {
     id:'selfmedia', icon:'📣', name:'自媒体专区', desc:'抖音 / 小红书 / 视频号 / B站 / 公众号 创作中心官网直达', added:'2026-12-16', color:'#e11d48', soft:'#fff1f2',
     tools:[
-      { name:'抖音创作中心', desc:'抖音创作者服务平台官网，发视频、看数据、查收益、参与活动和变现都在这里', added:'2026-12-16', emoji:'🎵', web:'https://creator.douyin.com/' },
-      { name:'小红书创作中心', desc:'小红书创作服务平台官网，发布笔记、看数据、接商单和参与官方话题活动', added:'2026-12-16', emoji:'📕', web:'https://creator.xiaohongshu.com/' },
-      { name:'视频号创作中心', desc:'微信视频号助手官网，电脑端上传视频、开直播、管理作品和查看数据', added:'2026-12-16', emoji:'📹', web:'https://channels.weixin.qq.com/' },
-      { name:'B站创作中心', desc:'哔哩哔哩创作中心官网，投稿视频、管理稿件、看粉丝和播放数据', added:'2026-12-16', emoji:'📺', web:'https://member.bilibili.com/platform/home' },
-      { name:'公众号创作中心', desc:'微信公众号官方平台，写文章、排版发布、看阅读数据和粉丝留言', added:'2026-12-16', emoji:'📝', web:'https://mp.weixin.qq.com/' },
+      { name:'抖音创作中心', desc:'抖音创作者服务平台官网，发视频、看数据、查收益、参与活动和变现都在这里', added:'2026-12-16', img:'icons/selfmedia/douyin.png', web:'https://creator.douyin.com/' },
+      { name:'小红书创作中心', desc:'小红书创作服务平台官网，发布笔记、看数据、接商单和参与官方话题活动', added:'2026-12-16', img:'icons/selfmedia/xiaohongshu.png', web:'https://creator.xiaohongshu.com/' },
+      { name:'视频号创作中心', desc:'微信视频号助手官网，电脑端上传视频、开直播、管理作品和查看数据', added:'2026-12-16', img:'icons/selfmedia/shipinhao.png', web:'https://channels.weixin.qq.com/' },
+      { name:'B站创作中心', desc:'哔哩哔哩创作中心官网，投稿视频、管理稿件、看粉丝和播放数据', added:'2026-12-16', img:'icons/selfmedia/bilibili.png', web:'https://member.bilibili.com/platform/home' },
+      { name:'公众号创作中心', desc:'微信公众号官方平台，写文章、排版发布、看阅读数据和粉丝留言', added:'2026-12-16', img:'icons/selfmedia/gongzhonghao.png', web:'https://mp.weixin.qq.com/' },
     ]
   },
 ];
