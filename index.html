@@ -279,8 +279,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums;flex:none}
 .hu-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;flex:none;
   background:var(--soft-btn);color:var(--text-2)}
-.hu-tag.t-new{background:#fef2f2;color:#dc2626}
-.hu-tag.t-update,.hu-tag.t-fix{background:var(--soft-btn);color:var(--text-2)}
+.hu-tag.t-new,.hu-tag.t-update,.hu-tag.t-fix{background:var(--soft-btn);color:var(--text-2)}
 .hu-title{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);line-height:1.45;
   word-break:break-word;overflow-wrap:anywhere}
 .hu-go{font:inherit;font-size:12px;color:var(--text-3);flex:none;background:none;border:none;padding:2px 0 2px 6px;cursor:pointer}
@@ -961,8 +960,8 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 .upd-title{font-size:14.5px;font-weight:600;color:var(--text);line-height:1.45;word-break:break-word;overflow-wrap:anywhere}
 /* 更新标题里的工具名做成按钮，点直达对应卡片并高亮 */
 .upd-tool{
-  display:inline-block;font:inherit;font-weight:700;color:var(--primary);
-  background:var(--primary-soft);border:none;border-radius:5px;
+  display:inline-block;font:inherit;font-weight:700;color:var(--text);
+  background:var(--soft-btn);border:none;border-radius:5px;
   padding:1px 6px;margin:0 2px;cursor:pointer;
   transition:background .15s,color .15s;
 }
@@ -974,10 +973,8 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   font-size:11.5px;font-weight:600;padding:2px 8px;border-radius:999px;
   background:var(--soft-btn);color:var(--text-2);
 }
-.upd-tag.t-new{background:#fef2f2;color:#dc2626}
-.upd-tag.t-update{background:var(--primary-soft);color:var(--primary)}
-.upd-tag.t-fix{background:#fff7ed;color:#ea580c}
-.upd-tag.t-sec{background:var(--primary-soft);color:var(--primary)}
+.upd-tag.t-new,.upd-tag.t-update,.upd-tag.t-fix{background:var(--soft-btn);color:var(--text-2)}
+.upd-tag.t-sec{background:var(--soft-btn);color:var(--text)}
 .upd-links{display:flex;gap:7px;flex-wrap:wrap}
 .upd-link{
   font-size:12px;font-weight:600;text-decoration:none;
@@ -1113,7 +1110,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216i"></script>
+<script src="data.js?v=20261216j"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
