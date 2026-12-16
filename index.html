@@ -116,7 +116,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   width:24px;height:24px;border:none;border-radius:50%;background:var(--soft-btn);color:var(--text-2);
   font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;
   padding:0;transition:background .15s,color .15s}
-.search .s-clear:hover{background:var(--primary);color:#fff}
+.search .s-clear:hover{background:var(--soft-btn-hover);color:var(--text)}
 .search.has-val .s-clear{display:flex}
 @media (max-width:767px){ .search .s-kbd{display:none} .search input{padding-right:42px} .search .s-clear{right:9px;width:26px;height:26px} }
 @media (min-width:1024px){ .search{max-width:560px} }
@@ -272,7 +272,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   transition:border-color .18s,background .18s,transform .18s}
 .hu-item::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;
   border-radius:0 3px 3px 0;background:var(--primary);opacity:0;transition:opacity .18s}
-.hu-item:hover{border-color:var(--primary);background:var(--primary-soft);transform:translateX(2px)}
+.hu-item:hover{border-color:var(--border-2);background:var(--soft-btn);transform:translateX(2px)}
 .hu-item:hover::before{opacity:1}
 .hu-row{display:flex;align-items:center;gap:12px}
 .hu-date{font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);
@@ -288,9 +288,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hu-desc{font-size:12.5px;color:var(--text-2);line-height:1.65;word-break:break-word;overflow-wrap:anywhere}
 .hu-meta{display:flex;justify-content:flex-end;margin-top:10px}
 .hu-dl{font:inherit;font-size:12px;font-weight:700;padding:6px 18px;border-radius:8px;
-  background:var(--primary);color:#fff;border:1px solid var(--primary);cursor:pointer;
-  box-shadow:0 4px 12px rgba(79,70,229,.22);transition:transform .15s,box-shadow .15s}
-.hu-dl:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(79,70,229,.28)}
+  background:var(--text);color:var(--bg);border:1px solid var(--text);cursor:pointer;
+  box-shadow:0 4px 12px rgba(0,0,0,.16);transition:transform .15s,box-shadow .15s,opacity .15s}
+.hu-dl:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(0,0,0,.2);opacity:.9}
 .hu-dl:active{transform:translateY(1px)}
 @media (max-width:767px){
   .hu-row{flex-wrap:wrap;gap:7px 8px}
@@ -298,7 +298,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .hu-go{order:2;margin-left:auto}
   .hu-detail{display:none}
   .hu-item.open .hu-detail{display:block}
-  .hu-item.open .hu-go{color:var(--primary)}
+  .hu-item.open .hu-go{color:var(--text)}
   .hu-meta .hu-dl{width:100%;padding:9px 16px;font-size:12.5px}
 }
 
@@ -325,10 +325,10 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sb-count{display:block;font-size:12px;color:var(--text-3);margin:-8px 0 18px}
 /* 专区切换下拉：替代原「☰ 菜单」，按钮放在专区标题后面，面板 fixed 避免被裁切 */
 .sec-dd-btn{display:inline-flex;align-items:center;gap:5px;flex:none;cursor:pointer;
-  font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);
-  border:1px solid rgba(99,102,241,.22);border-radius:9px;padding:7px 11px;white-space:nowrap;
-  transition:background .16s,color .16s}
-.sec-dd-btn:hover{background:var(--primary);color:#fff}
+  font-size:12px;font-weight:700;color:var(--text-2);background:var(--card);
+  border:1px solid var(--border);border-radius:9px;padding:7px 11px;white-space:nowrap;
+  transition:background .16s,color .16s,border-color .16s}
+.sec-dd-btn:hover,.sec-dd-btn[aria-expanded="true"]{background:var(--soft-btn-hover);color:var(--text);border-color:var(--border-2)}
 .dd-caret{font-size:11px;line-height:1;transition:transform .18s}
 .sec-dd-btn[aria-expanded="true"] .dd-caret{transform:rotate(180deg)}
 .sec-dd-panel{position:fixed;z-index:110;display:none;width:300px;max-width:calc(100vw - 24px);
@@ -340,14 +340,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
 .dd-item{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--soft-btn);
   border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:700;
-  color:var(--text);min-width:0}
-.dd-item:active{background:var(--primary-soft)}
-.dd-item.cur{background:var(--primary-soft);border-color:rgba(99,102,241,.3);color:var(--primary);cursor:default}
+  color:var(--text);min-width:0;transition:background .15s,border-color .15s}
+.dd-item:hover{background:var(--soft-btn-hover);border-color:var(--border-2)}
+.dd-item:active{background:var(--soft-btn-hover)}
+.dd-item.cur{background:var(--soft-btn-hover);border-color:var(--border-2);color:var(--text);cursor:default;font-weight:800;box-shadow:inset 3px 0 0 var(--text)}
+.dd-item.cur .dd-cnt{color:var(--text-2)}
 .dd-ico{font-size:16px;flex:none}
 .dd-cnt{margin-left:auto;font-size:11px;color:var(--text-3);font-weight:600}
 .dd-home{grid-column:1/-1;justify-content:center;background:#fff;color:#111;
   border-color:var(--border);font-size:13px;padding:11px}
-.dd-home:hover{background:var(--soft-btn);border-color:var(--primary);color:var(--primary)}
+.dd-home:hover{background:var(--soft-btn);border-color:var(--border-2);color:var(--text)}
 @media (max-width:767px){
   /* 手机端单卡片页不显示「← 返回专区」和「切换专区」两个按钮；
      返回交给系统/浏览器后退（hashchange → renderViewFromHash → pendingScrollRestore 恢复滚动位置），
@@ -381,7 +383,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sp-title{font-size:clamp(26px,3.3vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
 .sp-title-row .sec-dd-btn{color:rgba(255,255,255,.82);background:rgba(255,255,255,.08);
   border-color:rgba(255,255,255,.18);border-radius:9px;padding:6px 11px;font-size:12px}
-.sp-title-row .sec-dd-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sp-title-row .sec-dd-btn:hover,.sp-title-row .sec-dd-btn[aria-expanded="true"]{background:rgba(255,255,255,.18);color:#fff;border-color:rgba(255,255,255,.36)}
 .sp-desc{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin:0 0 18px;max-width:560px}
 .sp-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp-meta span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72);
@@ -437,7 +439,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
   border-radius:8px;padding:0 10px;cursor:pointer;
 }
-.sh-row .sec-dd-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
+.sh-row .sec-dd-btn:hover,.sh-row .sec-dd-btn[aria-expanded="true"]{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
 .sh-title{font-size:16px;font-weight:800;letter-spacing:-.01em;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 .sh-count{margin-left:auto;flex:none;font-size:11px;font-weight:700;
@@ -473,7 +475,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .tc-name{display:block;white-space:normal;overflow:visible;text-overflow:clip;
   word-break:break-word;line-height:1.35;font-size:12.5px}
-.tc-new{font-size:9px;font-weight:800;color:#fff;background:var(--primary);border-radius:4px;padding:1px 4px;flex:none}
+.tc-new{font-size:9px;font-weight:800;color:var(--bg);background:var(--text);border-radius:4px;padding:1px 4px;flex:none}
 @media (max-width:767px){
   .tool-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .tool-chip{min-height:58px;padding:9px 10px;font-size:12.5px}
@@ -575,7 +577,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tool-dl .dl-tag.dl-baidu:hover{background:#1f63c4;border-color:#1f63c4;color:#fff}
 /* 纯链接卡片（web 站点）的「链接直达」按钮：用分区强调色 */
 .tool-dl .dl-tag.dl-web{color:var(--accent);border-color:var(--accent-border);background:var(--accent-soft)}
-.tool-dl .dl-tag.dl-web:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+.tool-dl .dl-tag.dl-web:hover{background:var(--soft-btn-hover);border-color:var(--accent-border);color:var(--accent)}
 
 /* 专区直达：可点击文字链接标签，用分区强调色，悬停填充 */
 .tool-links .row-body{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
@@ -586,7 +588,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   color:var(--accent);background:var(--accent-soft);border:1px solid var(--accent-border);
   transition:background .18s,color .18s,transform .18s,box-shadow .18s;
 }
-.tool-links .lk-tag:hover{background:var(--accent);color:#fff;transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.12)}
+.tool-links .lk-tag:hover{background:var(--soft-btn-hover);color:var(--accent);border-color:var(--accent-border);transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.08)}
 .tool-links .lk-tag:active{transform:translateY(0)}
 /* 网站聚合卡：带简介的链接用横向标签（同「学习资料」排版），简介走悬浮卡 */
 .lk-pop{position:relative}
@@ -601,11 +603,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   display:inline-flex;align-items:center;gap:3px;
   font-size:12.5px;font-weight:700;text-decoration:none;
   padding:7px 16px;border-radius:8px;
-  color:#fff;background:var(--accent);border:1px solid var(--accent);
+  color:var(--bg);background:var(--text);border:1px solid var(--text);
   box-shadow:0 2px 6px rgba(0,0,0,.12);
   transition:filter .18s,transform .18s;
 }
-.lk-popover-go:hover{filter:brightness(.93);transform:translateY(-1px)}
+.lk-popover-go:hover{opacity:.86;transform:translateY(-1px)}
 .lk-popover-go:active{transform:translateY(0)}
 .lk-popover-go[hidden]{display:none}
 .tool-dl .dl-tag.dl-uc{color:#e2620d;border-color:#f8d3b4;background:#fff5ed}
@@ -625,9 +627,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   .tool-dl .dl-tag.dl-uc{color:#ffa45c;border-color:#5a3a1c;background:#241a12}
   .tool-dl .dl-tag.dl-uc:hover{background:#ff7b00;border-color:#ff7b00;color:#fff}
   .tool-links .lk-tag{color:var(--accent);background:rgba(255,255,255,.05);border-color:var(--accent-border)}
-  .tool-links .lk-tag:hover{background:var(--accent);color:#fff}
+  .tool-links .lk-tag:hover{background:var(--soft-btn-hover);color:var(--accent)}
   .tool-dl .dl-tag.dl-web{color:var(--accent);background:rgba(255,255,255,.05);border-color:var(--accent-border)}
-  .tool-dl .dl-tag.dl-web:hover{background:var(--accent);border-color:var(--accent);color:#fff}
+  .tool-dl .dl-tag.dl-web:hover{background:var(--soft-btn-hover);border-color:var(--accent-border);color:var(--accent)}
 }
 
 /* 右上角书签：点击输入管理员密码显示下载来源 */
@@ -707,8 +709,8 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 /* 分页 */
 .pagination{display:flex;justify-content:center;align-items:center;gap:8px;margin-top:26px;flex-wrap:wrap}
 .page-btn{min-width:36px;height:36px;padding:0 12px;border-radius:9px;font-size:13.5px;font-weight:600;color:var(--text-2);background:var(--card);border:1px solid var(--border);transition:all .15s}
-.page-btn:hover{border-color:var(--primary);color:var(--primary)}
-.page-btn.active{background:var(--primary);color:#fff;border-color:var(--primary)}
+.page-btn:hover{border-color:var(--border-2);color:var(--text);background:var(--soft-btn-hover)}
+.page-btn.active{background:var(--text);color:var(--bg);border-color:var(--text)}
 .page-btn:disabled{opacity:.4;cursor:not-allowed}
 .page-info{font-size:12px;font-weight:600;color:var(--text-3);margin-left:6px;font-variant-numeric:tabular-nums}
 /* 翻页只换卡片区，用短淡入代替整页跳回顶部的突兀感 */
@@ -733,19 +735,19 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 .nr-btn{font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9px;
   border:1px solid var(--border);background:var(--card);color:var(--text-2);cursor:pointer;
   transition:border-color .16s,color .16s,background .16s}
-.nr-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
-.nr-btn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
-.nr-btn.pri:hover{background:#4338ca;color:#fff}
+.nr-btn:hover{border-color:var(--border-2);color:var(--text);background:var(--soft-btn-hover)}
+.nr-btn.pri{background:var(--text);color:var(--bg);border-color:var(--text)}
+.nr-btn.pri:hover{background:var(--text);color:var(--bg);opacity:.86}
 
 /* 回到顶部 */
 .back-top{
   position:fixed;right:20px;bottom:24px;z-index:40;
-  width:44px;height:44px;border-radius:50%;background:var(--primary);color:#fff;
+  width:44px;height:44px;border-radius:50%;background:var(--text);color:var(--bg);
   font-size:20px;display:flex;align-items:center;justify-content:center;
-  box-shadow:0 4px 16px rgba(79,70,229,.32);opacity:0;pointer-events:none;transition:opacity .2s;
+  box-shadow:0 4px 16px rgba(0,0,0,.22);opacity:0;pointer-events:none;transition:opacity .2s;
 }
 .back-top.show{opacity:1;pointer-events:auto}
-.back-top:hover{background:var(--primary-hover)}
+.back-top:hover{opacity:.86}
 
 /* 页脚 */
 .footer{border-top:1px solid var(--border);background:var(--card);padding:30px 20px}
@@ -878,8 +880,8 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   margin-top:6px;text-align:center;font-size:13px;color:var(--text-3);cursor:pointer;
 }
 .pw-close:hover{color:var(--text-2)}
-.btn-primary{background:var(--primary);color:#fff;border:none;height:38px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer}
-.btn-primary:hover{background:var(--primary-hover)}
+.btn-primary{background:var(--text);color:var(--bg);border:none;height:38px;padding:0 18px;border-radius:9px;font-size:14px;font-weight:600;cursor:pointer;transition:opacity .15s}
+.btn-primary:hover{opacity:.86}
 
 /* ===================== 更新动态抽屉 ===================== */
 .ud-mask{
@@ -940,7 +942,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 }
 .upd-date::after{content:'';flex:1;height:1px;background:var(--border)}
 .upd-date .upd-today{
-  font-size:11px;font-weight:600;color:#fff;background:var(--primary);
+  font-size:11px;font-weight:600;color:var(--bg);background:var(--text);
   padding:1px 7px;border-radius:999px;
 }
 
@@ -963,7 +965,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   padding:1px 6px;margin:0 2px;cursor:pointer;
   transition:background .15s,color .15s;
 }
-.upd-tool:hover{background:var(--primary);color:#fff}
+.upd-tool:hover{background:var(--soft-btn-hover);color:var(--text)}
 .upd-tool:active{transform:translateY(1px)}
 .upd-desc{font-size:13px;color:var(--text-2);line-height:1.55;margin-top:4px;word-break:break-word;overflow-wrap:anywhere}
 .upd-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:8px}
@@ -981,7 +983,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   padding:3px 10px;border-radius:8px;
   background:var(--soft-btn);color:var(--text-2);border:1px solid var(--border);
 }
-.upd-link:hover{background:var(--soft-btn-hover);color:var(--primary);border-color:var(--primary)}
+.upd-link:hover{background:var(--soft-btn-hover);color:var(--text);border-color:var(--border-2)}
 .upd-empty{text-align:center;padding:40px 0;color:var(--text-3);font-size:14px}
 
 @media (max-width:767px){
@@ -1110,7 +1112,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216e"></script>
+<script src="data.js?v=20261216f"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1129,7 +1131,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
       '<p style="font-size:14px;line-height:1.7;color:#5b6472;margin:0 0 20px">' +
       '工具数据（data.js）没能加载出来，通常是网络波动或浏览器缓存了旧版本。<br>' +
       '点下面的按钮重新加载，或按 Ctrl + F5 强制刷新。</p>' +
-      '<button id="__retry" style="border:0;background:var(--primary);color:#fff;font-size:14px;' +
+      '<button id="__retry" style="border:0;background:var(--text);color:var(--bg);font-size:14px;' +
       'padding:10px 26px;border-radius:9px;cursor:pointer">重新加载</button></div>';
     var b = document.getElementById('__retry');
     if (b) b.onclick = function () { location.reload(true); };
@@ -1406,7 +1408,7 @@ function toolText(t){
 
 /* 简介标签：按分区语义区分，其余统一叫「软件简介」 */
 const DESC_LABEL = {
-  data:'资料简介', game:'游戏简介', wallpaper:'壁纸简介', ai:'简介'
+  data:'资料简介', game:'游戏简介', wallpaper:'壁纸简介', selfmedia:'平台简介'
 };
 function descLabel(s){ return DESC_LABEL[s.id] || '软件简介'; }
 
