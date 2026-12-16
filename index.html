@@ -109,8 +109,16 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .search .s-ico{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--primary);font-size:16px}
 .search .s-kbd{position:absolute;right:12px;top:50%;transform:translateY(-50%);
   font-size:11px;font-weight:700;color:var(--primary);background:var(--primary-soft);
-  border:1px solid rgba(79,70,229,.16);border-radius:6px;padding:2px 8px;pointer-events:none}
-@media (max-width:767px){ .search .s-kbd{display:none} .search input{padding-right:14px} }
+  border:1px solid rgba(79,70,229,.16);border-radius:6px;padding:2px 8px;pointer-events:none;
+  transition:opacity .15s}
+.search.has-val .s-kbd{opacity:0;visibility:hidden}
+.search .s-clear{position:absolute;right:11px;top:50%;transform:translateY(-50%);
+  width:24px;height:24px;border:none;border-radius:50%;background:var(--soft-btn);color:var(--text-2);
+  font-size:16px;line-height:1;cursor:pointer;display:none;align-items:center;justify-content:center;
+  padding:0;transition:background .15s,color .15s}
+.search .s-clear:hover{background:var(--primary);color:#fff}
+.search.has-val .s-clear{display:flex}
+@media (max-width:767px){ .search .s-kbd{display:none} .search input{padding-right:42px} .search .s-clear{right:9px;width:26px;height:26px} }
 @media (min-width:1024px){ .search{max-width:560px} }
 
 
@@ -171,6 +179,14 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   transition:background .18s,transform .18s;
 }
 .hero-cta:hover{background:#e9ebff;transform:translateY(-2px)}
+/* 首页快捷搜索词：少打一次字，点一下直接出结果 */
+.hero-hot{position:relative;z-index:2;display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:16px;font-size:12px;color:rgba(255,255,255,.42)}
+.hero-hot b{font-weight:600;letter-spacing:.02em;margin-right:1px}
+.hero-hot button{font:inherit;font-size:12px;font-weight:600;color:rgba(255,255,255,.82);
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:999px;
+  padding:5px 12px;cursor:pointer;transition:background .16s,border-color .16s,color .16s,transform .16s}
+.hero-hot button:hover{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.32);color:#fff;transform:translateY(-1px)}
+.hero-hot button:active{transform:translateY(0)}
 /* 右侧装饰：统一灰白的极简几何块，不再引入第二、第三种颜色 */
 .hero-art{position:absolute;right:46px;top:50%;transform:translateY(-50%);width:270px;height:210px;z-index:1;pointer-events:none}
 .hero-art .ha-ring{position:absolute;inset:-30px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
@@ -236,6 +252,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hu-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
 .home-upd h2{font-size:19px;font-weight:800;letter-spacing:-.02em;margin:0 0 4px;display:flex;align-items:center;gap:9px}
 .home-upd h2::before{content:'';width:4px;height:18px;border-radius:3px;background:var(--primary)}
+/* 「最近更新」标题后的红色动态呼吸灯 */
+.hu-live{position:relative;width:8px;height:8px;border-radius:50%;flex:none;background:#ef4444;
+  box-shadow:0 0 0 0 rgba(239,68,68,.5);animation:huBreathe 1.9s ease-in-out infinite}
+.hu-live::after{content:'';position:absolute;inset:-3px;border-radius:50%;
+  border:2px solid rgba(239,68,68,.55);animation:huRing 1.9s ease-out infinite}
+@keyframes huBreathe{0%,100%{transform:scale(1);box-shadow:0 0 8px 1px rgba(239,68,68,.35)}
+  50%{transform:scale(1.18);box-shadow:0 0 14px 4px rgba(239,68,68,.55)}}
+@keyframes huRing{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.9);opacity:0}}
+@media (prefers-reduced-motion:reduce){.hu-live,.hu-live::after{animation:none}}
 .hu-more{font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);
   border:1px solid rgba(79,70,229,.18);border-radius:9px;padding:7px 13px;cursor:pointer;
   transition:background .18s,border-color .18s,transform .18s}
@@ -255,24 +280,26 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hu-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;flex:none;
   background:var(--primary-soft);color:var(--primary)}
 .hu-tag.t-update,.hu-tag.t-fix{background:var(--soft-btn);color:var(--text-2)}
-.hu-title{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hu-title{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);line-height:1.45;
+  word-break:break-word;overflow-wrap:anywhere}
 .hu-go{font:inherit;font-size:12px;color:var(--text-3);flex:none;background:none;border:none;padding:2px 0 2px 6px;cursor:pointer}
-/* 更新全文：桌面常显，手机点「查看」展开 */
+/* 更新全文：桌面常显，手机点「查看」展开；详情收成一个「前往查看」按钮，直达工具卡片 */
 .hu-detail{margin-top:9px;border-top:1px dashed var(--border);padding-top:9px}
 .hu-desc{font-size:12.5px;color:var(--text-2);line-height:1.65;word-break:break-word;overflow-wrap:anywhere}
-.hu-meta{display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:9px}
-.hu-lnk{font-size:11.5px;font-weight:600;text-decoration:none;padding:4px 9px;border-radius:7px;
-  background:var(--soft-btn);color:var(--text-2);border:1px solid var(--border)}
-.hu-sec{font:inherit;font-size:11.5px;font-weight:600;padding:4px 9px;border-radius:7px;
-  background:var(--primary-soft);color:var(--primary);border:1px solid rgba(99,102,241,.22);cursor:pointer}
-.hu-dl{font:inherit;font-size:11.5px;font-weight:700;padding:5px 12px;border-radius:8px;
-  background:var(--primary);color:#fff;border:1px solid var(--primary);cursor:pointer}
+.hu-meta{display:flex;justify-content:flex-end;margin-top:10px}
+.hu-dl{font:inherit;font-size:12px;font-weight:700;padding:6px 18px;border-radius:8px;
+  background:var(--primary);color:#fff;border:1px solid var(--primary);cursor:pointer;
+  box-shadow:0 4px 12px rgba(79,70,229,.22);transition:transform .15s,box-shadow .15s}
+.hu-dl:hover{transform:translateY(-1px);box-shadow:0 6px 16px rgba(79,70,229,.28)}
 .hu-dl:active{transform:translateY(1px)}
 @media (max-width:767px){
-  .hu-row{gap:8px}
+  .hu-row{flex-wrap:wrap;gap:7px 8px}
+  .hu-title{order:3;flex:1 1 100%}
+  .hu-go{order:2;margin-left:auto}
   .hu-detail{display:none}
   .hu-item.open .hu-detail{display:block}
   .hu-item.open .hu-go{color:var(--primary)}
+  .hu-meta .hu-dl{width:100%;padding:9px 16px;font-size:12.5px}
 }
 
 /* ---------- 专区详情页 ---------- */
@@ -701,6 +728,14 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 .no-result{display:none;text-align:center;padding:48px 20px;color:var(--text-3)}
 .no-result.show{display:block}
 .no-result .big{font-size:40px;margin-bottom:10px}
+.nr-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;align-items:center;margin-top:16px}
+.nr-tip{display:block;font-size:12px;color:var(--text-3);margin-top:12px}
+.nr-btn{font:inherit;font-size:12.5px;font-weight:600;padding:7px 14px;border-radius:9px;
+  border:1px solid var(--border);background:var(--card);color:var(--text-2);cursor:pointer;
+  transition:border-color .16s,color .16s,background .16s}
+.nr-btn:hover{border-color:var(--primary);color:var(--primary);background:var(--primary-soft)}
+.nr-btn.pri{background:var(--primary);color:#fff;border-color:var(--primary)}
+.nr-btn.pri:hover{background:#4338ca;color:#fff}
 
 /* 回到顶部 */
 .back-top{
@@ -1008,10 +1043,11 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
         <div class="brand-domain">ldgj.xyz · 免费分享</div>
       </div>
     </div>
-    <div class="search">
-      <span class="s-ico">🔍</span>
-      <input id="search" type="text" placeholder="全局搜索工具…" autocomplete="off">
-      <span class="s-kbd">/</span>
+    <div class="search" role="search">
+      <span class="s-ico" aria-hidden="true">🔍</span>
+      <input id="search" type="text" placeholder="搜索工具 / 资料 / 游戏…" autocomplete="off" aria-label="全局搜索工具和资料" enterkeyhint="search">
+      <button type="button" class="s-clear" id="searchClear" aria-label="清空搜索" title="清空搜索（Esc）">×</button>
+      <span class="s-kbd" title="按 / 或 Ctrl+K 快速搜索">/</span>
     </div>
   </header>
 </div>
@@ -1074,7 +1110,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216d"></script>
+<script src="data.js?v=20261216e"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1119,6 +1155,11 @@ function pageSize(){
 /* ===================== 渲染 ===================== */
 const content = document.getElementById('content');
 const searchInput = document.getElementById('search');
+/* 有搜索词时显示清空按钮、隐藏「/」快捷键提示 */
+function syncSearchClear(){
+  const box = searchInput.closest('.search');
+  if (box) box.classList.toggle('has-val', !!searchInput.value);
+}
 let currentId = SECTIONS[0].id;
 let currentPage = 1;
 
@@ -1181,6 +1222,7 @@ let pendingSearchRestore = null;
 let ignoreHashChange = false;
 function clearSearchState(){
   searchInput.value = '';
+  syncSearchClear();
   searchCtx = null;
   pendingSearchRestore = null;
 }
@@ -1701,22 +1743,14 @@ function homeUpdatesHTML(){
   const cls = t => 't-' + (t || 'new');
   const lbl = t => (UPDATES_TYPE[t] || UPDATES_TYPE.new).label;
   /* 桌面整条常显全文；手机点「查看」展开。两条路都优先直达更新里命中的工具卡片 */
-  const linksHTML = u => {
-    if (!u.link) return '';
-    return [['quark','下载地址1'],['baidu','下载地址2'],['uc','下载地址3'],['web','直达网站']]
-      .filter(([k]) => u.link[k])
-      .map(([k, name]) => `<a class="hu-lnk" href="${esc(u.link[k])}" target="_blank" rel="noopener">${name}</a>`)
-      .join('');
-  };
   return `<div class="home-upd">
     <div class="hu-head">
-      <div><h2>最近更新</h2><p class="hu-sub">新增了什么、修了什么，都记在这儿（近 7 天）</p></div>
+      <div><h2>最近更新<span class="hu-live" aria-hidden="true"></span></h2><p class="hu-sub">新增了什么、修了什么，都记在这儿（近 7 天）</p></div>
       <button type="button" class="hu-more" data-more-updates="1">更多 · 全部记录 ›</button>
     </div>
     <div class="hu-list">${list.map(u => {
       const hit = findToolsInUpdate(u)[0] || '';
       const sec = u.section || '';
-      const secObj = SECTIONS.find(s => s.id === sec);
       return `
       <div class="hu-item" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">
         <div class="hu-row">
@@ -1728,9 +1762,7 @@ function homeUpdatesHTML(){
         <div class="hu-detail">
           ${u.desc ? `<div class="hu-desc">${esc(u.desc)}</div>` : ''}
           <div class="hu-meta">
-            ${secObj ? `<button type="button" class="hu-sec" data-hu-action="1" data-hu-sec="${esc(sec)}">${esc(secObj.name)} →</button>` : ''}
-            ${linksHTML(u)}
-            <button type="button" class="hu-dl" data-hu-action="1" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">前往下载 ›</button>
+            <button type="button" class="hu-dl" data-hu-action="1" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">前往查看</button>
           </div>
         </div>
       </div>`;
@@ -1952,6 +1984,10 @@ function heroHTML(){
         <div class="hero-stat"><b>每天</b><span>持续更新</span></div>
         <button type="button" class="hero-cta" id="heroSearch">点击搜索软件 / 资料 / 游戏 <span aria-hidden="true">→</span></button>
       </div>
+      <div class="hero-hot" aria-label="快捷搜索">
+        <b>热门搜索</b>
+        ${['小说','音乐','影视','漫画','资料','壁纸'].map(k => `<button type="button" data-hot-q="${k}">${k}</button>`).join('')}
+      </div>
     </div>
   </section>`;
 }
@@ -1992,7 +2028,19 @@ function swapPage(page){
   window.scrollTo({ top: Math.max(0, y), behavior:'smooth' });
 }
 
+function noResultHTML(keyword){
+  return `<div class="no-result show">
+    <div class="big">🔍</div>没有找到「${esc(keyword)}」相关工具
+    <div class="nr-actions">
+      <button type="button" class="nr-btn pri" data-clear-search="1">清空搜索</button>
+      ${['小说','音乐','影视','漫画','资料'].map(k => `<button type="button" class="nr-btn" data-hot-q="${k}">搜「${k}」</button>`).join('')}
+    </div>
+    <span class="nr-tip">换个更短的关键词试试，比如「小说」「音乐」「资料」</span>
+  </div>`;
+}
+
 function renderSearch(q){
+  syncSearchClear();
   /* 首次进入搜索时记下「搜索之前的页面」和滚动位置，供搜索结果页的返回按钮还原 */
   if (!searchCtx) searchCtx = { hash: location.hash.slice(1) || 'home', scrollY: window.scrollY };
   searchCtx.q = q;
@@ -2009,7 +2057,7 @@ function renderSearch(q){
     if (matched.length) groups.push({ s, tools: sortTools(matched) });
   });
   if (!groups.length){
-    content.innerHTML = `${searchBar}<div class="no-result show"><div class="big">🔍</div>没有找到「${esc(keyword)}」相关工具</div>`;
+    content.innerHTML = searchBar + noResultHTML(keyword);
     return;
   }
   const total = groups.reduce((n, g) => n + g.tools.length, 0);
@@ -2033,6 +2081,20 @@ document.querySelector('.brand').addEventListener('click', () => {
 
 // 专区入口 / 胶囊索引 / 返回 / 移动端菜单 / 更多更新（内容区事件委托）
 content.addEventListener('click', e => {
+  /* 首页热门搜索词 / 无结果页推荐词：一键出结果并回到顶部 */
+  const hotQ = e.target.closest('[data-hot-q]');
+  if (hotQ){
+    searchInput.value = hotQ.dataset.hotQ;
+    searchInput.dispatchEvent(new Event('input', { bubbles:true }));
+    setTimeout(() => window.scrollTo({ top:0, behavior:'smooth' }), 180);
+    return;
+  }
+  /* 无结果页的「清空搜索」：回到搜索前的页面 */
+  if (e.target.closest('[data-clear-search]')){
+    searchInput.value = '';
+    searchInput.dispatchEvent(new Event('input', { bubbles:true }));
+    return;
+  }
   /* 专区标题后的下拉按钮：就地展开/收起切换专区的面板 */
   const ddBtn = e.target.closest('[data-dd-toggle]');
   if (ddBtn){
@@ -2292,6 +2354,7 @@ function fallbackCopy(text, done){
 // 全局搜索（150ms 防抖；清空后回到 hash 对应分区）
 let searchTimer;
 searchInput.addEventListener('input', () => {
+  syncSearchClear();
   clearTimeout(searchTimer);
   searchTimer = setTimeout(() => {
     const q = searchInput.value.trim().toLowerCase();
@@ -2300,8 +2363,35 @@ searchInput.addEventListener('input', () => {
   }, 150);
 });
 
-/* 按 / 快速聚焦搜索框（输入框里正常打字符，不拦截） */
+/* 清空按钮 / Esc 清空 / 回车收起手机键盘（搜索本身是实时过滤，无需再提交） */
+document.getElementById('searchClear').addEventListener('click', () => {
+  searchInput.value = '';
+  searchInput.dispatchEvent(new Event('input', { bubbles:true }));
+  searchInput.focus();
+});
+searchInput.addEventListener('keydown', e => {
+  if (e.key === 'Escape'){
+    if (searchInput.value){
+      e.preventDefault();
+      searchInput.value = '';
+      searchInput.dispatchEvent(new Event('input', { bubbles:true }));
+    } else {
+      searchInput.blur();
+    }
+  } else if (e.key === 'Enter'){
+    e.preventDefault();
+    searchInput.blur();
+  }
+});
+
+/* 按 / 或 Ctrl/⌘+K 快速聚焦搜索框（输入框里正常打字符，不拦截） */
 document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && !e.altKey && e.key.toLowerCase() === 'k'){
+    e.preventDefault();
+    searchInput.focus();
+    searchInput.select();
+    return;
+  }
   if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
   const tag = document.activeElement && document.activeElement.tagName;
   if (tag === 'INPUT' || tag === 'TEXTAREA') return;
