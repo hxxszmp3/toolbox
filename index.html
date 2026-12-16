@@ -158,7 +158,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   font-size:clamp(30px,4vw,40px);line-height:1.15;font-weight:800;
   letter-spacing:-.025em;color:#fff;margin:0 0 14px;
 }
-.hero h1 em{font-style:normal;color:#a5b4fc}
+.hero h1 em{font-style:normal;color:#f3e2be;background:linear-gradient(180deg,#fff4dc 0%,#e9cd97 100%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .hero .hero-sub{
   font-size:14.5px;line-height:1.75;color:rgba(255,255,255,.6);max-width:520px;margin:0 0 26px;
 }
@@ -261,24 +261,25 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   50%{transform:scale(1.18);box-shadow:0 0 14px 4px rgba(239,68,68,.55)}}
 @keyframes huRing{0%{transform:scale(.55);opacity:.85}100%{transform:scale(1.9);opacity:0}}
 @media (prefers-reduced-motion:reduce){.hu-live,.hu-live::after{animation:none}}
-.hu-more{font-size:12.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);
-  border:1px solid rgba(79,70,229,.18);border-radius:9px;padding:7px 13px;cursor:pointer;
-  transition:background .18s,border-color .18s,transform .18s}
-.hu-more:hover{border-color:var(--primary);transform:translateY(-1px)}
+.hu-more{font-size:12.5px;font-weight:700;color:var(--text-2);background:var(--soft-btn);
+  border:1px solid var(--border);border-radius:9px;padding:7px 13px;cursor:pointer;
+  transition:background .18s,border-color .18s,color .18s,transform .18s}
+.hu-more:hover{border-color:var(--border-2);background:var(--soft-btn-hover);color:var(--text);transform:translateY(-1px)}
 .home-upd .hu-sub{font-size:12.5px;color:var(--text-3);margin:0 0 16px}
 .hu-list{display:flex;flex-direction:column;gap:8px}
 .hu-item{position:relative;display:block;padding:11px 14px;background:var(--card);
   border:1px solid var(--border);border-radius:11px;cursor:pointer;box-shadow:var(--shadow);
   transition:border-color .18s,background .18s,transform .18s}
 .hu-item::before{content:'';position:absolute;left:0;top:8px;bottom:8px;width:3px;
-  border-radius:0 3px 3px 0;background:var(--primary);opacity:0;transition:opacity .18s}
+  border-radius:0 3px 3px 0;background:var(--text);opacity:0;transition:opacity .18s}
 .hu-item:hover{border-color:var(--border-2);background:var(--soft-btn);transform:translateX(2px)}
 .hu-item:hover::before{opacity:1}
 .hu-row{display:flex;align-items:center;gap:12px}
-.hu-date{font-size:11.5px;font-weight:700;color:var(--primary);background:var(--primary-soft);
-  border-radius:7px;padding:3px 8px;font-variant-numeric:tabular-nums;flex:none}
+.hu-date{font-size:11.5px;font-weight:700;color:var(--text-2);background:var(--soft-btn);border:1px solid var(--border);
+  border-radius:7px;padding:2px 8px;font-variant-numeric:tabular-nums;flex:none}
 .hu-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;flex:none;
-  background:var(--primary-soft);color:var(--primary)}
+  background:var(--soft-btn);color:var(--text-2)}
+.hu-tag.t-new{background:#ecfdf5;color:#059669}
 .hu-tag.t-update,.hu-tag.t-fix{background:var(--soft-btn);color:var(--text-2)}
 .hu-title{flex:1;min-width:0;font-size:13px;font-weight:600;color:var(--text);line-height:1.45;
   word-break:break-word;overflow-wrap:anywhere}
@@ -1112,7 +1113,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216g"></script>
+<script src="data.js?v=20261216h"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
