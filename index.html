@@ -270,7 +270,6 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 /* 单卡片视图：只居中放一张卡片，不铺网格、不带分页 */
 .single-card{max-width:560px;margin:0 auto}
 .single-card .tool{width:100%}
-.single-tip{text-align:center;margin-top:24px}
 .back-prev{font-size:12.5px;font-weight:700;color:var(--text-2);background:var(--card);
   border:1px solid var(--border);border-radius:9px;padding:9px 16px;cursor:pointer;
   transition:color .18s,border-color .18s,transform .18s}
@@ -279,36 +278,38 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .search-bar{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin:2px 0 16px}
 .sb-tip{font-size:13px;font-weight:700;color:var(--text-2)}
 .sb-count{display:block;font-size:12px;color:var(--text-3);margin:-8px 0 18px}
-/* 移动端菜单：点「☰ 菜单」展开，可跳其他分区或返回主页 */
-.menu-toggle{display:none;align-items:center;gap:6px;font-size:13px;font-weight:700;
-  color:var(--primary);background:var(--primary-soft);border:1px solid rgba(79,70,229,.2);
-  border-radius:9px;padding:8px 14px;cursor:pointer}
-.menu-toggle .mt-ico{font-size:15px}
-.mobile-menu{display:none}
+/* 专区切换下拉：替代原「☰ 菜单」，按钮放在专区标题后面，面板 fixed 避免被裁切 */
+.sec-dd-btn{display:inline-flex;align-items:center;gap:5px;flex:none;cursor:pointer;
+  font-size:12px;font-weight:700;color:var(--primary);background:var(--primary-soft);
+  border:1px solid rgba(99,102,241,.22);border-radius:9px;padding:7px 11px;white-space:nowrap;
+  transition:background .16s,color .16s}
+.sec-dd-btn:hover{background:var(--primary);color:#fff}
+.dd-caret{font-size:11px;line-height:1;transition:transform .18s}
+.sec-dd-btn[aria-expanded="true"] .dd-caret{transform:rotate(180deg)}
+.sec-dd-panel{position:fixed;z-index:110;display:none;width:300px;max-width:calc(100vw - 24px);
+  background:var(--card);border:1px solid var(--border);border-radius:14px;padding:12px;
+  box-shadow:0 14px 40px rgba(16,24,40,.20)}
+.sec-dd-panel.show{display:block;animation:ddIn .18s ease-out}
+@keyframes ddIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.dd-title{font-size:11.5px;font-weight:700;color:var(--text-3);margin:2px 4px 10px}
+.dd-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.dd-item{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--soft-btn);
+  border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:700;
+  color:var(--text);min-width:0}
+.dd-item:active{background:var(--primary-soft)}
+.dd-item.cur{background:var(--primary-soft);border-color:rgba(99,102,241,.3);color:var(--primary);cursor:default}
+.dd-ico{font-size:16px;flex:none}
+.dd-cnt{margin-left:auto;font-size:11px;color:var(--text-3);font-weight:600}
+.dd-home{grid-column:1/-1;justify-content:center;background:var(--primary);color:#fff;
+  border-color:var(--primary);font-size:13px;padding:11px}
 @media (max-width:767px){
   .detail-top{gap:8px}
-  .back-home,.detail-crumb{display:none}
-  /* 单卡片页只留一个占满整行的菜单条，后面不再跟按钮 */
-  .detail-top .menu-toggle{
-    flex:1 1 0;min-width:0;height:42px;
-    display:inline-flex;align-items:center;justify-content:center;gap:6px;
-    font-size:12.5px;font-weight:700;border-radius:10px;padding:0 10px;
-    white-space:nowrap;overflow:hidden;
-  }
-  .detail-top .menu-toggle .mt-ico{font-size:14px;flex:none}
-  .mobile-menu{margin:-6px 0 16px;background:var(--card);border:1px solid var(--border);
-    border-radius:14px;padding:12px;box-shadow:0 14px 34px rgba(16,24,40,.14)}
-  .mobile-menu.show{display:block;animation:mmIn .2s ease-out}
-  @keyframes mmIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
-  .mm-title{font-size:11.5px;font-weight:700;color:var(--text-3);margin:2px 4px 10px}
-  .mm-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:8px}
-  .mm-item{display:flex;align-items:center;gap:8px;padding:9px 10px;background:var(--soft-btn);
-    border:1px solid var(--border);border-radius:10px;cursor:pointer;font-size:12.5px;font-weight:700;color:var(--text)}
-  .mm-item:active{background:var(--primary-soft)}
-  .mm-ico{font-size:16px}
-  .mm-cnt{margin-left:auto;font-size:11px;color:var(--text-3);font-weight:600}
-  .mm-home{grid-column:1/-1;justify-content:center;background:var(--primary);color:#fff;
-    border-color:var(--primary);font-size:13px;padding:11px}
+  .detail-crumb{display:none}
+  /* 手机端顶部返回按钮占满一行，承担原「返回上一页」的完整功能 */
+  .detail-top .back-home{display:inline-flex;flex:1 1 0;min-width:0;height:42px;align-items:center;
+    justify-content:center;background:var(--soft-btn);border:1px solid var(--border);border-radius:10px;
+    font-size:12.5px;font-weight:700;color:var(--text-2);white-space:nowrap;overflow:hidden}
+  .detail-top .sec-dd-btn{height:42px;border-radius:10px;padding:0 14px;font-size:12.5px}
 }
 /* ---------- 专区海报：每个专区统一深墨底 + 单一主色，只换图标/名称/水印 ---------- */
 .sec-poster{
@@ -335,6 +336,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sp-ico{width:58px;height:58px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;
   font-size:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .sp-title{font-size:clamp(26px,3.3vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
+.sp-title-row .sec-dd-btn{color:rgba(255,255,255,.82);background:rgba(255,255,255,.08);
+  border-color:rgba(255,255,255,.18);border-radius:9px;padding:6px 11px;font-size:12px}
+.sp-title-row .sec-dd-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 .sp-desc{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7;margin:0 0 18px;max-width:560px}
 .sp-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .sp-meta span{font-size:11.5px;font-weight:700;color:rgba(255,255,255,.72);
@@ -384,15 +388,15 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   -webkit-mask-image:linear-gradient(100deg,transparent 10%,#000 58%,transparent 100%);
 }
 .sh-row{position:relative;z-index:2;display:flex;align-items:center;gap:10px}
-.sh-row .menu-toggle{
-  display:inline-flex;align-items:center;gap:6px;flex:none;height:34px;
-  font-size:12.5px;font-weight:700;color:#fff;
+.sh-row .sec-dd-btn{
+  display:inline-flex;align-items:center;gap:5px;flex:none;height:30px;
+  font-size:12px;font-weight:700;color:rgba(255,255,255,.9);
   background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.24);
-  border-radius:9px;padding:0 12px;cursor:pointer;
+  border-radius:8px;padding:0 10px;cursor:pointer;
 }
-.sh-row .menu-toggle .mt-ico{font-size:14px}
+.sh-row .sec-dd-btn:hover{background:var(--primary);color:#fff;border-color:var(--primary)}
 .sh-title{font-size:16px;font-weight:800;letter-spacing:-.01em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
 .sh-count{margin-left:auto;flex:none;font-size:11px;font-weight:700;
   color:rgba(255,255,255,.6);white-space:nowrap}
 .sh-hint{position:relative;z-index:2;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:7px}
@@ -414,6 +418,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tool-chip{
   display:flex;align-items:center;gap:8px;cursor:pointer;
   width:100%;height:100%;min-height:56px;min-width:0;
+  --accent:var(--primary);--accent-soft:var(--primary-soft);--accent-border:rgba(99,102,241,.25);
   background:var(--card);border:1px solid var(--border);border-radius:9px;
   padding:9px 11px;font-size:13px;font-weight:600;color:var(--text);text-align:left;
   box-shadow:0 1px 2px rgba(16,24,40,.03);
@@ -559,6 +564,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .lk-popover-go:hover{filter:brightness(.93);transform:translateY(-1px)}
 .lk-popover-go:active{transform:translateY(0)}
+.lk-popover-go[hidden]{display:none}
 .tool-dl .dl-tag.dl-uc{color:#e2620d;border-color:#f8d3b4;background:#fff5ed}
 .tool-dl .dl-tag.dl-uc:hover{background:#ff7b00;border-color:#ff7b00;color:#fff}
 /* 彩色 logo 压在浅底上依旧加一层白衬底，保证边界完整清晰 */
@@ -1052,7 +1058,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261216a"></script>
+<script src="data.js?v=20261216b"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1710,35 +1716,43 @@ function renderHome(opts = {}){
 }
 
 /* ===================== 第二 / 三层共用顶部导航 ===================== */
-function mobileMenuHTML(s){
-  return `<div class="mobile-menu" id="mobileMenu">
-      <div class="mm-title">切换到其他分区</div>
-      <div class="mm-grid">
-        ${SECTIONS.filter(x => x.id !== s.id).map(x => `
-          <div class="mm-item" data-section="${x.id}">
-            <span class="mm-ico">${x.icon}</span>${esc(x.name)}<span class="mm-cnt">${x.tools.length}</span>
+/* 专区切换下拉：按钮贴在专区标题后面，面板 fixed 定位（放在 content 内，仍走 content 的事件委托） */
+function ddBtnHTML(){
+  return `<button type="button" class="sec-dd-btn" data-dd-toggle="1" aria-expanded="false">切换专区 <span class="dd-caret">▾</span></button>`;
+}
+function ddPanelHTML(s){
+  return `<div class="sec-dd-panel" id="secDdPanel">
+      <div class="dd-title">切换到其他分区</div>
+      <div class="dd-grid">
+        ${SECTIONS.map(x => `
+          <div class="dd-item${x.id === s.id ? ' cur' : ''}" ${x.id === s.id ? '' : `data-section="${x.id}"`}>
+            <span class="dd-ico">${x.icon}</span>${esc(x.name)}<span class="dd-cnt">${x.tools.length}</span>
           </div>`).join('')}
-        <div class="mm-item mm-home" data-back-home="1">⌂ 返回主页</div>
+        <div class="dd-item dd-home" data-back-home="1">⌂ 返回主页</div>
       </div>
     </div>`;
 }
 
 function viewTopHTML(s, mode){
   const isIndex = mode === 'index';
-  const crumbTail = isIndex ? '' : (mode === 'tool' ? ' / 详细卡片' : ' / 工具卡片');
+  const isTool = mode === 'tool';
+  const crumbTail = isIndex ? '' : (isTool ? ' / 详细卡片' : ' / 工具卡片');
+  /* 单卡片页顶部返回走完整的 data-back-prev（含搜索恢复 / 滚动恢复），
+     底部那个「← 返回上一页」按钮已下线，功能由这里承接 */
+  const backAttr = isTool ? 'data-back-prev="1"' : (isIndex ? 'data-back-home="1"' : `data-back-index="${s.id}"`);
   return `<div class="detail-top">
-      <button type="button" class="back-home" ${isIndex ? 'data-back-home="1"' : `data-back-index="${s.id}"`}>${isIndex ? '← 返回首页' : '← 返回专区'}</button>
-      <button type="button" class="menu-toggle" data-menu-toggle="1"><span class="mt-ico">☰</span>菜单</button>
+      <button type="button" class="back-home" ${backAttr}>${isIndex ? '← 返回首页' : '← 返回专区'}</button>
+      ${isIndex ? '' : ddBtnHTML()}
       <span class="detail-crumb">首页 / ${esc(s.name)}${crumbTail}</span>
-    </div>${mobileMenuHTML(s)}`;
+    </div>`;
 }
 
 /* 手机端专区索引页：把菜单、海报信息、提示语合并成一条常驻顶部的方格横栏 */
 function stickyHeadHTML(s){
   return `<div class="sticky-head">
     <div class="sh-row">
-      <button type="button" class="menu-toggle" data-menu-toggle="1"><span class="mt-ico">☰</span>菜单</button>
       <span class="sh-title">${s.icon} ${esc(s.name)}</span>
+      ${ddBtnHTML()}
       <span class="sh-count">${s.tools.length} 款工具</span>
     </div>
     <div class="sh-hint">共 ${s.tools.length} 款${catCountText(s) ? ' · ' + catCountText(s) : ''} · 点任意一个看详细卡片</div>
@@ -1755,6 +1769,7 @@ function secPosterHTML(s){
       <div class="sp-eyebrow">SECTION ${String(idx).padStart(2,'0')} / ${SECTIONS.length} · CURATED</div>
       <div class="sp-title-row">
         <span class="sp-ico">${s.icon}</span><h1 class="sp-title">${esc(s.name)}</h1>
+        ${ddBtnHTML()}
       </div>
       <p class="sp-desc">${esc(s.desc)}</p>
       <div class="sp-meta">
@@ -1773,19 +1788,39 @@ function chipHTML(t, s){
     ? `<img class="tc-ico" src="${t.img}" alt="" loading="lazy">`
     : `<span class="tc-emoji">${t.emoji || s.icon}</span>`;
   const fresh = isNewTool(t) ? '<span class="tc-new">NEW</span>' : '';
-  return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}" title="${esc(t.name)}">${ico}<span class="tc-txt"><span class="tc-name">${esc(t.name)}</span>${fresh}</span></button>`;
+  /* data-t / data-d 供桌面 hover 悬浮简介卡读取，不参与点击逻辑 */
+  return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}"
+    data-t="${esc(t.name)}" data-d="${esc(t.desc || '')}">${ico}<span class="tc-txt"><span class="tc-name">${esc(t.name)}</span>${fresh}</span></button>`;
+}
+
+/* 网站直达类：把聚合卡里的每个网页拆成独立胶囊，点开直达、hover 看简介 */
+function linkChipHTML(l){
+  return `<button type="button" class="tool-chip web-chip" data-web-url="${esc(l.u)}"
+    data-t="${esc(l.t)}" data-d="${esc(l.d || '')}" data-u="${esc(l.u)}">
+    <span class="tc-emoji">🌐</span><span class="tc-txt"><span class="tc-name">${esc(l.t)}</span></span></button>`;
 }
 
 /* 专区索引页的胶囊区：配了 cats 的专区按类分块（如 软件类 / 网页类 / 文档类），
-   每类内部仍走 sortTools 的置顶/新增排序；空类不显示，未配 cats 的专区保持原来的平铺网格。 */
+   每类内部仍走 sortTools 的置顶/新增排序；空类不显示，未配 cats 的专区保持原来的平铺网格。
+   带 links 的聚合卡（如「在线看书网站合集」）把里面的网页全部展开成独立胶囊。 */
 function chipsHTML(s){
-  const grid = list => `<div class="tool-chips">${sortTools(list).map(t => chipHTML(t, s)).join('')}</div>`;
+  const itemsOf = list => {
+    const out = [];
+    sortTools(list).forEach(t => {
+      if (t.links && t.links.length) t.links.forEach(l => out.push(linkChipHTML(l)));
+      else out.push(chipHTML(t, s));
+    });
+    return out;
+  };
+  const grid = list => `<div class="tool-chips">${itemsOf(list).join('')}</div>`;
   if (!s.cats || !s.cats.length) return grid(s.tools);
   return s.cats.map(c => {
     const list = s.tools.filter(t => t.cat === c);
     if (!list.length) return '';
+    const n = itemsOf(list).length;
+    const unit = /网页|网站/.test(c) ? ' 个' : ' 款';
     return `<div class="cat-block">
-      <div class="cat-head"><h2>${esc(c)}</h2><span>${list.length} 款</span></div>
+      <div class="cat-head"><h2>${esc(c)}</h2><span>${n}${unit}</span></div>
       ${grid(list)}
     </div>`;
   }).join('');
@@ -1814,8 +1849,8 @@ function renderSectionIndex(id, opts = {}){
     ? `<div class="chip-lead"><h2>按类查找</h2><span>共 ${s.tools.length} 款${ct ? ' · ' + ct : ''} · 点任意一个看详细卡片</span></div>`
     : `<div class="chip-lead"><h2>全部工具</h2><span>共 ${s.tools.length} 款 · 点任意一个看详细卡片</span></div>`;
   content.innerHTML = (window.innerWidth <= 767)
-    ? `${stickyHeadHTML(s)}${mobileMenuHTML(s)}${chips}`
-    : `${viewTopHTML(s, 'index')}${secPosterHTML(s)}
+    ? `${ddPanelHTML(s)}${stickyHeadHTML(s)}${chips}`
+    : `${ddPanelHTML(s)}${viewTopHTML(s, 'index')}${secPosterHTML(s)}
        ${lead}
        ${chips}`;
   setHash(id);
@@ -1840,10 +1875,9 @@ function renderToolCard(id, name, opts = {}){
   currentId = id;
   currentPage = 1;
   setActiveTab(id);
-  content.innerHTML = `${viewTopHTML(s, 'tool')}
+  content.innerHTML = `${ddPanelHTML(s)}${viewTopHTML(s, 'tool')}
     <div class="cards-lead"><h1>${esc(t.name)}</h1><span>${esc(s.name)} · 详细卡片</span></div>
-    <div class="single-card">${toolCard(t, s, '', true)}</div>
-    <div class="single-tip"><button type="button" class="back-prev" data-back-prev="1">← 返回上一页</button></div>`;
+    <div class="single-card">${toolCard(t, s, '', true)}</div>`;
   setHash('tool/' + id + '/' + encodeURIComponent(name));
   if (scroll) window.scrollTo({ top:0, behavior:'smooth' });
 }
@@ -1887,7 +1921,7 @@ function renderSection(id, page = 1, opts = {}){
   setActiveTab(id);
   /* 第三层只显示工具卡片：动态更新区只在首页，卡片区单独包一层 #pageBody，
      翻页时只换这一块，顶部导航不会跟着闪。 */
-  content.innerHTML = `${viewTopHTML(s, 'cards')}
+  content.innerHTML = `${ddPanelHTML(s)}${viewTopHTML(s, 'cards')}
     <div class="cards-lead"><h1>${esc(s.name)} · 工具卡片</h1><span>共 ${s.tools.length} 款 · 简介、下载与复制链接都在这里</span></div>
     <div class="page-body" id="pageBody">${renderGrid(list, s)}${paginationHTML(totalPages, currentPage)}</div>`;
   setHash('cards/' + id);
@@ -1951,10 +1985,32 @@ document.querySelector('.brand').addEventListener('click', () => {
 
 // 专区入口 / 胶囊索引 / 返回 / 移动端菜单 / 更多更新（内容区事件委托）
 content.addEventListener('click', e => {
-  const mt = e.target.closest('[data-menu-toggle]');
-  if (mt){
-    const menu = document.getElementById('mobileMenu');
-    if (menu) menu.classList.toggle('show');
+  /* 专区标题后的下拉按钮：就地展开/收起切换专区的面板 */
+  const ddBtn = e.target.closest('[data-dd-toggle]');
+  if (ddBtn){
+    const panel = document.getElementById('secDdPanel');
+    if (panel){
+      const willShow = !panel.classList.contains('show');
+      document.querySelectorAll('.sec-dd-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+      if (willShow){
+        const r = ddBtn.getBoundingClientRect();
+        panel.classList.add('show');
+        const w = panel.offsetWidth, h = panel.offsetHeight;
+        let left = r.left, top = r.bottom + 8;
+        left = Math.max(8, Math.min(left, window.innerWidth - w - 8));
+        if (top + h > window.innerHeight - 8) top = Math.max(8, r.top - h - 8);
+        panel.style.left = left + 'px';
+        panel.style.top = top + 'px';
+        ddBtn.setAttribute('aria-expanded', 'true');
+      } else panel.classList.remove('show');
+    }
+    return;
+  }
+  /* 网页类胶囊：hover 看简介，点开直达网站（新标签） */
+  const webChip = e.target.closest('[data-web-url]');
+  if (webChip){
+    e.stopPropagation();
+    window.open(webChip.dataset.webUrl, '_blank', 'noopener');
     return;
   }
   const more = e.target.closest('[data-more-updates]');
@@ -2023,6 +2079,24 @@ content.addEventListener('click', e => {
   }
 });
 
+/* 下拉面板：点空白处 / 滚动 / 改窗口大小时收起 */
+function closeDd(){
+  const panel = document.getElementById('secDdPanel');
+  if (panel) panel.classList.remove('show');
+  document.querySelectorAll('.sec-dd-btn').forEach(b => b.setAttribute('aria-expanded', 'false'));
+}
+document.addEventListener('click', e => {
+  const panel = document.getElementById('secDdPanel');
+  if (!panel || !panel.classList.contains('show')) return;
+  if (e.target.closest('[data-dd-toggle]') || panel.contains(e.target)) return;
+  closeDd();
+});
+window.addEventListener('scroll', () => {
+  const panel = document.getElementById('secDdPanel');
+  if (panel && panel.classList.contains('show')) closeDd();
+}, true);
+window.addEventListener('resize', closeDd);
+
 /* 网站聚合卡悬浮简介：带简介的链接用横向标签（同「学习资料」）。
    桌面 hover 名称、手机点击名称 → 弹出悬浮简介卡（简介 + 前往按钮）；
    悬浮卡挂在 body 上，避免被卡片的 overflow 裁切。 */
@@ -2061,21 +2135,24 @@ content.addEventListener('click', e => {
     pop.style.setProperty('--accent-border', cs.getPropertyValue('--accent-border'));
     pTitle.textContent = t.dataset.t || '';
     pDesc.textContent = t.dataset.d || '';
-    pGo.href = t.dataset.u || t.getAttribute('href') || '#';
+    /* 普通工具/资料胶囊只有简介没有网址，隐藏「前往」；网页胶囊才显示 */
+    pGo.hidden = !t.dataset.u;
+    if (t.dataset.u) pGo.href = t.dataset.u;
     pop.hidden = false;
     place(t);
   }
   function hide(){ pop.hidden = true; activeTag = null; }
   function scheduleHide(){ clearTimeout(hideTimer); hideTimer = setTimeout(hide, 180); }
 
+  /* 桌面端：悬停网站标签或任意工具/资料胶囊都能看到简介（手机端靠点击进卡片） */
   content.addEventListener('mouseover', e => {
     if (!canHover.matches) return;
-    const t = e.target.closest('.lk-pop');
+    const t = e.target.closest('.lk-pop, .tool-chip');
     if (t) show(t);
   });
   content.addEventListener('mouseout', e => {
     if (!canHover.matches) return;
-    if (e.target.closest('.lk-pop')) scheduleHide();
+    if (e.target.closest('.lk-pop, .tool-chip')) scheduleHide();
   });
   pop.addEventListener('mouseenter', () => clearTimeout(hideTimer));
   pop.addEventListener('mouseleave', scheduleHide);
