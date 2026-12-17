@@ -13,6 +13,7 @@ const SECTIONS = [
   {
     id:'novel', icon:'📖', name:'小说专区', desc:'免费看小说、下小说', added:'2026-10-04', color:'#3b82f6', soft:'#eff6ff',
     cats:['软件类','网页类','文档类'], tools:[
+      { name:'LiteTale', cat:'软件类', desc:'爱看轻小说必备：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓和 iOS 都能装（iOS 需签名或巨魔）', added:'2026-12-17', img:'icons/litetale.png', version:'v1.3.0-fix', os:['安卓','iOS'], secret:'https://github.com/metaMMY07/LiteTale', quark:'https://pan.quark.cn/s/f83170d7c194', baidu:'https://pan.baidu.com/s/1ZqB39KM_QvRzaaJScMHAgw?pwd=n3gf', uc:'https://drive.uc.cn/s/27aad68f57c94' },
       { name:'CopyCopy', cat:'软件类', desc:'漫画和轻小说一个 App 都能看，字体排版颜色随便调，繁体一键转简体，免登录加书架还能离线', added:'2026-12-08', img:'icons/copycopy.png', version:'v1.0.0', os:['安卓'], secret:'https://github.com/sui1559/Copycopy', quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' },
       { name:'轻小说打包器', cat:'软件类', desc:'哔哩轻小说、轻小说文库一键打包成 EPUB，封面插图目录齐全，支持分卷合并。网盘已按平台分好文件夹', added:'2026-11-22', emoji:'📚', version:'v0.2.50', os:['Windows','macOS','Linux'], secret:'https://github.com/montaro2017/bili_novel_packer/releases', quark:'https://pan.quark.cn/s/50af4cf0944d', baidu:'https://pan.baidu.com/s/1UG8c8U16UjAygKvFQE1lLA?pwd=vwww', uc:'https://drive.uc.cn/s/3486bd46984b4' },
       { name:'轻小说文库', cat:'软件类', desc:'Wenku8 重写版，翻页跟手，支持本地导入与自定义书源。附 0.3.7 版（唯一带书源），装好勿更新', added:'2026-11-05', img:'icons/wenku8.png', os:['安卓'], secret:'https://github.com/mikufoxxx/Wenku8_Flutter', quark:'https://pan.quark.cn/s/e11bcee402cc', baidu:'https://pan.baidu.com/s/1WAOVg4K63DiiFuZJ0-nrmA?pwd=im85', uc:'https://drive.uc.cn/s/0847d31cfc284' },
@@ -246,6 +247,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-17', type:'new', section:'novel', title:'小说专区新增：LiteTale', desc:'爱看轻小说必备的 Android / iOS 阅读器：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓直接装，iOS 包未签名、需自签或用巨魔安装。',
+    link:{ quark:'https://pan.quark.cn/s/f83170d7c194', baidu:'https://pan.baidu.com/s/1ZqB39KM_QvRzaaJScMHAgw?pwd=n3gf', uc:'https://drive.uc.cn/s/27aad68f57c94' } },
   { date:'2026-12-14', type:'new', section:'novel', title:'小说专区新增：开源阅读 2026 年 12 月最新书源', desc:'12 月新整理的一批开源阅读书源，失效源已经剔除，导入阅读器即可全网搜书；配合小说专区里的开源阅读器一起用，支持自定义书源规则、听书和导出 TXT 离线看。' },
   { date:'2026-12-14', type:'new', section:'software', title:'实用软件新增：Arke（文件管理器）', desc:'Windows 上又快又好看的文件管理器，全盘秒搜、文件快速预览、批量删除都集成在一起，号称永远不卡。',
     link:{ quark:'https://pan.quark.cn/s/a3a2aa3de349' } },
