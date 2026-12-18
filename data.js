@@ -189,6 +189,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
+      { name:'PowerToys', cat:'桌面效率', desc:'微软出品的免费开源 Windows 效率工具箱，GitHub 14 万多 star：文本提取器一框取字、始终置顶、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，免费无广告无捆绑；网盘内含 x64 / ARM64 安装包', added:'2026-12-18', img:'icons/powertoys.png', version:'v0.102.3290.0', os:['Windows'], secret:'https://github.com/microsoft/PowerToys', quark:'https://pan.quark.cn/s/3ed38c550fa0' },
       { name:'Arke（文件管理器）', cat:'桌面效率', desc:'Windows 文件管理器，把全盘秒搜、文件快速预览、批量删除这些本事合到一起，主打永远不卡，删两万个文件到回收站只要 0.2 秒，又快又好看', added:'2026-12-14', img:'icons/arke.png', version:'v0.12.3', os:['Windows'], secret:'https://github.com/Koimsurai/Arke', quark:'https://pan.quark.cn/s/a3a2aa3de349' },
       { name:'Roomy（C盘清理工具）', cat:'系统清理', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回', added:'2026-12-13', img:'icons/roomy.png', os:['Windows'], secret:'https://roomy.krezio.xyz', secretText:'官网', quark:'https://pan.quark.cn/s/0dbd20822ec7' },
       { name:'Clack Clack', cat:'桌面效率', desc:'键鼠同步桌宠，你敲键盘它也敲。三只猫交替伸爪敲键、浮出键名，换猫有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动，不上传输入内容', added:'2026-12-03', nofold:1, img:'icons/clackclack.png', version:'v0.2.40', os:['Windows','macOS'], secret:'https://github.com/Chingyim/Clack-Clack', quark:'https://pan.quark.cn/s/a5e15b2fd558' },
@@ -247,6 +248,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-18', type:'new', section:'software', title:'实用软件新增：PowerToys（微软效率工具箱）', desc:'微软出品、免费开源的 Windows 效率工具箱，GitHub 14 万多 star：文本提取器（Win+Shift+T 框选直接取字）、始终置顶（Win+Ctrl+T）、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，完全免费、无广告无捆绑，网盘内含 x64 / ARM64 安装包。',
+    link:{ quark:'https://pan.quark.cn/s/3ed38c550fa0' } },
   { date:'2026-12-17', type:'new', section:'novel', title:'小说专区新增：LiteTale', desc:'爱看轻小说必备的 Android / iOS 阅读器：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓直接装，iOS 包未签名、需自签或用巨魔安装。',
     link:{ quark:'https://pan.quark.cn/s/f83170d7c194', baidu:'https://pan.baidu.com/s/1ZqB39KM_QvRzaaJScMHAgw?pwd=n3gf', uc:'https://drive.uc.cn/s/27aad68f57c94' } },
   { date:'2026-12-14', type:'new', section:'novel', title:'小说专区新增：开源阅读 2026 年 12 月最新书源', desc:'12 月新整理的一批开源阅读书源，失效源已经剔除，导入阅读器即可全网搜书；配合小说专区里的开源阅读器一起用，支持自定义书源规则、听书和导出 TXT 离线看。' },
