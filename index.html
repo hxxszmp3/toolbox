@@ -538,9 +538,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .tool-row .row-body{min-width:0}
 .tool-desc .row-body{font-size:13px;color:var(--text-2);line-height:1.6}
-/* 简介统一占满 3 行高度：不足 3 行的卡片留白补齐，超过 3 行截断，保证「支持设备/下载」行跨卡片对齐 */
-.tool-desc .row-body{min-height:62.4px}
-.desc-clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+/* 简介完整展示：不再限制行数/字数，长简介自动换行（不足 3 行的卡片仍保留最小高度，避免卡片过矮） */
+.tool-desc .row-body{min-height:62.4px;overflow:visible}
 /* 简介里直写的网址：自动识别成可点击链接 */
 .tool-desc .row-body .desc-link{
   color:var(--primary);font-weight:600;text-decoration:underline;
@@ -1110,7 +1109,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261218a"></script>
+<script src="data.js?v=20261218b"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1595,7 +1594,7 @@ function toolCard(t, s, q = '', hot = false){
       <span class="tool-name">${hi(t.name, q)}${newBadge}</span>
       ${tag}
     </div>
-    <div class="tool-row tool-desc"><div class="row-title">${esc(descLabel(s))}</div><div class="row-body"><span${t.nofold ? '' : ' class="desc-clamp"'}>${linkify(hi(t.desc, q))}</span></div>${features}</div>
+    <div class="tool-row tool-desc"><div class="row-title">${esc(descLabel(s))}</div><div class="row-body"><span>${linkify(hi(t.desc, q))}</span></div>${features}</div>
     ${linksLine}
     ${osLine}
     ${secretBox}
