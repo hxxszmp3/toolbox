@@ -192,9 +192,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .hero-art .ha-ring{position:absolute;inset:-30px;border:1px solid rgba(255,255,255,.1);border-radius:50%}
 .ha-tiles{position:absolute;inset:0;display:grid;grid-template-columns:repeat(3,1fr);gap:11px;align-content:center}
 .ha-tile{
-  display:flex;align-items:center;justify-content:center;font-size:26px;height:66px;
+  display:flex;align-items:center;justify-content:center;font-size:30px;height:66px;
   background:rgba(255,255,255,.035);border:1px solid rgba(255,255,255,.11);
-  border-radius:14px;filter:grayscale(1);opacity:.55;
+  border-radius:14px;color:rgba(255,255,255,.62);
 }
 .ha-badge{
   position:absolute;right:-12px;bottom:-6px;
@@ -231,7 +231,11 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .sec-link::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--primary);opacity:.28}
 .sec-link:hover{transform:translateY(-3px);border-color:var(--primary);box-shadow:0 12px 26px rgba(16,24,40,.11)}
 .sl-ico{width:38px;height:38px;border-radius:10px;flex:none;display:flex;align-items:center;justify-content:center;
-  font-size:19px;background:var(--soft-btn);border:1px solid var(--border)}
+  font-size:20px;background:var(--soft-btn);border:1px solid var(--border);color:var(--text-2);
+  transition:color .18s,border-color .18s,background .18s}
+.sec-link:hover .sl-ico{color:var(--primary);border-color:var(--primary);background:var(--primary-soft)}
+/* 全站统一的专区线性图标（内联 SVG，1em 跟随各处字号） */
+.svi{width:1em;height:1em;display:block;flex:none;overflow:visible}
 .sl-txt{display:flex;flex-direction:column;gap:4px;min-width:0}
 .sl-name{font-size:13.5px;font-weight:750;color:var(--text);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .sl-count{font-size:10.5px;font-weight:700;color:var(--text-3);background:var(--soft-btn);
@@ -242,7 +246,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 @media (max-width:767px){
   .sec-links{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .sec-link{padding:9px 10px;gap:8px}
-  .sl-ico{width:30px;height:30px;font-size:16px}
+  .sl-ico{width:30px;height:30px;font-size:17px}
   .sl-name{font-size:12.5px}
   .sl-arrow{display:none}
 }
@@ -345,7 +349,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .dd-item:active{background:var(--soft-btn-hover)}
 .dd-item.cur{background:var(--soft-btn-hover);border-color:var(--border-2);color:var(--text);cursor:default;font-weight:800;box-shadow:inset 3px 0 0 var(--text)}
 .dd-item.cur .dd-cnt{color:var(--text-2)}
-.dd-ico{font-size:16px;flex:none}
+.dd-ico{font-size:16px;flex:none;display:inline-flex;align-items:center;justify-content:center;color:var(--text-2)}
+.dd-item:hover .dd-ico,.dd-item.cur .dd-ico{color:var(--text)}
 .dd-cnt{margin-left:auto;font-size:11px;color:var(--text-3);font-weight:600}
 .dd-home{grid-column:1/-1;justify-content:center;background:#fff;color:#111;
   border-color:var(--border);font-size:13px;padding:11px}
@@ -379,7 +384,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   color:rgba(255,255,255,.45);margin-bottom:14px}
 .sp-title-row{display:flex;align-items:center;gap:15px;margin-bottom:10px}
 .sp-ico{width:58px;height:58px;border-radius:15px;flex:none;display:flex;align-items:center;justify-content:center;
-  font-size:30px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
+  font-size:31px;color:rgba(255,255,255,.94);background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12)}
 .sp-title{font-size:clamp(26px,3.3vw,34px);font-weight:800;letter-spacing:-.025em;line-height:1.2}
 .sp-title-row .sec-dd-btn{color:rgba(255,255,255,.82);background:rgba(255,255,255,.08);
   border-color:rgba(255,255,255,.18);border-radius:9px;padding:6px 11px;font-size:12px}
@@ -390,8 +395,8 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
   background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);
   padding:4px 11px;border-radius:999px}
 .sp-mini{display:none}
-.sp-watermark{position:absolute;right:44px;top:50%;transform:translateY(-50%);font-size:150px;
-  opacity:.07;filter:grayscale(1);pointer-events:none;z-index:1;line-height:1}
+.sp-watermark{position:absolute;right:48px;top:50%;transform:translateY(-50%);font-size:168px;
+  color:#fff;opacity:.075;pointer-events:none;z-index:1;line-height:1;display:flex}
 .sp-ring{position:absolute;right:-60px;top:-90px;width:280px;height:280px;
   border:1px solid rgba(255,255,255,.09);border-radius:50%;pointer-events:none}
 @media (max-width:767px){
@@ -441,7 +446,9 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .sh-row .sec-dd-btn:hover,.sh-row .sec-dd-btn[aria-expanded="true"]{background:rgba(255,255,255,.2);color:#fff;border-color:rgba(255,255,255,.4)}
 .sh-title{font-size:16px;font-weight:800;letter-spacing:-.01em;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0}
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;flex:0 1 auto;min-width:0;
+  display:flex;align-items:center;gap:6px}
+.sh-title .svi{font-size:18px;color:rgba(255,255,255,.88);flex:none}
 .sh-count{margin-left:auto;flex:none;font-size:11px;font-weight:700;
   color:rgba(255,255,255,.6);white-space:nowrap}
 .sh-hint{position:relative;z-index:2;font-size:11.5px;color:rgba(255,255,255,.5);margin-top:7px}
@@ -471,7 +478,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 }
 .tool-chip:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.09)}
 .tc-ico{width:20px;height:20px;flex:none;object-fit:cover;border-radius:5px;display:block;background:var(--soft-btn)}
-.tc-emoji{width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px}
+.tc-emoji{width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-2)}
 .tc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
 .tc-name{display:block;white-space:normal;overflow:visible;text-overflow:clip;
   word-break:break-word;line-height:1.35;font-size:12.5px}
@@ -507,7 +514,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .tool-accent{position:absolute;top:0;left:0;right:0;height:2px;background:var(--accent);opacity:.55}
 @media (prefers-color-scheme: dark){.tool-accent{opacity:.8}}
 .tool-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding-right:26px}
-.tool-icon{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:23px;background:var(--accent-soft)}
+.tool-icon{width:44px;height:44px;border-radius:12px;flex:none;display:flex;align-items:center;justify-content:center;font-size:23px;color:var(--accent);background:var(--accent-soft)}
 .tool-img{object-fit:cover;display:block;background:#eef1f5;padding:0;border-radius:12px}
 /* 图标未加载完 / 加载失败时不让布局跳动，也不显示浏览器默认的破图图标 */
 .tool-img:not(.loaded){color:transparent;font-size:0}
@@ -722,7 +729,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 /* 搜索结果分组 */
 .search-group{margin-bottom:28px}
 .search-group-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
-.search-group-head .sg-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--accent-soft)}
+.search-group-head .sg-icon{width:34px;height:34px;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:18px;color:var(--primary);background:var(--accent-soft)}
 .search-group-head .sg-name{font-size:16px;font-weight:700}
 .search-group-head .sg-count{font-size:12.5px;color:var(--text-3)}
 
@@ -1109,7 +1116,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261218b"></script>
+<script src="data.js?v=20261218c"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1506,12 +1513,30 @@ function gotoTool(toolName, preferSecId){
   return true;
 }
 
+/* 全站统一专区图标：24 格线性 SVG，currentColor 描边，1em 跟随容器字号 */
+const SEC_ICON_PATHS = {
+  novel: '<path d="M12 6.6C10.4 5.3 8.4 4.6 6 4.6H4v12.8h2c2.4 0 4.4.7 6 2 1.6-1.3 3.6-2 6-2h2V4.6h-2c-2.4 0-4.4.7-6 2z"/><path d="M12 6.6v13"/>',
+  music: '<path d="M9.2 17.6V6.2l10-2.1v11.4"/><circle cx="6.7" cy="17.6" r="2.5"/><circle cx="16.7" cy="15.5" r="2.5"/>',
+  video: '<rect x="3" y="5" width="18" height="14" rx="2.6"/><path d="M10.3 9.2l4.7 2.8-4.7 2.8z" fill="currentColor" stroke="none"/>',
+  anime: '<path d="M10.4 3.8l1.8 4.9 4.9 1.8-4.9 1.8-1.8 4.9-1.8-4.9-4.9-1.8 4.9-1.8z"/><path d="M17.8 14.5l.9 2.3 2.3.9-2.3.9-.9 2.3-.9-2.3-2.3-.9 2.3-.9z"/>',
+  comic: '<path d="M5 5.5h14a2 2 0 012 2v8a2 2 0 01-2 2h-7.5L7 21v-3.5H5a2 2 0 01-2-2v-8a2 2 0 012-2z"/><path d="M8.3 9.5h7.4M8.3 12.8h4.8"/>',
+  game: '<path d="M8 7.5h8c2.8 0 5 2.3 5 5.2 0 2.7-1.2 4.8-3.1 4.8-1.3 0-2.2-.7-3-1.8H9.1c-.8 1.1-1.7 1.8-3 1.8C4.2 17.5 3 15.4 3 12.7c0-2.9 2.2-5.2 5-5.2z"/><path d="M8 10.3V14M6.1 12.1h3.8"/><circle cx="15.4" cy="10.9" r=".8" fill="currentColor" stroke="none"/><circle cx="17.6" cy="12.9" r=".8" fill="currentColor" stroke="none"/>',
+  data: '<path d="M3.5 7.2A2.2 2.2 0 015.7 5h3.7c.6 0 1.1.2 1.5.7l1.2 1.5h6.2a2.2 2.2 0 012.2 2.2v7.4a2.2 2.2 0 01-2.2 2.2H5.7a2.2 2.2 0 01-2.2-2.2z"/>',
+  wallpaper: '<rect x="3.5" y="4.5" width="17" height="15" rx="2.4"/><circle cx="8.8" cy="9.4" r="1.6"/><path d="M4.3 17l4.6-4.3 3.2 2.9 3-2.6 4.6 4.1"/>',
+  software: '<path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.8-3.8a6 6 0 01-7.9 7.9l-6.9 6.9a2.1 2.1 0 01-3-3l6.9-6.9a6 6 0 017.9-7.9l-3.8 3.8z"/>',
+  selfmedia: '<path d="M4 10v3.8a1.4 1.4 0 001.4 1.4H8l7.5 4.1V4.7L8 8.8H5.4A1.4 1.4 0 004 10z"/><path d="M18.6 8.9a4.4 4.4 0 010 6.2"/><path d="M8.4 15.3l.9 3.4a1.2 1.2 0 001.2.9h.6"/>'
+};
+function secIcon(id){
+  const paths = SEC_ICON_PATHS[id] || SEC_ICON_PATHS.novel;
+  return '<svg class="svi" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + paths + '</svg>';
+}
+
 function toolCard(t, s, q = '', hot = false){
   const tag = t.tag ? `<span class="tool-tag">${esc(t.tag)}</span>` : '';
   const newBadge = isNewTool(t) ? '<span class="tool-new">NEW</span>' : '';
   const icon = t.img
     ? `<img class="tool-icon tool-img" src="${t.img}" alt="${esc(t.name)}" width="40" height="40" decoding="async"${hot ? '' : ' loading="lazy"'}>`
-    : `<span class="tool-icon">${t.emoji || s.icon}</span>`;
+    : `<span class="tool-icon">${t.emoji || secIcon(s.id)}</span>`;
 
   /* 版本号按要求不在卡片展示，data.js 的 version 字段保留备用 */
 
@@ -1666,7 +1691,7 @@ function buildUpdatesHTML(){
           : esc(u.title);
         return `
         <div class="upd-item">
-          <div class="upd-ico" ${sec ? `style="background:${sec.soft}"` : ''}>${sec ? sec.icon : t.ico}</div>
+          <div class="upd-ico" ${sec ? `style="background:${sec.soft};color:${sec.color}"` : ''}>${sec ? secIcon(sec.id) : t.ico}</div>
           <div class="upd-main">
             <div class="upd-title">${titleHTML}</div>
             ${u.desc ? `<div class="upd-desc">${esc(u.desc)}</div>` : ''}
@@ -1715,7 +1740,7 @@ function toggleUpdates(){
    点任一专区进第二层详情页，第二层不会再出现本页任何内容。 */
 function sectionLinkHTML(s){
   return `<button type="button" class="sec-link" data-section="${s.id}">
-    <span class="sl-ico">${s.icon}</span>
+    <span class="sl-ico">${secIcon(s.id)}</span>
     <span class="sl-txt">
       <span class="sl-name">${esc(s.name)}</span>
       <span class="sl-count">${s.tools.length} 款工具</span>
@@ -1799,7 +1824,7 @@ function ddPanelHTML(s){
       <div class="dd-grid">
         ${SECTIONS.map(x => `
           <div class="dd-item${x.id === s.id ? ' cur' : ''}" ${x.id === s.id ? '' : `data-section="${x.id}"`}>
-            <span class="dd-ico">${x.icon}</span>${esc(x.name)}<span class="dd-cnt">${x.tools.length}</span>
+            <span class="dd-ico">${secIcon(x.id)}</span>${esc(x.name)}<span class="dd-cnt">${x.tools.length}</span>
           </div>`).join('')}
         <div class="dd-item dd-home" data-back-home="1">⌂ 返回主页</div>
       </div>
@@ -1824,7 +1849,7 @@ function viewTopHTML(s, mode){
 function stickyHeadHTML(s){
   return `<div class="sticky-head">
     <div class="sh-row">
-      <span class="sh-title">${s.icon} ${esc(s.name)}</span>
+      <span class="sh-title">${secIcon(s.id)}<span>${esc(s.name)}</span></span>
       ${ddBtnHTML()}
       <span class="sh-count">${s.tools.length} 款工具</span>
     </div>
@@ -1837,11 +1862,11 @@ function secPosterHTML(s){
   const idx = SECTIONS.findIndex(x => x.id === s.id) + 1;
   const recent = sortedUpdates().filter(u => u.section === s.id)[0];
   return `<section class="sec-poster">
-    <span class="sp-ring"></span><span class="sp-watermark">${s.icon}</span>
+    <span class="sp-ring"></span><span class="sp-watermark">${secIcon(s.id)}</span>
     <div class="sp-in">
       <div class="sp-eyebrow">SECTION ${String(idx).padStart(2,'0')} / ${SECTIONS.length} · CURATED</div>
       <div class="sp-title-row">
-        <span class="sp-ico">${s.icon}</span><h1 class="sp-title">${esc(s.name)}</h1>
+        <span class="sp-ico">${secIcon(s.id)}</span><h1 class="sp-title">${esc(s.name)}</h1>
         ${ddBtnHTML()}
       </div>
       <p class="sp-desc">${esc(s.desc)}</p>
@@ -1859,7 +1884,7 @@ function secPosterHTML(s){
 function chipHTML(t, s){
   const ico = t.img
     ? `<img class="tc-ico" src="${t.img}" alt="" loading="lazy">`
-    : `<span class="tc-emoji">${t.emoji || s.icon}</span>`;
+    : `<span class="tc-emoji">${t.emoji || secIcon(s.id)}</span>`;
   const fresh = isNewTool(t) ? '<span class="tc-new">NEW</span>' : '';
   /* data-t / data-d 供桌面 hover 悬浮简介卡读取，不参与点击逻辑 */
   return `<button type="button" class="tool-chip" data-tool-chip="${esc(t.name)}" data-chip-section="${s.id}"
@@ -1965,7 +1990,7 @@ function renderToolCard(id, name, opts = {}){
 function heroHTML(){
   const toolCount = SECTIONS.reduce((n, s) => n + s.tools.length, 0);
   const secCount = SECTIONS.length;
-  const tiles = SECTIONS.slice(0, 6).map(s => `<span class="ha-tile">${s.icon}</span>`).join('');
+  const tiles = SECTIONS.slice(0, 6).map(s => `<span class="ha-tile">${secIcon(s.id)}</span>`).join('');
   return `
   <section class="hero">
     <div class="hero-art" aria-hidden="true">
@@ -2063,7 +2088,7 @@ function renderSearch(q){
   content.innerHTML = `${searchBar}<span class="sb-count">共 ${total} 款</span>` + groups.map(g => `
     <div class="search-group">
       <div class="search-group-head">
-        <span class="sg-icon" style="background:var(--primary-soft)">${g.s.icon}</span>
+        <span class="sg-icon" style="background:var(--primary-soft)">${secIcon(g.s.id)}</span>
         <span class="sg-name">${g.s.name}</span>
         <span class="sg-count">${g.tools.length} 款</span>
       </div>
@@ -2562,7 +2587,7 @@ content.addEventListener('error', e => {
     const sec = SECTIONS.find(s => s.id === currentId) || SECTIONS[0];
     const span = document.createElement('span');
     span.className = 'tc-emoji';
-    span.textContent = sec.icon;
+    span.innerHTML = secIcon(sec.id);
     if (img.parentNode) img.parentNode.replaceChild(span, img);
     return;
   }
@@ -2570,7 +2595,7 @@ content.addEventListener('error', e => {
   const sec = SECTIONS.find(s => s.id === currentId) || SECTIONS[0];
   const span = document.createElement('span');
   span.className = 'tool-icon';
-  span.textContent = sec.icon;
+  span.innerHTML = secIcon(sec.id);
   if (img.parentNode) img.parentNode.replaceChild(span, img);
 }, true);
 
