@@ -58,6 +58,7 @@ const SECTIONS = [
       { name:'四分贝音乐', cat:'软件类', desc:'windows系统下载mp3、flac等格式，自动下载封面和歌词lrc文件', added:'2026-10-04', img:'icons/sifenbei.png', version:'v1.3.3', os:['Windows'], secret:'https://www.4fb.cn/soft/pc/2816.html', quark:'https://pan.quark.cn/s/6a5f6874a275', baidu:'https://pan.baidu.com/s/1J_8b-pnAKg9qLcuP5ULrxw?pwd=4a38' },
       { name:'米兔音乐', cat:'软件类', desc:'免费音乐', added:'2026-10-04', img:'icons/mitu.png', os:['Windows'], secret:'https://www.qqmp3.vip/', quark:'https://pan.quark.cn/s/724b9a1e77cf', baidu:'https://pan.baidu.com/s/1_hEL82wFT2481t8gvmzAog?pwd=jjam' },
       { name:'无损音乐', cat:'网站类', desc:'FLAC 无损音乐在线试听 / 下载', added:'2026-10-04', emoji:'🎧', os:['网页'], web:'https://flac.music.hi.cn/' },
+      { name:'曼波音乐', cat:'网站类', desc:'无损音乐在线试听与下载，MP3、FLAC 都能下，抖音热门歌和常用背景音乐也有，打开网页就能听，免安装', added:'2026-12-19', emoji:'🎵', os:['网页'], web:'https://www.manboyy.cc/' },
     ]
   },
   {
@@ -248,6 +249,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-19', type:'new', section:'music', title:'音乐专区新增：曼波音乐', desc:'无损音质在线试听与下载，MP3、FLAC 都能下，抖音热门歌、常用背景音乐也有，网页打开就能听，免安装。',
+    link:{ web:'https://www.manboyy.cc/' } },
   { date:'2026-12-18', type:'new', section:'software', title:'实用软件新增：PowerToys（微软效率工具箱）', desc:'微软出品、免费开源的 Windows 效率工具箱，GitHub 14 万多 star：文本提取器（Win+Shift+T 框选直接取字）、始终置顶（Win+Ctrl+T）、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，完全免费、无广告无捆绑，网盘内含 x64 / ARM64 安装包。',
     link:{ quark:'https://pan.quark.cn/s/3ed38c550fa0' } },
   { date:'2026-12-17', type:'new', section:'novel', title:'小说专区新增：LiteTale', desc:'爱看轻小说必备的 Android / iOS 阅读器：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓直接装，iOS 包未签名、需自签或用巨魔安装。',
