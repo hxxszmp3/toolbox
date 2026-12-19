@@ -30,7 +30,7 @@ const SECTIONS = [
       { name:'600G小说合集', cat:'文档类', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
       { name:'各大平台付费小说TXT合集', cat:'文档类', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
       { name:'知乎盐选与晋江付费小说大合集', cat:'文档类', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
-      { name:'在线看书网站合集', cat:'网页类', desc:'8 个在线看小说网站一站聚合，点名称看简介、点前往直达，起点番茄电子书全都有', added:'2026-12-05', nofresh:1, emoji:'📚', linksTitle:'网站直达（点名称看简介）',
+      { name:'在线看书网站合集', cat:'网页类', desc:'9 个在线看小说网站一站聚合，点名称看简介、点前往直达，起点番茄电子书全都有', added:'2026-12-05', nofresh:1, emoji:'📚', linksTitle:'网站直达（点名称看简介）',
         links:[
           { t:'奇书网', i:'icons/web/qishu.png', u:'https://www.qishu.de/', d:'EPUB / MOBI / TXT 电子书下载站，玄幻、都市、言情、历史分类齐全，热门排行一站找书' },
           { t:'69书吧', i:'icons/web/69shuba.png', u:'https://www.69shuba.com/', d:'热门小说在线阅读与下载，精品推荐榜、分类书库、加入书架追更，浏览器打开就能看' },
@@ -40,6 +40,7 @@ const SECTIONS = [
           { t:'白鸟社', i:'icons/web/bainiaoshe.png', u:'https://bainiaoshe.com/', d:'个人数字内容收藏与跨端同步阅读空间，动漫、漫画、轻小说、书库四类，手机平板在线看' },
           { t:'盐选', i:'icons/web/yanxuan.png', u:'https://www.yanxuan.org/', d:'知乎盐选文章在线阅读，霸总、小说、悬疑按标签分类，支持搜索和随机读' },
           { t:'我不是盐神', i:'icons/web/onehu.png', u:'https://onehu.xyz/', d:'分享盐选文章的在线阅读站，知乎盐选故事按分类标签整理，更新勤快' },
+          { t:'九霄中文网', i:'icons/web/jiuxiao.png', u:'https://jiuxiaozw.com/sim', d:'玄幻、仙侠、都市、历史等分类小说免费在线阅读，排行、书单、最近更新和完本库都有，浏览器打开就能看' },
         ] },
     ]
   },
@@ -249,6 +250,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-19', type:'new', section:'novel', title:'小说专区新增：九霄中文网', desc:'玄幻、仙侠、都市、历史等分类小说免费在线阅读，排行、书单、最近更新和完本库都有，浏览器打开就能看。',
+    link:{ web:'https://jiuxiaozw.com/sim' } },
   { date:'2026-12-19', type:'new', section:'music', title:'音乐专区新增：曼波音乐', desc:'无损音质在线试听与下载，MP3、FLAC 都能下，抖音热门歌、常用背景音乐也有，网页打开就能听，免安装。',
     link:{ web:'https://www.manboyy.cc/' } },
   { date:'2026-12-18', type:'new', section:'software', title:'实用软件新增：PowerToys（微软效率工具箱）', desc:'微软出品、免费开源的 Windows 效率工具箱，GitHub 14 万多 star：文本提取器（Win+Shift+T 框选直接取字）、始终置顶（Win+Ctrl+T）、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，完全免费、无广告无捆绑，网盘内含 x64 / ARM64 安装包。',
