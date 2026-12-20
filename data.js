@@ -207,6 +207,7 @@ const SECTIONS = [
       { name:'VideoToNotes', cat:'文件办公', desc:'视频转文章，导入视频字幕即可导出公众号排版文章', added:'2026-10-04', img:'icons/videotonotes.png', os:['Windows'], quark:'https://pan.quark.cn/s/d38a3d2bd7f0', baidu:'https://pan.baidu.com/s/1BiTkU9YGXdQt0XHzax33Fg?pwd=5h5t' },
       { name:'谷歌浏览器', cat:'远程网络', desc:'多系统安装包：安卓手机/平板、电视TV、鸿蒙、mac、Windows', added:'2026-10-04', img:'icons/chrome.png', os:['Windows','macOS','安卓','鸿蒙','Android TV'], quark:'https://pan.quark.cn/s/fa06f51cda42' },
       { name:'Bandizip', cat:'文件办公', desc:'免费 Windows 解压/压缩软件，速度快，支持绝大多数格式', added:'2026-10-04', img:'icons/bangzip.png', os:['Windows'], secret:'https://cn.bandisoft.com/bandizip/', quark:'https://pan.quark.cn/s/f192f2851391', baidu:'https://pan.baidu.com/s/1X5h5sOA4wHqURaId1XyTig?pwd=2vqs' },
+      { name:'AndVM', cat:'安卓工具', desc:'安卓免解锁免刷机的 GSI 通用系统虚拟机：一部手机跑多套独立安卓系统，Android 10~17 都能装，内置 ROM 市场（AOSP / LineageOS / PixelOS 等）也可导入本地包；支持快照回退、免解锁刷 Magisk Root、9 项设备权限单独伪装（摄像头/定位等可给假数据或禁用），不放心的小软件丢进虚拟机隔离运行', added:'2026-12-21', img:'icons/andvm.png', version:'v0.0.7 BETA', os:['安卓'], secret:'https://andvm.cn/', secretText:'官网', web:'https://andvm.cn/' },
       { name:'GKD', cat:'安卓工具', desc:'安卓开源去开屏广告，天天更新，3 个全局规则基本够用', added:'2026-10-04', img:'icons/gkd.png', version:'v1.13.2', os:['安卓'], secret:'https://github.com/gkd-kit/gkd/releases', quark:'https://pan.quark.cn/s/1c9e604664a7', baidu:'https://pan.baidu.com/s/10XQkKe7a_RxKdJ-Yg-4RHw?pwd=wb7c' },
       { name:'WinTab', cat:'桌面效率', desc:'WinTab 窗口标签页工具，多窗口 1 键收成标签页', added:'2026-10-04', img:'icons/wintab.png', version:'v2.6.5', os:['Windows'], secret:'https://github.com/OUBIGFA/WinTab', quark:'https://pan.quark.cn/s/f67eb0e6fc34', baidu:'https://pan.baidu.com/s/187Z2jh57IWYFkA86QsacXQ?pwd=3s6d' },
       { name:'UU远程', cat:'远程网络', desc:'网易UU远程，跨平台远程控制（手机 / 电脑 / 电视）', added:'2026-10-04', img:'icons/uuyc.png', os:['Windows','macOS','安卓','iOS','Android TV'], secret:'https://uuyc.163.com/', quark:'https://pan.quark.cn/s/43bcafcc4700', baidu:'https://pan.baidu.com/s/1mkCfPAE1KeYZP_4omt4_dw?pwd=76bm' },
@@ -250,6 +251,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：AndVM（安卓虚拟机）', desc:'免解锁、免刷机的安卓 GSI 通用系统虚拟机：一部手机跑多套独立安卓系统，Android 10~17 都能装，内置 ROM 市场可挑 AOSP、LineageOS、PixelOS 等系统，也支持导入本地包；快照一键回退、免解锁刷 Magisk Root，摄像头/定位等 9 项权限每台虚拟机单独伪装，不放心的小软件丢进隔离空间跑。',
+    link:{ web:'https://andvm.cn/' } },
   { date:'2026-12-20', type:'update', section:'software', title:'Sparkle 新增官方下载站，支持安卓与 Windows', desc:'Sparkle（番剧影视/漫画聚合）新增官方下载站作为下载来源，支持设备从「仅安卓」扩展到「安卓 + Windows」双端，Windows 端提供 MSI 安装包（0.4.8），安卓端提供 APK，最新安装包已同步到桌面备用。',
     link:{ web:'https://stobox.dpdns.org/' } },
   { date:'2026-12-20', type:'update', section:'software', title:'17 款工具批量更新到最新版', desc:'本轮集中更新 17 款工具的全平台安装包（轻小说打包、小说下载、轻小说阅读、音乐播放、聚合播放、短剧客户端、文件管理、键鼠桌宠、格式转换、听书、强力卸载、屏幕共享、窗口标签、截图录屏等），网盘安装包与卡片版本号均已同步到最新，旧版本统一归档到各工具目录的「_旧版本存档」，分享链接不变。',
