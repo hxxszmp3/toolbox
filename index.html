@@ -458,33 +458,33 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 
 /* ---------- 专区索引：紧凑工具胶囊（网址导航式排版） ---------- */
 .chip-lead{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin:28px 0 14px}
-.chip-lead h2{font-size:20px;font-weight:800;letter-spacing:-.02em}
-.chip-lead span{font-size:12.5px;color:var(--text-3)}
+.chip-lead h2{font-size:23px;font-weight:800;letter-spacing:-.02em}
+.chip-lead span{font-size:14px;color:var(--text-3)}
 /* 专区索引按类分块：类标题只用一根主色细条点缀，保持黑白灰简约 */
 .cat-block{margin-top:26px}
 .cat-block:first-child{margin-top:0}
 .cat-head{display:flex;align-items:baseline;gap:10px;margin:0 0 12px;padding-left:12px;position:relative}
 .cat-head::before{content:"";position:absolute;left:0;top:4px;bottom:4px;width:3px;border-radius:2px;background:var(--primary)}
-.cat-head h2{font-size:17px;font-weight:800;letter-spacing:-.01em}
-.cat-head span{font-size:12px;color:var(--text-3);font-weight:600}
+.cat-head h2{font-size:20px;font-weight:800;letter-spacing:-.01em}
+.cat-head span{font-size:13.5px;color:var(--text-3);font-weight:600}
 /* 固定列宽 + 统一行高：所有胶囊完全等大；名称自动换行完整显示，不省略 */
-.tool-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));grid-auto-rows:1fr;gap:9px}
+.tool-chips{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));grid-auto-rows:1fr;gap:11px}
 .tool-chip{
-  display:flex;align-items:center;gap:8px;cursor:pointer;
-  width:100%;height:100%;min-height:56px;min-width:0;
+  display:flex;align-items:center;gap:10px;cursor:pointer;
+  width:100%;height:100%;min-height:64px;min-width:0;
   --accent:var(--primary);--accent-soft:var(--primary-soft);--accent-border:rgba(99,102,241,.25);
-  background:var(--card);border:1px solid var(--border);border-radius:9px;
-  padding:9px 11px;font-size:13px;font-weight:600;color:var(--text);text-align:left;
+  background:var(--card);border:1px solid var(--border);border-radius:11px;
+  padding:12px 14px;font-size:15px;font-weight:600;color:var(--text);text-align:left;
   box-shadow:0 1px 2px rgba(16,24,40,.03);
   transition:border-color .16s,transform .16s,box-shadow .16s;
 }
 .tool-chip:hover{border-color:var(--primary);transform:translateY(-2px);box-shadow:0 6px 16px rgba(16,24,40,.09)}
-.tc-ico{width:20px;height:20px;flex:none;object-fit:cover;border-radius:5px;display:block;background:var(--soft-btn)}
-.tc-emoji{width:20px;height:20px;flex:none;display:flex;align-items:center;justify-content:center;font-size:16px;color:var(--text-2)}
-.tc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.tc-ico{width:26px;height:26px;flex:none;object-fit:cover;border-radius:6px;display:block;background:var(--soft-btn)}
+.tc-emoji{width:26px;height:26px;flex:none;display:flex;align-items:center;justify-content:center;font-size:20px;color:var(--text-2)}
+.tc-txt{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:3px}
 .tc-name{display:block;white-space:normal;overflow:visible;text-overflow:clip;
-  word-break:break-word;line-height:1.35;font-size:12.5px}
-.tc-new{font-size:9px;font-weight:800;color:var(--bg);background:var(--text);border-radius:4px;padding:1px 4px;flex:none}
+  word-break:break-word;line-height:1.35;font-size:14.5px}
+.tc-new{font-size:11px;font-weight:800;color:var(--bg);background:var(--text);border-radius:5px;padding:1px 5px;flex:none}
 @media (max-width:767px){
   .tool-chips{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
   .tool-chip{min-height:58px;padding:9px 10px;font-size:12.5px}
@@ -1118,7 +1118,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261221c"></script>
+<script src="data.js?v=20261221d"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
