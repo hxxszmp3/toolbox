@@ -48,6 +48,7 @@ const SECTIONS = [
   {
     id:'music', icon:'🎵', name:'音乐专区', desc:'免费听歌、下歌', added:'2026-10-04', color:'#8b5cf6', soft:'#f5f3ff',
     cats:['软件类','网站类'], tools:[
+      { name:'普听音乐', cat:'软件类', desc:'阿里云盘音乐播放器，读取云盘里的音乐直接播放，支持创建同步歌单、读取歌曲标签、内嵌/外置歌词', added:'2026-12-21', img:'icons/puting.png', version:'v1.0.10', os:['安卓','Windows'], secret:'https://music.codepublic.top/guide/page.html#%E7%AE%80%E4%BB%8B', secretText:'官网', quark:'https://pan.quark.cn/s/08f7ac7a4fe7' },
       { name:'洛雪音乐（含音源）', cat:'软件类', desc:'Github 上狂揽 56.2K 颗星，导入音源就能听。音源站把常见音源收在一起，每 4 小时检测一次，不用一个个导进播放器试；网盘里带全平台安装包和音源导入教程', added:'2026-12-12', img:'icons/lxmusic.png', version:'v2.12.7', os:['Windows','macOS','Linux','安卓'], secret:'https://anhe-player.loc.cc/sources/', secretText:'音源检测站', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4', uc:'https://drive.uc.cn/s/3ac5758938734' },
       { name:'BMSC', cat:'软件类', desc:'聚合 B 站海量音乐，零广告支持批量下载，需登录 B 站，25MB 轻量', added:'2026-11-05', img:'icons/bmsc.png', os:['安卓'], secret:'https://github.com/u2x1/bmsc', quark:'https://pan.quark.cn/s/0bf18962c528', baidu:'https://pan.baidu.com/s/1esy1MdxoGFtizmNF3_lSpw?pwd=dmfm', uc:'https://drive.uc.cn/s/28b98f6341d74' },
       { name:'MusicFind 音乐搜索', cat:'网站类', desc:'300+热门歌手 MP3 合集，10万+单曲在线搜索；69 个精选歌单，夸克百度双通道下载', added:'2026-11-01', emoji:'🎵', web:'https://www.hxxsz666.vip/' },
@@ -252,6 +253,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-21', type:'new', section:'music', title:'音乐专区新增：普听音乐', desc:'阿里云盘音乐播放器，读取云盘里的音乐直接播放，支持创建同步歌单、读取歌曲标签、内嵌/外置歌词，安卓和 Windows 都能用。',
+    link:{ quark:'https://pan.quark.cn/s/08f7ac7a4fe7' } },
   { date:'2026-12-21', type:'new', section:'novel', title:'小说专区新增：宝宝巴士', desc:'开源阅读隐藏版，可看一些 VIP 书籍，安卓直接装。',
     link:{ quark:'https://pan.quark.cn/s/e9c9f95bfb38' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：AndVM（安卓虚拟机）', desc:'免解锁、免刷机的安卓 GSI 通用系统虚拟机：一部手机跑多套独立安卓系统，Android 10~17 都能装，内置 ROM 市场可挑 AOSP、LineageOS、PixelOS 等系统，也支持导入本地包；快照一键回退、免解锁刷 Magisk Root，摄像头/定位等 9 项权限每台虚拟机单独伪装，不放心的小软件丢进隔离空间跑。',
