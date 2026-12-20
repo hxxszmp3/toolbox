@@ -13,6 +13,7 @@ const SECTIONS = [
   {
     id:'novel', icon:'📖', name:'小说专区', desc:'免费看小说、下小说', added:'2026-10-04', color:'#3b82f6', soft:'#eff6ff',
     cats:['软件类','网页类','文档类'], tools:[
+      { name:'宝宝巴士', cat:'软件类', desc:'开源阅读隐藏版，可看一些 vip 书籍', added:'2026-12-21', img:'icons/baobaobashi.png', os:['安卓'], quark:'https://pan.quark.cn/s/e9c9f95bfb38' },
       { name:'LiteTale', cat:'软件类', desc:'爱看轻小说必备：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓和 iOS 都能装（iOS 需签名或巨魔）', added:'2026-12-17', img:'icons/litetale.png', version:'v1.3.2', os:['安卓','iOS'], secret:'https://github.com/metaMMY07/LiteTale', quark:'https://pan.quark.cn/s/f83170d7c194', baidu:'https://pan.baidu.com/s/1ZqB39KM_QvRzaaJScMHAgw?pwd=n3gf', uc:'https://drive.uc.cn/s/27aad68f57c94' },
       { name:'CopyCopy', cat:'软件类', desc:'漫画和轻小说一个 App 都能看，字体排版颜色随便调，繁体一键转简体，免登录加书架还能离线', added:'2026-12-08', img:'icons/copycopy.png', version:'v1.0.0', os:['安卓'], secret:'https://github.com/sui1559/Copycopy', quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' },
       { name:'轻小说打包器', cat:'软件类', desc:'哔哩轻小说、轻小说文库一键打包成 EPUB，封面插图目录齐全，支持分卷合并。网盘已按平台分好文件夹', added:'2026-11-22', emoji:'📚', version:'v0.2.52', os:['Windows','macOS','Linux'], secret:'https://github.com/montaro2017/bili_novel_packer/releases', quark:'https://pan.quark.cn/s/50af4cf0944d', baidu:'https://pan.baidu.com/s/1UG8c8U16UjAygKvFQE1lLA?pwd=vwww', uc:'https://drive.uc.cn/s/3486bd46984b4' },
@@ -251,6 +252,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-21', type:'new', section:'novel', title:'小说专区新增：宝宝巴士', desc:'开源阅读隐藏版，可看一些 VIP 书籍，安卓直接装。',
+    link:{ quark:'https://pan.quark.cn/s/e9c9f95bfb38' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：AndVM（安卓虚拟机）', desc:'免解锁、免刷机的安卓 GSI 通用系统虚拟机：一部手机跑多套独立安卓系统，Android 10~17 都能装，内置 ROM 市场可挑 AOSP、LineageOS、PixelOS 等系统，也支持导入本地包；快照一键回退、免解锁刷 Magisk Root，摄像头/定位等 9 项权限每台虚拟机单独伪装，不放心的小软件丢进隔离空间跑。',
     link:{ web:'https://andvm.cn/' } },
   { date:'2026-12-20', type:'update', section:'software', title:'Sparkle 新增官方下载站，支持安卓与 Windows', desc:'Sparkle（番剧影视/漫画聚合）新增官方下载站作为下载来源，支持设备从「仅安卓」扩展到「安卓 + Windows」双端，Windows 端提供 MSI 安装包（0.4.8），安卓端提供 APK，最新安装包已同步到桌面备用。',
