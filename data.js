@@ -199,6 +199,7 @@ const SECTIONS = [
       { name:'HiBit Uninstaller', cat:'系统清理', desc:'彻底卸载顽固软件、Windows 应用和浏览器扩展，强制卸载不留残留，还能清理注册表、垃圾文件、空文件夹和启动项，免费仅 4MB', added:'2026-12-21', img:'icons/hibit.png', version:'v4.0.10', os:['Windows'], secret:'https://www.hibitsoft.ir/Uninstaller.html', secretText:'官网', quark:'https://pan.quark.cn/s/b6e560d69c82' },
       { name:'Clack Clack', cat:'桌面效率', desc:'键鼠同步桌宠，你敲键盘它也敲。三只猫交替伸爪敲键、浮出键名，换猫有对峙动画；共享屏幕可开隐私模式，键鼠事件只在本机驱动，不上传输入内容', added:'2026-12-03', nofold:1, img:'icons/clackclack.png', version:'v0.2.45', os:['Windows','macOS'], secret:'https://github.com/Chingyim/Clack-Clack', quark:'https://pan.quark.cn/s/a5e15b2fd558' },
       { name:'随身听书', cat:'影音工具', desc:'开源聚合听书播放器，40 个书源插件导入即用，分类找书多源搜索，网盘和本地音频都能听，支持离线下载', added:'2026-11-23', img:'icons/suishentingshu.png', version:'v6.0', os:['Windows','macOS','安卓','iOS'], secret:'https://github.com/whykang/ssts', quark:'https://pan.quark.cn/s/f2a8ec3ce83b' },
+      { name:'视频号下载助手', cat:'影音工具', desc:'下载微信视频号视频，默认最高画质，粘贴链接一键解析下载，支持批量下载，Windows 和安卓都能用', added:'2026-12-21', img:'icons/shipinhao.png', version:'v1.5', os:['Windows','安卓'], secretText:'吾爱破解', quark:'https://pan.quark.cn/s/88d536b2e114' },
       { name:'RVCmax 2026 变声器', cat:'影音工具', desc:'2026 最新版 RVC 变声器，实时变声与模型训练都支持，完全免费无内购', added:'2026-11-16', emoji:'🎤', os:['Windows'], quark:'https://pan.quark.cn/s/d25861e8d2ca' },
       { name:'WPS Office 2026 终身会员', cat:'文件办公', desc:'终身高级会员版，安卓/Win/Mac/iOS 全平台通用，永久激活免费使用', added:'2026-11-22', emoji:'📄', os:['安卓','Windows','macOS','iOS'], quark:'https://pan.quark.cn/s/e0d451bbe73e' },
       { name:'Filee', cat:'格式转换', desc:'263 种格式离线互转，图片、PDF、Office、HWP、视频、音频通吃，拖进去就转，免装 Office', added:'2026-11-15', img:'icons/filee.png', version:'v2.7.0', os:['Windows','macOS','Linux'], secret:'https://github.com/KnifeLemon/Filee', quark:'https://pan.quark.cn/s/85e5ea9ed12b' },
@@ -254,6 +255,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：视频号下载助手', desc:'下载微信视频号视频，默认最高画质，粘贴链接一键解析下载，支持批量下载，Windows 和安卓都能用。',
+    link:{ quark:'https://pan.quark.cn/s/88d536b2e114' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：HiBit Uninstaller（强力卸载）', desc:'彻底卸载顽固软件、Windows 应用和浏览器扩展，强制卸载不留残留，还能清理注册表、垃圾文件、空文件夹和启动项，免费仅 4MB，Windows 全版本可用。',
     link:{ quark:'https://pan.quark.cn/s/b6e560d69c82' } },
   { date:'2026-12-21', type:'new', section:'music', title:'音乐专区新增：普听音乐', desc:'阿里云盘音乐播放器，读取云盘里的音乐直接播放，支持创建同步歌单、读取歌曲标签、内嵌/外置歌词，安卓和 Windows 都能用。',
