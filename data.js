@@ -67,6 +67,7 @@ const SECTIONS = [
   {
     id:'video', icon:'🎬', name:'影视专区', desc:'聚合影视资源', added:'2026-10-04', color:'#ef4444', soft:'#fef2f2',
     cats:['软件类','网站类'], tools:[
+      { name:'龙门影视', cat:'软件类', desc:'TVBox 改的影视盒子，手机、平板、智能电视全适配，安卓 4.x 老设备也能跑。内置优质源装上就能看，点播 + 直播双播，支持倍速、跳过片头片尾。网盘已分手机版和电视版', added:'2026-12-22', img:'icons/longmen.png', version:'v3.8.3', os:['安卓','Android TV'], secret:'https://github.com/lmclub/box', quark:'https://pan.quark.cn/s/941a18e04d58' },
       { name:'TVAPP', cat:'软件类', desc:'电视盒子软件合集：影视、直播、唱歌、工具、游戏全有，两百多个 APP 分好类放网盘，挑着装就行，用不了的标了记号', added:'2026-12-10', img:'icons/tvapp.png', os:['安卓','Android TV'], secret:'https://github.com/youhunwl/TVAPP', quark:'https://pan.quark.cn/s/8127cf0fbcd8' },
       { name:'影视仓', cat:'软件类', desc:'TVBox 内置配置版，装上就能看。电影剧集综艺动漫 + 电视直播 + 豆瓣热榜，多线路切换', added:'2026-10-14', pin:1, img:'icons/yingshichang.png', os:['安卓','Android TV'], secret:'https://github.com/jinenge/tvbox?tab=readme-ov-file', quark:'https://pan.quark.cn/s/fcac31a0611f', baidu:'https://pan.baidu.com/s/1D1P7Xt3RedOtzsTUShMhXA?pwd=6afg', uc:'https://drive.uc.cn/s/0ac1d98432294' },
       { name:'MyDouyin', cat:'软件类', desc:'抖音、红果短剧、TikTok、B站、YouTube、人人视频、TVBox 七个平台合成一个电脑软件，随手切换不卡顿，弹幕、4K、没广告全都有', added:'2026-12-06', img:'icons/mydouyin.png', os:['Windows','macOS'], secret:'https://github.com/margbug01/MyDouyin', quark:'https://pan.quark.cn/s/46cb73dee865', baidu:'https://pan.baidu.com/s/18-Qbm8RWt7JfHc1Fr6c40Q?pwd=22gy', uc:'https://drive.uc.cn/s/193bebcb79034' },
@@ -255,6 +256,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-22', type:'new', section:'video', title:'影视专区新增：龙门影视', desc:'TVBox 改的影视盒子，手机、平板、智能电视全适配，安卓 4.x 老设备也能跑。内置优质源装上就能看，点播 + 直播双播，支持倍速、跳过片头片尾，网盘已分手机版和电视版。',
+    link:{ quark:'https://pan.quark.cn/s/941a18e04d58' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：视频号下载助手', desc:'下载微信视频号视频，默认最高画质，粘贴链接一键解析下载，支持批量下载，Windows 和安卓都能用。',
     link:{ quark:'https://pan.quark.cn/s/88d536b2e114' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：HiBit Uninstaller（强力卸载）', desc:'彻底卸载顽固软件、Windows 应用和浏览器扩展，强制卸载不留残留，还能清理注册表、垃圾文件、空文件夹和启动项，免费仅 4MB，Windows 全版本可用。',
