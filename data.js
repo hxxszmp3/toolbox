@@ -194,6 +194,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
+      { name:'BiliMusic', cat:'影音工具', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载都能用，还有多档音质、8 段均衡器、动态/桌面歌词，局域网多端同步播放', added:'2026-12-23', img:'icons/bilimusic.png', version:'v1.12.2', os:['Windows','macOS','Linux','安卓','iOS','鸿蒙'], secret:'https://github.com/NaivG/bilimusic', quark:'https://pan.quark.cn/s/34ba56f7031a' },
       { name:'PowerToys', cat:'桌面效率', desc:'微软出品的免费开源 Windows 效率工具箱，GitHub 14 万多 star：文本提取器一框取字、始终置顶、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，免费无广告无捆绑；网盘内含 x64 / ARM64 安装包', added:'2026-12-18', img:'icons/powertoys.png', version:'v0.102.3290.0', os:['Windows'], secret:'https://github.com/microsoft/PowerToys', quark:'https://pan.quark.cn/s/3ed38c550fa0' },
       { name:'Arke（文件管理器）', cat:'桌面效率', desc:'Windows 文件管理器，把全盘秒搜、文件快速预览、批量删除这些本事合到一起，主打永远不卡，删两万个文件到回收站只要 0.2 秒，又快又好看', added:'2026-12-14', img:'icons/arke.png', version:'v0.14.1', os:['Windows'], secret:'https://github.com/Koimsurai/Arke', quark:'https://pan.quark.cn/s/a3a2aa3de349' },
       { name:'Roomy（C盘清理工具）', cat:'系统清理', desc:'C盘满了扫一遍，用大白话告诉你哪些能放心删，默认只勾安全的，删错还能从回收站找回', added:'2026-12-13', img:'icons/roomy.png', os:['Windows'], secret:'https://roomy.krezio.xyz', secretText:'官网', quark:'https://pan.quark.cn/s/0dbd20822ec7' },
@@ -256,6 +257,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-23', type:'new', section:'software', title:'实用软件新增：BiliMusic', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载，多档音质 + 8 段均衡器 + 动态/桌面歌词，局域网多端同步播放。Windows、macOS、Linux、安卓、iOS、鸿蒙全平台安装包已分好类。',
+    link:{ quark:'https://pan.quark.cn/s/34ba56f7031a' } },
   { date:'2026-12-22', type:'new', section:'video', title:'影视专区新增：龙门影视', desc:'TVBox 改的影视盒子，手机、平板、智能电视全适配，安卓 4.x 老设备也能跑。内置优质源装上就能看，点播 + 直播双播，支持倍速、跳过片头片尾，网盘已分手机版和电视版。',
     link:{ quark:'https://pan.quark.cn/s/941a18e04d58' } },
   { date:'2026-12-21', type:'new', section:'software', title:'实用软件新增：视频号下载助手', desc:'下载微信视频号视频，默认最高画质，粘贴链接一键解析下载，支持批量下载，Windows 和安卓都能用。',
