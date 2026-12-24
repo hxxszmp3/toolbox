@@ -257,8 +257,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
-  { date:'2026-12-24', type:'update', section:'novel', title:'什锦铺更新至 1.0.208，新增 GitHub 下载来源', desc:'小说、听书、短剧、漫剧、漫画五频道聚合，支持导入 TXT/EPUB 与 Legado 书源、离线下载和 WebDAV 同步。GitHub 开源 2.2K Star；安卓、Windows、Linux、iOS 安装包已按设备分类，Linux 与 iOS 为实验性构建。',
-    link:{ web:'https://github.com/ch6vip/novel-sound' } },
+  { date:'2026-12-24', type:'update', section:'novel', title:'什锦铺更新至 1.0.208', desc:'听书支持自选章节下载、按章定时关闭，下载管理可单项或批量导出；七种翻页模式更跟手，新增真人剧频道，WebDAV 同步加了坚果云兼容模式。GitHub 开源 2.2K Star，安卓、Windows、Linux、iOS 安装包已按设备分类，Linux 与 iOS 为实验性构建。',
+    link:{ web:'https://github.com/ch6vip/novel-sound', quark:'https://pan.quark.cn/s/06f31c2864ec' } },
   { date:'2026-12-23', type:'new', section:'software', title:'实用软件新增：BiliMusic', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载，多档音质 + 8 段均衡器 + 动态/桌面歌词，局域网多端同步播放。Windows、macOS、Linux、安卓、iOS、鸿蒙全平台安装包已分好类。',
     link:{ quark:'https://pan.quark.cn/s/34ba56f7031a' } },
   { date:'2026-12-22', type:'new', section:'video', title:'影视专区新增：龙门影视', desc:'TVBox 改的影视盒子，手机、平板、智能电视全适配，安卓 4.x 老设备也能跑。内置优质源装上就能看，点播 + 直播双播，支持倍速、跳过片头片尾，网盘已分手机版和电视版。',
