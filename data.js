@@ -48,7 +48,7 @@ const SECTIONS = [
   {
     id:'music', icon:'🎵', name:'音乐专区', desc:'免费听歌、下歌', added:'2026-10-04', color:'#8b5cf6', soft:'#f5f3ff',
     cats:['软件类','网站类'], tools:[
-      { name:'LenoMusic', cat:'软件类', desc:'电脑端音乐下载器，支持酷我、酷狗、QQ 音乐等平台无损歌曲下载，Windows 单文件免安装，Linux 提供 x64 压缩包', added:'2026-12-25', img:'icons/lenomusic.png', version:'v0.2.10', os:['Windows','Linux'], secret:'https://github.com/cheng8214/LenoMusic', uc:'https://drive.uc.cn/s/53dadce5edd34' },
+      { name:'LenoMusic', cat:'软件类', desc:'电脑端音乐下载器，支持酷沃、酷购、扣扣音乐等多个音源无损歌曲下载，Windows 单文件免安装，Linux 提供 x64 压缩包', added:'2026-12-25', img:'icons/lenomusic.png', version:'v0.2.10', os:['Windows','Linux'], secret:'https://github.com/cheng8214/LenoMusic', uc:'https://drive.uc.cn/s/53dadce5edd34' },
       { name:'普听音乐', cat:'软件类', desc:'阿里云盘音乐播放器，读取云盘里的音乐直接播放，支持创建同步歌单、读取歌曲标签、内嵌/外置歌词', added:'2026-12-21', img:'icons/puting.png', version:'v1.0.10', os:['安卓','Windows'], secret:'https://music.codepublic.top/guide/page.html#%E7%AE%80%E4%BB%8B', secretText:'官网', quark:'https://pan.quark.cn/s/08f7ac7a4fe7' },
       { name:'洛雪音乐（含音源）', cat:'软件类', desc:'Github 上狂揽 56.2K 颗星，导入音源就能听。音源站把常见音源收在一起，每 4 小时检测一次，不用一个个导进播放器试；网盘里带全平台安装包和音源导入教程', added:'2026-12-12', img:'icons/lxmusic.png', version:'v2.12.7', os:['Windows','macOS','Linux','安卓'], secret:'https://anhe-player.loc.cc/sources/', secretText:'音源检测站', quark:'https://pan.quark.cn/s/2ae78e99cf94', baidu:'https://pan.baidu.com/s/1YMvIjs7JTWR1dZy7qN7k7Q?pwd=bwr4', uc:'https://drive.uc.cn/s/3ac5758938734' },
       { name:'BMSC', cat:'软件类', desc:'聚合 B 站海量音乐，零广告支持批量下载，需登录 B 站，25MB 轻量', added:'2026-11-05', img:'icons/bmsc.png', os:['安卓'], secret:'https://github.com/u2x1/bmsc', quark:'https://pan.quark.cn/s/0bf18962c528', baidu:'https://pan.baidu.com/s/1esy1MdxoGFtizmNF3_lSpw?pwd=dmfm', uc:'https://drive.uc.cn/s/28b98f6341d74' },
@@ -258,7 +258,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
-  { date:'2026-12-25', type:'new', section:'music', title:'音乐专区新增：LenoMusic', desc:'电脑端音乐下载器，支持酷我、酷狗、QQ 音乐等平台无损歌曲下载。Windows 单文件免安装，Linux 提供 x64 压缩包，安装包已按系统分好类。',
+  { date:'2026-12-25', type:'new', section:'music', title:'音乐专区新增：LenoMusic', desc:'电脑端音乐下载器，支持酷沃、酷购、扣扣音乐等多个音源无损歌曲下载。Windows 单文件免安装，Linux 提供 x64 压缩包，安装包已按系统分好类。',
     link:{ web:'https://github.com/cheng8214/LenoMusic', uc:'https://drive.uc.cn/s/53dadce5edd34' } },
   { date:'2026-12-24', type:'update', section:'novel', title:'什锦铺更新至 1.0.208', desc:'听书支持自选章节下载、按章定时关闭，下载管理可单项或批量导出；七种翻页模式更跟手，新增真人剧频道，WebDAV 同步加了坚果云兼容模式。GitHub 开源 2.2K Star，安卓、Windows、Linux、iOS 安装包已按设备分类，Linux 与 iOS 为实验性构建。',
     link:{ web:'https://github.com/ch6vip/novel-sound', quark:'https://pan.quark.cn/s/06f31c2864ec' } },
