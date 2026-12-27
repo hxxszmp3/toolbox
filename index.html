@@ -1039,14 +1039,14 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .brand-icon{background:#0e1015;border-color:rgba(255,255,255,.14);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 }
 
-/* ===================== 手机端：顶部细通知栏 + 表头 + 分类专区 =====================
-   仅 <=767px 生效；动态更新收成顶部一条安静轮播的通知栏，副标题紧跟「来点工具」后面，
-   Hero 与纵向更新列表在手机端隐藏；桌面端样式与结构均不变。 */
+/* ===================== 手机端：表头 + 细通知栏 + 分类专区 =====================
+   仅 <=767px 生效；动态更新收成表头下一条安静轮播的通知栏，与表头连成一体，
+   副标题紧跟「来点工具」后面，Hero 与纵向更新列表在手机端隐藏；桌面端不变。 */
 .m-upd{display:none}
 .brand-sub-m{display:none}
 @media (max-width:767px){
-  /* 表头：图标 + 来点工具 + 副标题（同行在后）+ 搜索框 */
-  .header-wrap{background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(16,24,40,.04)}
+  /* 表头：图标 + 来点工具 + 副标题（同行在后）+ 搜索框；下边框交给通知栏，视觉连成一体 */
+  .header-wrap{background:var(--card);border-bottom:none;box-shadow:0 2px 10px rgba(16,24,40,.04)}
   .site-header{padding:9px 14px 10px;gap:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto}
   .brand{gap:8px;min-width:0}
   .brand > div{display:flex;align-items:baseline;gap:8px;min-width:0}
@@ -1062,7 +1062,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .search .s-ico{left:11px;font-size:14px}
   .search .s-clear{right:7px;width:24px;height:24px}
 
-  /* 最顶端：单行细通知栏，单个呼吸灯 + 日期 + 类型 + 名称逐条安静轮播 */
+  /* 表头下：单行细通知栏，单个呼吸灯 + 日期 + 类型 + 名称逐条安静轮播 */
   .m-upd{display:block;background:var(--primary-soft);border-bottom:1px solid var(--border)}
   .m-bar{display:flex;align-items:center;gap:6px;padding:8px 14px;cursor:pointer;min-height:34px}
   .m-bar .hu-live{flex:none;width:7px;height:7px}
@@ -1115,7 +1115,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   </header>
 </div>
 
-<!-- 手机端专属：顶部细通知栏式动态更新（桌面隐藏，手机端由 JS 移到页面最顶端） -->
+<!-- 手机端专属：表头下的细通知栏式动态更新（桌面隐藏） -->
 <section class="m-upd" id="mobileUpdates" aria-label="最近更新动态"></section>
 
 <main class="content" id="content"></main>
@@ -1176,7 +1176,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261227g"></script>
+<script src="data.js?v=20261227h"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1854,7 +1854,7 @@ function homeUpdatesHTML(){
   </div>`;
 }
 
-/* 手机端顶部细通知栏：单个呼吸灯 + 日期 + 类型 + 名称，逐条安静轮播，点进去才看详情 */
+/* 手机端表头下细通知栏：单个呼吸灯 + 日期 + 类型 + 名称，逐条安静轮播，点进去才看详情 */
 function mobileUpdatesHTML(){
   const list = recentUpdates(7).slice(0, 8);
   if (!list.length) return '';
@@ -2502,18 +2502,7 @@ document.addEventListener('keydown', e => {
   searchInput.focus();
 });
 
-/* 手机端把动态更新条移到页面最顶端（表头之前）；桌面端放回表头之后且隐藏，布局不变 */
-function syncMobileUpdatesPosition(){
-  const hdr = document.querySelector('.header-wrap');
-  if (!mUpdEl || !hdr || !hdr.parentNode) return;
-  if (window.matchMedia('(max-width:767px)').matches){
-    if (hdr.previousElementSibling !== mUpdEl) hdr.parentNode.insertBefore(mUpdEl, hdr);
-  } else {
-    if (hdr.nextElementSibling !== mUpdEl) hdr.parentNode.insertBefore(mUpdEl, hdr.nextSibling);
-  }
-}
-
-/* 手机端顶部通知栏：独立于 #content，单独挂事件委托 */
+/* 手机端通知栏：独立于 #content，单独挂事件委托 */
 const mUpdEl = document.getElementById('mobileUpdates');
 if (mUpdEl) mUpdEl.addEventListener('click', e => {
   const bar = e.target.closest('.m-bar');
@@ -2526,7 +2515,7 @@ if (mUpdEl) mUpdEl.addEventListener('click', e => {
   openUpdates();
 });
 
-/* 手机端通知栏逐条安静轮播：淡出换一条，抽屉打开时暂停，尊重减少动态偏好 */
+/* 手机端表头下通知栏逐条安静轮播：淡出换一条，抽屉打开时暂停，尊重减少动态偏好 */
 let mUpdAutoTimer = null;
 function startMobileUpdatesAuto(){
   if (mUpdAutoTimer) return;
@@ -2703,9 +2692,7 @@ document.getElementById('pwInput').addEventListener('keydown', e => {
 
 syncHeaderHeight();
 renderViewFromHash({ scroll:false });
-syncMobileUpdatesPosition();
 startMobileUpdatesAuto();
-window.matchMedia('(max-width:767px)').addEventListener('change', syncMobileUpdatesPosition);
 
 /* 图标加载完成后打标记；加载失败则换成 emoji 占位，不留破图。
    用捕获阶段监听 img 的 load/error —— 卡片是动态插入的，
