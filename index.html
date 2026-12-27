@@ -98,6 +98,7 @@ button{font-family:inherit;cursor:pointer;border:none;background:none;color:inhe
 .brand-icon svg{position:relative;width:24px;height:24px;display:block}
 .brand-name{font-size:21px;font-weight:800;letter-spacing:.5px}
 .brand-domain{font-size:13px;color:var(--text-3);font-weight:500}
+.brand-sub-m{display:none}
 /* 搜索框是首页最重要的入口，给它更强的边框、阴影与主色提示 */
 .search{flex:1;max-width:520px;margin-left:auto;position:relative}
 .search input{width:100%;height:46px;border:1.5px solid rgba(79,70,229,.32);border-radius:12px;
@@ -1039,58 +1040,57 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 }
 
 /* ===================== 手机端：表头 + 左滑更新条 + 完整 Hero =====================
-   仅 <=767px 生效；表头独立清爽、Hero 说明文案完整展示，
-   动态更新挪到表头下方做横向左滑卡片，桌面端样式不动。 */
+   仅 <=767px 生效；表头依次为图标 / 来点工具 / 副标题 / 搜索框，
+   更新条紧贴表头下方只显示呼吸灯+日期+类型+名称并向左滑动，桌面端样式不动。 */
 .m-upd{display:none}
+.brand-sub-m{display:none}
 @media (max-width:767px){
-  /* 表头：独立浅色条，品牌与搜索并列，和深墨 Hero 拉开层次 */
+  /* 表头：图标 + 来点工具 + 副标题 + 搜索框，两行排布更舒展 */
   .header-wrap{background:var(--card);border-bottom:1px solid var(--border);box-shadow:0 2px 10px rgba(16,24,40,.04)}
-  .site-header{padding:10px 14px;gap:10px}
-  .brand{gap:8px}
-  .brand-icon{width:38px;height:38px;border-radius:10px}
-  .brand-icon svg{width:21px;height:21px}
-  .brand-name{font-size:18px;color:var(--text)}
+  .site-header{padding:9px 14px 10px;gap:0;display:grid;grid-template-columns:1fr;grid-template-rows:auto auto}
+  .brand{gap:9px}
+  .brand-icon{width:34px;height:34px;border-radius:9px}
+  .brand-icon svg{width:19px;height:19px}
+  .brand-name{font-size:17px;color:var(--text);line-height:1.15}
   .brand-domain{display:none}
-  .search input{height:40px;font-size:13.5px;border-radius:10px;background:var(--bg);
+  .brand-sub-m{display:block;font-size:11px;color:var(--text-3);margin-top:2px;white-space:nowrap}
+  .search{margin:8px 0 0;max-width:none}
+  .search input{height:38px;font-size:13.5px;border-radius:10px;background:var(--bg);
     border-color:rgba(79,70,229,.28);box-shadow:none;padding-right:38px}
   .search input::placeholder{color:var(--text-3)}
   .search .s-ico{left:11px;font-size:14px}
   .search .s-clear{right:7px;width:24px;height:24px}
 
-  /* 动态更新条：紧贴表头下，向左滑动逐卡吸附 */
-  .m-upd{display:block;background:var(--bg);padding:10px 0 2px}
-  .m-upd-head{display:flex;align-items:center;gap:7px;padding:0 14px 8px}
-  .m-upd-title{font-size:13px;font-weight:800;color:var(--text);display:flex;align-items:center;gap:7px;margin:0}
-  .m-upd-title::before{content:'';width:3px;height:14px;border-radius:2px;background:var(--primary)}
-  .m-upd-more{margin-left:auto;font-size:11.5px;font-weight:700;color:var(--text-2);
-    background:var(--card);border:1px solid var(--border);border-radius:8px;padding:4px 10px;cursor:pointer}
-  .m-upd-track{display:flex;gap:9px;overflow-x:auto;overscroll-behavior-x:contain;
+  /* 表头下：向左滑动的紧凑更新条，仅呼吸灯 + 日期 + 新增/版本升级 + 名称 */
+  .m-upd{display:block;background:var(--bg);padding:7px 0;border-bottom:1px solid var(--border)}
+  .m-upd-track{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;scrollbar-width:none;
-    padding:0 14px 6px}
+    padding:0 14px}
   .m-upd-track::-webkit-scrollbar{display:none}
-  .m-card{flex:0 0 76vw;max-width:300px;scroll-snap-align:start;text-align:left;
-    background:var(--card);border:1px solid var(--border);border-radius:12px;padding:11px 12px;
-    box-shadow:var(--shadow);display:flex;flex-direction:column;gap:6px;cursor:pointer}
-  .m-card-top{display:flex;align-items:center;gap:6px}
-  .m-date{font-size:10.5px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums}
-  .m-tag{font-size:10px;font-weight:700;padding:1px 7px;border-radius:999px;
-    background:var(--primary-soft);color:var(--primary)}
-  .m-title{font-size:12.5px;font-weight:700;line-height:1.4;color:var(--text);
+  .m-card{flex:0 0 74vw;max-width:290px;scroll-snap-align:start;text-align:left;
+    background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;
+    display:flex;align-items:flex-start;gap:6px;cursor:pointer;box-shadow:var(--shadow)}
+  .m-card .hu-live{margin-top:5px}
+  .m-date{font-size:10.5px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;flex:none;margin-top:1px}
+  .m-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;flex:none;margin-top:1px;
+    background:var(--primary-soft);color:var(--primary);white-space:nowrap}
+  .m-title{flex:1;min-width:0;font-size:12px;font-weight:650;line-height:1.4;color:var(--text);
     display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .m-desc{font-size:11.5px;line-height:1.5;color:var(--text-2);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-  .m-go{font-size:11px;font-weight:700;color:var(--primary);margin-top:auto}
 
-  /* Hero：红框内说明文案完整展示，收紧字号行距避免臃肿 */
-  .content{padding-top:2px}
-  .hero{margin:0 0 20px;border-radius:16px;padding:22px 18px 20px;box-shadow:0 10px 28px rgba(16,20,30,.14)}
-  .hero-eyebrow{margin-bottom:9px;font-size:10.5px}
-  .hero h1{font-size:23px;line-height:1.28;margin-bottom:10px}
-  .hero .hero-sub{display:block;font-size:13px;line-height:1.68;margin:0 0 16px;color:rgba(255,255,255,.74)}
-  .hero-cta{margin-top:0;padding:10px 14px;font-size:12.5px}
-  .home-lead{margin:22px 0 11px;gap:6px;flex-direction:column}
-  .home-lead h2{font-size:18px}
-  .home-lead span{font-size:11.5px}
+  /* Hero：完整展示说明文案，压缩高度让「按分类逛逛」10 个专区首屏全露 */
+  .content{padding-top:0}
+  .hero{margin:10px 0 0;border-radius:14px;padding:16px 15px 15px;box-shadow:0 10px 28px rgba(16,20,30,.14)}
+  .hero-eyebrow{display:none}
+  .hero h1{font-size:22px;line-height:1.25;margin-bottom:8px}
+  .hero .hero-sub{display:block;font-size:12.5px;line-height:1.6;margin:0 0 12px;color:rgba(255,255,255,.74)}
+  .hero-cta{margin-top:0;padding:8px 12px;font-size:12px}
+  .home-lead{margin:14px 0 9px;gap:4px;flex-direction:column}
+  .home-lead h2{font-size:17px}
+  .home-lead span{font-size:11px}
+  .sec-links{gap:7px}
+  .sec-link{padding:8px 9px;gap:8px}
+  .sl-ico{width:28px;height:28px;font-size:16px}
+  .sl-name{font-size:12.5px}
   /* 手机端更新已挪到表头下方横滑条，原纵向列表隐藏避免重复 */
   .home-upd{display:none}
 }
@@ -1110,6 +1110,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
       <div>
         <div class="brand-name">来点工具</div>
         <div class="brand-domain">ldgj.xyz · 免费分享</div>
+        <div class="brand-sub-m">热门工具、素材、资料聚集地</div>
       </div>
     </div>
     <div class="search" role="search">
@@ -1182,7 +1183,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261227b"></script>
+<script src="data.js?v=20261227c"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1860,25 +1861,21 @@ function homeUpdatesHTML(){
   </div>`;
 }
 
-/* 手机端：表头下方的横向左滑更新卡，内容与首页「最近更新」同源 */
+/* 手机端：表头下方的横向左滑更新条，仅呼吸灯 + 日期 + 类型 + 名称，点进去才看详情 */
 function mobileUpdatesHTML(){
   const list = recentUpdates(7).slice(0, 8);
   if (!list.length) return '';
-  const lbl = t => (UPDATES_TYPE[t] || UPDATES_TYPE.new).label;
-  return `<div class="m-upd-head">
-      <h2 class="m-upd-title">最近更新<span class="hu-live" aria-hidden="true"></span></h2>
-      <button type="button" class="m-upd-more" data-m-upd-more="1">全部 ›</button>
-    </div>
-    <div class="m-upd-track">${list.map(u => {
-      const hit = findToolsInUpdate(u)[0] || '';
-      const sec = u.section || '';
-      return `<div class="m-card" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">
-        <div class="m-card-top"><span class="m-date">${esc(u.date.slice(5))}</span><span class="m-tag">${esc(lbl(u.type))}</span></div>
-        <div class="m-title">${esc(u.title)}</div>
-        ${u.desc ? `<div class="m-desc">${esc(u.desc)}</div>` : ''}
-        <span class="m-go">${hit ? '查看工具 →' : (sec ? '进入专区 →' : '查看详情 →')}</span>
-      </div>`;
-    }).join('')}</div>`;
+  const lbl = t => ({ new:'新增', update:'版本升级', fix:'优化修复' })[t] || '新增';
+  return `<div class="m-upd-track">${list.map(u => {
+    const hit = findToolsInUpdate(u)[0] || '';
+    const sec = u.section || '';
+    return `<div class="m-card" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">
+      <span class="hu-live" aria-hidden="true"></span>
+      <span class="m-date">${esc(u.date.slice(5))}</span>
+      <span class="m-tag">${esc(lbl(u.type))}</span>
+      <span class="m-title">${esc(u.title)}</span>
+    </div>`;
+  }).join('')}</div>`;
 }
 
 function renderHome(opts = {}){
@@ -2515,7 +2512,6 @@ document.addEventListener('keydown', e => {
 /* 手机端表头下的左滑更新条：独立于 #content，单独挂事件委托 */
 const mUpdEl = document.getElementById('mobileUpdates');
 if (mUpdEl) mUpdEl.addEventListener('click', e => {
-  if (e.target.closest('[data-m-upd-more]')){ openUpdates(); return; }
   const card = e.target.closest('.m-card');
   if (!card) return;
   if (card.dataset.huTool && gotoTool(card.dataset.huTool)) return;
