@@ -1039,9 +1039,10 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .brand-icon{background:#0e1015;border-color:rgba(255,255,255,.14);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 }
 
-/* ===================== 手机端：表头 + 自动左滑更新条 + 分类专区 =====================
-   仅 <=767px 生效；副标题紧跟「来点工具」后面，Hero 与纵向更新列表在手机端隐藏，
-   表头下更新条仅显示呼吸灯+日期+类型+名称并自动向左滑动，桌面端样式不动。 */
+/* ===================== 手机端：自动左滑更新条置顶 + 表头 + 分类专区 =====================
+   仅 <=767px 生效；更新条由 JS 移到页面最顶端，副标题紧跟「来点工具」后面，
+   Hero 与纵向更新列表在手机端隐藏；更新条仅显示呼吸灯+日期+类型+名称并自动向左滑动，
+   桌面端样式与结构均不变。 */
 .m-upd{display:none}
 .brand-sub-m{display:none}
 @media (max-width:767px){
@@ -1062,7 +1063,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .search .s-ico{left:11px;font-size:14px}
   .search .s-clear{right:7px;width:24px;height:24px}
 
-  /* 表头下：紧凑更新条，仅呼吸灯 + 日期 + 新增/版本升级 + 名称，自动向左滑动 */
+  /* 最顶端：紧凑更新条，仅呼吸灯 + 日期 + 新增/版本升级 + 名称，自动向左滑动 */
   .m-upd{display:block;background:var(--bg);padding:7px 0;border-bottom:1px solid var(--border)}
   .m-upd-track{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
     -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px}
@@ -1117,7 +1118,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   </header>
 </div>
 
-<!-- 手机端专属：表头下方的横向左滑动态更新条（桌面隐藏，由首页渲染填入） -->
+<!-- 手机端专属：自动左滑动态更新条（桌面隐藏，手机端由 JS 移到页面最顶端） -->
 <section class="m-upd" id="mobileUpdates" aria-label="最近更新动态"></section>
 
 <main class="content" id="content"></main>
@@ -1178,7 +1179,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261227e"></script>
+<script src="data.js?v=20261227f"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -2506,7 +2507,18 @@ document.addEventListener('keydown', e => {
   searchInput.focus();
 });
 
-/* 手机端表头下的左滑更新条：独立于 #content，单独挂事件委托 */
+/* 手机端把动态更新条移到页面最顶端（表头之前）；桌面端放回表头之后且隐藏，布局不变 */
+function syncMobileUpdatesPosition(){
+  const hdr = document.querySelector('.header-wrap');
+  if (!mUpdEl || !hdr || !hdr.parentNode) return;
+  if (window.matchMedia('(max-width:767px)').matches){
+    if (hdr.previousElementSibling !== mUpdEl) hdr.parentNode.insertBefore(mUpdEl, hdr);
+  } else {
+    if (hdr.nextElementSibling !== mUpdEl) hdr.parentNode.insertBefore(mUpdEl, hdr.nextSibling);
+  }
+}
+
+/* 手机端动态更新条：独立于 #content，单独挂事件委托 */
 const mUpdEl = document.getElementById('mobileUpdates');
 if (mUpdEl) mUpdEl.addEventListener('click', e => {
   const card = e.target.closest('.m-card');
@@ -2694,7 +2706,9 @@ document.getElementById('pwInput').addEventListener('keydown', e => {
 
 syncHeaderHeight();
 renderViewFromHash({ scroll:false });
+syncMobileUpdatesPosition();
 startMobileUpdatesAuto();
+window.matchMedia('(max-width:767px)').addEventListener('change', syncMobileUpdatesPosition);
 
 /* 图标加载完成后打标记；加载失败则换成 emoji 占位，不留破图。
    用捕获阶段监听 img 的 load/error —— 卡片是动态插入的，
