@@ -1039,10 +1039,9 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .brand-icon{background:#0e1015;border-color:rgba(255,255,255,.14);box-shadow:0 3px 10px rgba(0,0,0,.45)}
 }
 
-/* ===================== 手机端：自动左滑更新条置顶 + 表头 + 分类专区 =====================
-   仅 <=767px 生效；更新条由 JS 移到页面最顶端，副标题紧跟「来点工具」后面，
-   Hero 与纵向更新列表在手机端隐藏；更新条仅显示呼吸灯+日期+类型+名称并自动向左滑动，
-   桌面端样式与结构均不变。 */
+/* ===================== 手机端：顶部细通知栏 + 表头 + 分类专区 =====================
+   仅 <=767px 生效；动态更新收成顶部一条安静轮播的通知栏，副标题紧跟「来点工具」后面，
+   Hero 与纵向更新列表在手机端隐藏；桌面端样式与结构均不变。 */
 .m-upd{display:none}
 .brand-sub-m{display:none}
 @media (max-width:767px){
@@ -1063,22 +1062,20 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   .search .s-ico{left:11px;font-size:14px}
   .search .s-clear{right:7px;width:24px;height:24px}
 
-  /* 最顶端：紧凑更新条，仅呼吸灯 + 日期 + 新增/版本升级 + 名称，自动向左滑动 */
-  .m-upd{display:block;background:var(--bg);padding:7px 0;border-bottom:1px solid var(--border)}
-  .m-upd-track{display:flex;gap:8px;overflow-x:auto;overscroll-behavior-x:contain;
-    -webkit-overflow-scrolling:touch;scrollbar-width:none;padding:0 14px}
-  .m-upd-track::-webkit-scrollbar{display:none}
-  .m-card{flex:0 0 74vw;max-width:290px;text-align:left;
-    background:var(--card);border:1px solid var(--border);border-radius:10px;padding:8px 10px;
-    display:flex;align-items:flex-start;gap:6px;cursor:pointer;box-shadow:var(--shadow)}
-  .m-card .hu-live{margin-top:5px}
-  .m-date{font-size:10.5px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;flex:none;margin-top:1px}
-  .m-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;flex:none;margin-top:1px;
-    background:var(--primary-soft);color:var(--primary);white-space:nowrap}
-  .m-title{flex:1;min-width:0;font-size:12px;font-weight:650;line-height:1.4;color:var(--text);
-    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  /* 最顶端：单行细通知栏，单个呼吸灯 + 日期 + 类型 + 名称逐条安静轮播 */
+  .m-upd{display:block;background:var(--primary-soft);border-bottom:1px solid var(--border)}
+  .m-bar{display:flex;align-items:center;gap:6px;padding:8px 14px;cursor:pointer;min-height:34px}
+  .m-bar .hu-live{flex:none;width:7px;height:7px}
+  .m-date{font-size:10.5px;font-weight:700;color:var(--text-3);font-variant-numeric:tabular-nums;flex:none}
+  .m-tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;flex:none;
+    background:var(--card);color:var(--primary);white-space:nowrap}
+  .m-title{flex:1;min-width:0;font-size:12px;font-weight:600;color:var(--text);
+    white-space:nowrap;overflow:hidden;text-overflow:ellipsis;transition:opacity .25s}
+  .m-bar.fading .m-title{opacity:0}
+  .m-more{flex:none;font-size:11px;font-weight:700;color:var(--primary);
+    padding-left:8px;margin-left:2px;border-left:1px solid var(--border-2);white-space:nowrap}
 
-  /* Hero 与纵向更新列表在手机端隐藏，打开首页直接是更新条 + 分区入口 */
+  /* Hero 与纵向更新列表在手机端隐藏，打开首页直接是通知栏 + 表头 + 分区入口 */
   .content{padding-top:0}
   .hero{display:none}
   .home-lead{margin:14px 0 9px;gap:4px;flex-direction:column}
@@ -1118,7 +1115,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
   </header>
 </div>
 
-<!-- 手机端专属：自动左滑动态更新条（桌面隐藏，手机端由 JS 移到页面最顶端） -->
+<!-- 手机端专属：顶部细通知栏式动态更新（桌面隐藏，手机端由 JS 移到页面最顶端） -->
 <section class="m-upd" id="mobileUpdates" aria-label="最近更新动态"></section>
 
 <main class="content" id="content"></main>
@@ -1179,7 +1176,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261227f"></script>
+<script src="data.js?v=20261227g"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1857,23 +1854,21 @@ function homeUpdatesHTML(){
   </div>`;
 }
 
-/* 手机端：表头下方的自动左滑更新条，仅呼吸灯 + 日期 + 类型 + 名称，点进去才看详情。
-   列表重复一遍，方便无缝循环左滑；第二遍仅供视觉循环，不参与读屏。 */
+/* 手机端顶部细通知栏：单个呼吸灯 + 日期 + 类型 + 名称，逐条安静轮播，点进去才看详情 */
 function mobileUpdatesHTML(){
   const list = recentUpdates(7).slice(0, 8);
   if (!list.length) return '';
+  const u = list[0];
   const lbl = t => ({ new:'新增', update:'版本升级', fix:'优化修复' })[t] || '新增';
-  const cards = list.map((u, i) => {
-    const hit = findToolsInUpdate(u)[0] || '';
-    const sec = u.section || '';
-    return `<div class="m-card" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}">
-      <span class="hu-live" aria-hidden="true"></span>
-      <span class="m-date">${esc(u.date.slice(5))}</span>
-      <span class="m-tag">${esc(lbl(u.type))}</span>
-      <span class="m-title">${esc(u.title)}</span>
-    </div>`;
-  });
-  return `<div class="m-upd-track">${cards.join('')}${cards.map(c => c.replace('<div class="m-card"', '<div class="m-card" aria-hidden="true"')).join('')}</div>`;
+  const hit = findToolsInUpdate(u)[0] || '';
+  const sec = u.section || '';
+  return `<div class="m-bar" data-hu-tool="${esc(hit)}" data-hu-sec="${esc(sec)}" role="button" tabindex="0" aria-label="查看最近更新动态">
+    <span class="hu-live" aria-hidden="true"></span>
+    <span class="m-date">${esc(u.date.slice(5))}</span>
+    <span class="m-tag">${esc(lbl(u.type))}</span>
+    <span class="m-title">${esc(u.title)}</span>
+    <span class="m-more" data-m-more="1">全部 ›</span>
+  </div>`;
 }
 
 function renderHome(opts = {}){
@@ -2518,43 +2513,45 @@ function syncMobileUpdatesPosition(){
   }
 }
 
-/* 手机端动态更新条：独立于 #content，单独挂事件委托 */
+/* 手机端顶部通知栏：独立于 #content，单独挂事件委托 */
 const mUpdEl = document.getElementById('mobileUpdates');
 if (mUpdEl) mUpdEl.addEventListener('click', e => {
-  const card = e.target.closest('.m-card');
-  if (!card) return;
-  if (card.dataset.huTool && gotoTool(card.dataset.huTool)) return;
-  if (card.dataset.huSec && SECTIONS.some(s => s.id === card.dataset.huSec)){
-    clearSearchState(); renderSectionIndex(card.dataset.huSec); return;
+  const bar = e.target.closest('.m-bar');
+  if (!bar) return;
+  if (e.target.closest('[data-m-more]')){ openUpdates(); return; }
+  if (bar.dataset.huTool && gotoTool(bar.dataset.huTool)) return;
+  if (bar.dataset.huSec && SECTIONS.some(s => s.id === bar.dataset.huSec)){
+    clearSearchState(); renderSectionIndex(bar.dataset.huSec); return;
   }
   openUpdates();
 });
 
-/* 手机端更新条自动向左滑动：无缝循环、手指/鼠标操作时暂停，松手 2 秒后继续 */
+/* 手机端通知栏逐条安静轮播：淡出换一条，抽屉打开时暂停，尊重减少动态偏好 */
 let mUpdAutoTimer = null;
 function startMobileUpdatesAuto(){
   if (mUpdAutoTimer) return;
   const wrap = mUpdEl;
   if (!wrap || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  let paused = false, resumeTimer = null;
-  const pause = () => { paused = true; clearTimeout(resumeTimer); };
-  const resume = () => { clearTimeout(resumeTimer); resumeTimer = setTimeout(() => { paused = false; }, 2000); };
-  wrap.addEventListener('touchstart', pause, { passive:true });
-  wrap.addEventListener('touchend', resume, { passive:true });
-  wrap.addEventListener('touchcancel', resume, { passive:true });
-  wrap.addEventListener('mousedown', pause);
-  wrap.addEventListener('mouseup', resume);
-  wrap.addEventListener('mouseleave', resume);
+  const lbl = t => ({ new:'新增', update:'版本升级', fix:'优化修复' })[t] || '新增';
+  let idx = 0;
   mUpdAutoTimer = setInterval(() => {
-    if (paused || document.body.style.overflow === 'hidden') return;
+    if (document.body.style.overflow === 'hidden') return;
     if (!window.matchMedia('(max-width:767px)').matches) return;
-    const track = wrap.querySelector('.m-upd-track');
-    if (!track) return;
-    const half = track.scrollWidth / 2;
-    if (half <= track.clientWidth) return;
-    if (track.scrollLeft >= half) track.scrollLeft -= half;
-    track.scrollLeft += 0.7;
-  }, 30);
+    const bar = wrap.querySelector('.m-bar');
+    const list = recentUpdates(7).slice(0, 8);
+    if (!bar || list.length < 2) return;
+    idx = (idx + 1) % list.length;
+    const u = list[idx], hit = findToolsInUpdate(u)[0] || '', sec = u.section || '';
+    bar.classList.add('fading');
+    setTimeout(() => {
+      bar.dataset.huTool = hit; bar.dataset.huSec = sec;
+      const d = bar.querySelector('.m-date'), t = bar.querySelector('.m-tag'), ti = bar.querySelector('.m-title');
+      if (d) d.textContent = u.date.slice(5);
+      if (t) t.textContent = lbl(u.type);
+      if (ti) ti.textContent = u.title;
+      bar.classList.remove('fading');
+    }, 250);
+  }, 4200);
 }
 
 /* 按地址栏 hash 渲染对应视图（首页 / 专区索引 / 单卡片 / 兼容全部卡片） */
