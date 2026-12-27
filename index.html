@@ -1178,7 +1178,7 @@ mark{background:rgba(245,158,11,.35);color:inherit;border-radius:3px;padding:0 1
 
 <!-- v 参数用于强制刷新：内容改动时把 v 往后加一位，浏览器与 CDN 都会当作新文件，
      避免 GitHub Pages / 浏览器缓存导致用户看不到更新。 -->
-<script src="data.js?v=20261227d"></script>
+<script src="data.js?v=20261227e"></script>
 <script>
 /* 数据加载兜底：data.js 是外部文件，若因缓存 / 网络 / 版本戳不匹配而加载失败，
    下面的主脚本会直接抛 ReferenceError 导致整页白屏（单文件整站零容错）。
@@ -1985,7 +1985,7 @@ function linkChipHTML(l){
     ${ico}<span class="tc-txt"><span class="tc-name">${esc(l.t)}</span></span></button>`;
 }
 
-/* 专区索引页的胶囊区：配了 cats 的专区按类分块（如 软件类 / 网页类 / 文档类），
+/* 专区索引页的胶囊区：配了 cats 的专区按类分块（如 软件类 / 网页类），
    每类内部仍走 sortTools 的置顶/新增排序；空类不显示，未配 cats 的专区保持原来的平铺网格。
    ⚠️只有「小说专区 / 网页类」把聚合卡的 links 全部展开成独立网页胶囊；
      资料专区「学习资料」等其它带 links 的卡仍是整张卡片，不拆开。 */

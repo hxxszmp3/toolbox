@@ -12,7 +12,7 @@
 const SECTIONS = [
   {
     id:'novel', icon:'📖', name:'小说专区', desc:'免费看小说、下小说', added:'2026-10-04', color:'#3b82f6', soft:'#eff6ff',
-    cats:['软件类','网页类','文档类'], tools:[
+    cats:['软件类','网页类'], tools:[
       { name:'宝宝巴士', cat:'软件类', desc:'开源阅读隐藏版，可看一些 vip 书籍', added:'2026-12-21', img:'icons/baobaobashi.png', os:['安卓'], quark:'https://pan.quark.cn/s/e9c9f95bfb38' },
       { name:'LiteTale', cat:'软件类', desc:'爱看轻小说必备：内置文库8、哔哩轻小说、幻梦轻小说、轻书架等书源，也能导入自定义书源和本地 EPUB，安卓和 iOS 都能装（iOS 需签名或巨魔）', added:'2026-12-17', img:'icons/litetale.png', version:'v1.3.2', os:['安卓','iOS'], secret:'https://github.com/metaMMY07/LiteTale', quark:'https://pan.quark.cn/s/f83170d7c194', baidu:'https://pan.baidu.com/s/1ZqB39KM_QvRzaaJScMHAgw?pwd=n3gf', uc:'https://drive.uc.cn/s/27aad68f57c94' },
       { name:'CopyCopy', cat:'软件类', desc:'漫画和轻小说一个 App 都能看，字体排版颜色随便调，繁体一键转简体，免登录加书架还能离线', added:'2026-12-08', img:'icons/copycopy.png', version:'v1.0.0', os:['安卓'], secret:'https://github.com/sui1559/Copycopy', quark:'https://pan.quark.cn/s/810b38bbdfdf', baidu:'https://pan.baidu.com/s/1vIIp2IOZD55__EPznWmzIQ?pwd=g4t5', uc:'https://drive.uc.cn/s/a3bfb32acbc84' },
@@ -28,9 +28,6 @@ const SECTIONS = [
       { name:'星盒', cat:'软件类', desc:'多功能聚合神器（小说/音乐/影视/动漫）', added:'2026-10-04', img:'icons/xinghe.png', version:'v2.7.0', os:['安卓'], secret:'https://www.istarbox.app/download', quark:'https://pan.quark.cn/s/7fc3a192ddc2', baidu:'https://pan.baidu.com/s/1wZxYJcJVGL1WzLQ0T44daA?pwd=y184', uc:'https://drive.uc.cn/s/39b2761e89974' },
       { name:'摸鱼神器', cat:'软件类', desc:'电脑端看小说，隐蔽摸鱼', added:'2026-10-04', img:'icons/moyu.png', os:['Windows'], quark:'https://pan.quark.cn/s/33a420bf77d2', baidu:'https://pan.baidu.com/s/1iSVaAHf-_udfr1SGlIp82g?pwd=rscq' },
       { name:'知乎盐选文章提取', cat:'软件类', desc:'提取知乎盐选文章（需自备会员）', added:'2026-10-04', img:'icons/zhihu.png', os:['Windows'], quark:'https://pan.quark.cn/s/22496116e151' },
-      { name:'600G小说合集', cat:'文档类', desc:'600多G小说合集，起点番茄热门小说，多为精校版，配本地阅读器即可看', added:'2026-10-05', emoji:'📚', quark:'https://pan.quark.cn/s/b819a88df377' },
-      { name:'各大平台付费小说TXT合集', cat:'文档类', desc:'各大平台付费小说 TXT 格式打包，223 个合集一次存齐，配本地阅读器就能看', added:'2026-11-23', nofresh:1, emoji:'📕', quark:'https://pan.quark.cn/s/6e3c118f9fdc' },
-      { name:'知乎盐选与晋江付费小说大合集', cat:'文档类', desc:'知乎盐选、晋江付费小说 19000 多本大合集，73G 全打包，盐选党晋江党一次存够', added:'2026-11-23', nofresh:1, emoji:'📖', quark:'https://pan.quark.cn/s/ee648be49ace' },
       { name:'在线看书网站合集', cat:'网页类', desc:'9 个在线看小说网站一站聚合，点名称看简介、点前往直达，起点番茄电子书全都有', added:'2026-12-05', nofresh:1, emoji:'📚', linksTitle:'网站直达（点名称看简介）',
         links:[
           { t:'奇书网', i:'icons/web/qishu.png', u:'https://www.qishu.de/', d:'EPUB / MOBI / TXT 电子书下载站，玄幻、都市、言情、历史分类齐全，热门排行一站找书' },
@@ -483,7 +480,6 @@ const UPDATES = [
     link:{ quark:'https://pan.quark.cn/s/e40c2f5efb4d', baidu:'https://pan.baidu.com/s/1BI-tnat5ZSVEKe21TJXlQw?pwd=hsqy' } },
   { date:'2026-10-06', type:'new', section:'data', title:'资料区新增：AI 漫剧最全教程', desc:'教程 + 工作流 + 提示词 + Skill 一整套，夸克网盘分享' },
   { date:'2026-10-05', type:'new', section:'comic', title:'漫画区新增：抱走漫画', desc:'轻量好用的漫画聚合阅读器' },
-  { date:'2026-10-05', type:'new', section:'novel', title:'小说区新增：600G 小说合集（69235 本 TXT）', desc:'全网小说资源打包合集，持续补充' },
   { date:'2026-10-04', type:'new', section:'software', title:'实用软件区新增：每日版本检测', desc:'接入 GitHub 版本监控，每天自动检测 GKD 等开源工具的新版本' },
   { date:'2026-10-04', type:'new', section:'video', title:'MiniReel 调整至影视专区', desc:'红果短剧客户端，从实用软件移动到影视专区' },
   { date:'2026-10-04', type:'fix', section:'', title:'网站全面优化上线', desc:'新增 hash 路由（链接可分享 / 刷新保持）、全局搜索增强、暗色模式自适应、SEO + PWA、链接巡检、404 页、数据拆分' },
