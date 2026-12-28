@@ -192,6 +192,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
+      { name:'Komi Store', cat:'桌面效率', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装，Windows、macOS、Linux 和安卓都有安装包', added:'2026-12-28', img:'icons/komistore.png', version:'v1.9.4', os:['Windows','macOS','Linux','安卓'], secret:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' },
       { name:'BiliMusic', cat:'影音工具', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载都能用，还有多档音质、8 段均衡器、动态/桌面歌词，局域网多端同步播放', added:'2026-12-23', img:'icons/bilimusic.png', version:'v1.12.2', os:['Windows','macOS','Linux','安卓','iOS','鸿蒙'], secret:'https://github.com/NaivG/bilimusic', quark:'https://pan.quark.cn/s/34ba56f7031a' },
       { name:'PowerToys', cat:'桌面效率', desc:'微软出品的免费开源 Windows 效率工具箱，GitHub 14 万多 star：文本提取器一框取字、始终置顶、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，免费无广告无捆绑；网盘内含 x64 / ARM64 安装包', added:'2026-12-18', img:'icons/powertoys.png', version:'v0.102.3290.0', os:['Windows'], secret:'https://github.com/microsoft/PowerToys', quark:'https://pan.quark.cn/s/3ed38c550fa0' },
       { name:'Arke（文件管理器）', cat:'桌面效率', desc:'Windows 文件管理器，把全盘秒搜、文件快速预览、批量删除这些本事合到一起，主打永远不卡，删两万个文件到回收站只要 0.2 秒，又快又好看', added:'2026-12-14', img:'icons/arke.png', version:'v0.14.1', os:['Windows'], secret:'https://github.com/Koimsurai/Arke', quark:'https://pan.quark.cn/s/a3a2aa3de349' },
@@ -255,6 +256,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-28', type:'new', section:'software', title:'实用软件新增：Komi Store', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装；Windows、macOS、Linux 和安卓安装包都按系统分好类。',
+    link:{ web:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' } },
   { date:'2026-12-25', type:'new', section:'music', title:'音乐专区新增：LenoMusic', desc:'电脑端音乐下载器，支持酷沃、酷购、扣扣音乐等多个音源无损歌曲下载。Windows 单文件免安装，Linux 提供 x64 压缩包，安装包已按系统分好类。',
     link:{ web:'https://github.com/cheng8214/LenoMusic', uc:'https://drive.uc.cn/s/53dadce5edd34' } },
   { date:'2026-12-24', type:'update', section:'novel', title:'什锦铺更新至 1.0.208', desc:'听书支持自选章节下载、按章定时关闭，下载管理可单项或批量导出；七种翻页模式更跟手，新增真人剧频道，WebDAV 同步加了坚果云兼容模式。GitHub 开源 2.2K Star，安卓、Windows、Linux、iOS 安装包已按设备分类，Linux 与 iOS 为实验性构建。',
