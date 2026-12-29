@@ -65,6 +65,7 @@ const SECTIONS = [
   {
     id:'video', icon:'🎬', name:'影视专区', desc:'聚合影视资源', added:'2026-10-04', color:'#ef4444', soft:'#fef2f2',
     cats:['软件类','网站类'], tools:[
+      { name:'HGTV', cat:'软件类', desc:'装在电视或电视盒子上的短剧客户端，遥控器就能翻剧架、搜剧、选集，支持倍速、自动连播、断点续播和手机扫码搜剧，手机平板也能装', added:'2026-12-29', img:'icons/hgtv.png', version:'v1.4.3.1', os:['安卓'], secret:'https://github.com/pan8664716/HGTV', quark:'https://pan.quark.cn/s/aad2014d7a17' },
       { name:'龙门影视', cat:'软件类', desc:'TVBox 改的影视盒子，手机、平板、智能电视全适配，安卓 4.x 老设备也能跑。内置优质源装上就能看，点播 + 直播双播，支持倍速、跳过片头片尾。网盘已分手机版和电视版', added:'2026-12-22', img:'icons/longmen.png', version:'v3.8.3', os:['安卓','Android TV'], secret:'https://github.com/lmclub/box', quark:'https://pan.quark.cn/s/941a18e04d58' },
       { name:'TVAPP', cat:'软件类', desc:'电视盒子软件合集：影视、直播、唱歌、工具、游戏全有，两百多个 APP 分好类放网盘，挑着装就行，用不了的标了记号', added:'2026-12-10', img:'icons/tvapp.png', os:['安卓','Android TV'], secret:'https://github.com/youhunwl/TVAPP', quark:'https://pan.quark.cn/s/8127cf0fbcd8' },
       { name:'影视仓', cat:'软件类', desc:'TVBox 内置配置版，装上就能看。电影剧集综艺动漫 + 电视直播 + 豆瓣热榜，多线路切换', added:'2026-10-14', pin:1, img:'icons/yingshichang.png', os:['安卓','Android TV'], secret:'https://github.com/jinenge/tvbox?tab=readme-ov-file', quark:'https://pan.quark.cn/s/fcac31a0611f', baidu:'https://pan.baidu.com/s/1D1P7Xt3RedOtzsTUShMhXA?pwd=6afg', uc:'https://drive.uc.cn/s/0ac1d98432294' },
@@ -192,7 +193,6 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
-      { name:'HGTV', cat:'影音工具', desc:'装在电视或电视盒子上的短剧客户端，遥控器就能翻剧架、搜剧、选集，支持倍速、自动连播、断点续播和手机扫码搜剧，手机平板也能装', added:'2026-12-29', img:'icons/hgtv.png', version:'v1.4.3.1', os:['安卓'], secret:'https://github.com/pan8664716/HGTV', quark:'https://pan.quark.cn/s/aad2014d7a17' },
       { name:'ALH Pro', cat:'影音工具', desc:'本地就能用的图片视频音频增强工具，糊图放大变清楚、抠图换背景、视频补帧更顺滑、人声和伴奏能分开，文件不上传，断网也能用', added:'2026-12-29', img:'icons/alhpro.png', version:'v1.5.2', os:['Windows','安卓'], secret:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' },
       { name:'Komi Store', cat:'桌面效率', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装，Windows、macOS、Linux 和安卓都有安装包', added:'2026-12-28', img:'icons/komistore.png', version:'v1.9.4', os:['Windows','macOS','Linux','安卓'], secret:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' },
       { name:'BiliMusic', cat:'影音工具', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载都能用，还有多档音质、8 段均衡器、动态/桌面歌词，局域网多端同步播放', added:'2026-12-23', img:'icons/bilimusic.png', version:'v1.12.2', os:['Windows','macOS','Linux','安卓','iOS','鸿蒙'], secret:'https://github.com/NaivG/bilimusic', quark:'https://pan.quark.cn/s/34ba56f7031a' },
@@ -258,7 +258,7 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
-  { date:'2026-12-29', type:'new', section:'software', title:'实用软件新增：HGTV', desc:'电视上的短剧客户端，遥控器翻剧架、搜剧、选集，支持倍速、自动连播和手机扫码搜剧；手机、平板、电视盒子通用单安装包。',
+  { date:'2026-12-29', type:'new', section:'video', title:'影视专区新增：HGTV', desc:'电视上的短剧客户端，遥控器翻剧架、搜剧、选集，支持倍速、自动连播和手机扫码搜剧；手机、平板、电视盒子通用单安装包。',
     link:{ web:'https://github.com/pan8664716/HGTV', quark:'https://pan.quark.cn/s/aad2014d7a17' } },
   { date:'2026-12-29', type:'new', section:'software', title:'实用软件新增：ALH Pro', desc:'本地就能用的图片视频音频增强工具，糊图放大、抠图、视频补帧、人声伴奏分离都在自己电脑上跑，文件不上传、断网也能用；免费完整版内置全部模型。',
     link:{ web:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' } },
