@@ -192,6 +192,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
+      { name:'HGTV', cat:'影音工具', desc:'装在电视或电视盒子上的短剧客户端，遥控器就能翻剧架、搜剧、选集，支持倍速、自动连播、断点续播和手机扫码搜剧，手机平板也能装', added:'2026-12-29', img:'icons/hgtv.png', version:'v1.4.3.1', os:['安卓'], secret:'https://github.com/pan8664716/HGTV', quark:'https://pan.quark.cn/s/aad2014d7a17' },
       { name:'ALH Pro', cat:'影音工具', desc:'本地就能用的图片视频音频增强工具，糊图放大变清楚、抠图换背景、视频补帧更顺滑、人声和伴奏能分开，文件不上传，断网也能用', added:'2026-12-29', img:'icons/alhpro.png', version:'v1.5.2', os:['Windows','安卓'], secret:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' },
       { name:'Komi Store', cat:'桌面效率', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装，Windows、macOS、Linux 和安卓都有安装包', added:'2026-12-28', img:'icons/komistore.png', version:'v1.9.4', os:['Windows','macOS','Linux','安卓'], secret:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' },
       { name:'BiliMusic', cat:'影音工具', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载都能用，还有多档音质、8 段均衡器、动态/桌面歌词，局域网多端同步播放', added:'2026-12-23', img:'icons/bilimusic.png', version:'v1.12.2', os:['Windows','macOS','Linux','安卓','iOS','鸿蒙'], secret:'https://github.com/NaivG/bilimusic', quark:'https://pan.quark.cn/s/34ba56f7031a' },
@@ -257,6 +258,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-29', type:'new', section:'software', title:'实用软件新增：HGTV', desc:'电视上的短剧客户端，遥控器翻剧架、搜剧、选集，支持倍速、自动连播和手机扫码搜剧；手机、平板、电视盒子通用单安装包。',
+    link:{ web:'https://github.com/pan8664716/HGTV', quark:'https://pan.quark.cn/s/aad2014d7a17' } },
   { date:'2026-12-29', type:'new', section:'software', title:'实用软件新增：ALH Pro', desc:'本地就能用的图片视频音频增强工具，糊图放大、抠图、视频补帧、人声伴奏分离都在自己电脑上跑，文件不上传、断网也能用；免费完整版内置全部模型。',
     link:{ web:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' } },
   { date:'2026-12-28', type:'new', section:'software', title:'实用软件新增：Komi Store', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装；Windows、macOS、Linux 和安卓安装包都按系统分好类。',
