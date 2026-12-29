@@ -192,6 +192,7 @@ const SECTIONS = [
   {
     id:'software', icon:'🛠️', name:'实用软件', desc:'效率工具、黑科技软件', added:'2026-10-04', color:'#6366f1', soft:'#eef2ff',
     cats:['系统清理','桌面效率','文件办公','格式转换','影音工具','截图录屏','远程网络','安卓工具'], tools:[
+      { name:'ALH Pro', cat:'影音工具', desc:'本地就能用的图片视频音频增强工具，糊图放大变清楚、抠图换背景、视频补帧更顺滑、人声和伴奏能分开，文件不上传，断网也能用', added:'2026-12-29', img:'icons/alhpro.png', version:'v1.5.2', os:['Windows'], secret:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' },
       { name:'Komi Store', cat:'桌面效率', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装，Windows、macOS、Linux 和安卓都有安装包', added:'2026-12-28', img:'icons/komistore.png', version:'v1.9.4', os:['Windows','macOS','Linux','安卓'], secret:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' },
       { name:'BiliMusic', cat:'影音工具', desc:'跨平台 B 站音乐播放器，把 B 站当曲库：搜歌、漫游电台、排行榜、歌单收藏、离线下载都能用，还有多档音质、8 段均衡器、动态/桌面歌词，局域网多端同步播放', added:'2026-12-23', img:'icons/bilimusic.png', version:'v1.12.2', os:['Windows','macOS','Linux','安卓','iOS','鸿蒙'], secret:'https://github.com/NaivG/bilimusic', quark:'https://pan.quark.cn/s/34ba56f7031a' },
       { name:'PowerToys', cat:'桌面效率', desc:'微软出品的免费开源 Windows 效率工具箱，GitHub 14 万多 star：文本提取器一框取字、始终置顶、解除文件占用、速览预览（Ctrl+空格）、无界鼠标等 20 多个小工具合进一个软件，免费无广告无捆绑；网盘内含 x64 / ARM64 安装包', added:'2026-12-18', img:'icons/powertoys.png', version:'v0.102.3290.0', os:['Windows'], secret:'https://github.com/microsoft/PowerToys', quark:'https://pan.quark.cn/s/3ed38c550fa0' },
@@ -256,6 +257,8 @@ const SECTIONS = [
    新增一条：在数组最前面 unshift 即可，站点按日期倒序展示
    ===================================================================== */
 const UPDATES = [
+  { date:'2026-12-29', type:'new', section:'software', title:'实用软件新增：ALH Pro', desc:'本地就能用的图片视频音频增强工具，糊图放大、抠图、视频补帧、人声伴奏分离都在自己电脑上跑，文件不上传、断网也能用；免费完整版内置全部模型。',
+    link:{ web:'https://github.com/AlLHHH/ALH-Pro', quark:'https://pan.quark.cn/s/c73031952267' } },
   { date:'2026-12-28', type:'new', section:'software', title:'实用软件新增：Komi Store', desc:'开源的应用商店，把 GitHub 上开发者发的软件收在一起，搜一搜就能一键找到并安装；Windows、macOS、Linux 和安卓安装包都按系统分好类。',
     link:{ web:'https://github.com/komi-store/komi-store', quark:'https://pan.quark.cn/s/678edfe7aa8d' } },
   { date:'2026-12-25', type:'new', section:'music', title:'音乐专区新增：LenoMusic', desc:'电脑端音乐下载器，支持酷沃、酷购、扣扣音乐等多个音源无损歌曲下载。Windows 单文件免安装，Linux 提供 x64 压缩包，安装包已按系统分好类。',
